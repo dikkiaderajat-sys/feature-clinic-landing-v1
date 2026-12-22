@@ -9,7 +9,33 @@
 <link rel="icon" href="assets/titanium.png">
 <link rel="preload" href="assets/titanium.png" as="image">
 <link rel="stylesheet" href="scene.css">
-<script>try{if(!sessionStorage.getItem('da:seen')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='opening'}catch{}</script>
+<script>
+(() => {
+  if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const navigation = performance.getEntriesByType('navigation')[0]
+  const reload = navigation?.type === 'reload'
+  if (!reload) {
+    try { if (sessionStorage.getItem('da:seen')) return } catch { return }
+  }
+  // On reload, restoring a scrolled position would immediately skip the weld.
+  if (reload) {
+    const guard = new AbortController()
+    const resume = () => guard.abort()
+    const options = {signal: guard.signal, passive: true}
+    // Only discard automatic scrolling. User interaction always takes priority.
+    for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide']) {
+      addEventListener(event, resume, options)
+    }
+    addEventListener('scroll', () => {
+      if (scrollY && document.documentElement.classList.contains('opening')) {
+        scrollTo({top: 0, behavior: 'instant'})
+      }
+    }, {...options, capture: true})
+    addEventListener('pageshow', () => setTimeout(resume, 1000), {...options, once: true})
+  }
+  document.documentElement.classList.add('opening')
+})()
+</script>
 <script defer src="forge.js"></script>
 <script defer src="scene.js"></script>
 </head>
