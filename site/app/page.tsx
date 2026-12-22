@@ -56,7 +56,7 @@ export default function ClinicLandingPage() {
   return <main className="landing"><div className="page">
     <header className="brand-header">
       <span className="brand-mark" aria-hidden="true">
-        <img src="/clinic/assets/sapphire-cyan.png" alt="" width="1536" height="1024"/>
+        <img src="/clinic/assets/sapphire-cyan.png" alt="" width="120" height="80" fetchPriority="high"/>
       </span>
       <div><strong>{content.brand.name}</strong><p>{content.brand.tagline}</p></div>
       <a className="home-link" href="/" aria-label="Home — Data Automasi Digital">

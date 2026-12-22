@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
@@ -34,7 +35,9 @@ await fs.cp(home, output, {recursive:true,filter:src=>path.basename(src)!=='_hea
 const landing = await fs.readFile(path.join(home,'index.html'),'utf8');
 await fs.writeFile(path.join(output,'index.html'),landing.replaceAll('https://datautomasi.com/clinic/', '/clinic/'));
 const css = (await fs.readFile(path.join(root, 'app/globals.css'), 'utf8')).replace(/^@import[^;]+;\s*/gm, '');
+const stylesheet = 'styles-' + createHash('sha256').update(css).digest('hex').slice(0,12) + '.css';
+await fs.writeFile(path.join(clinic, stylesheet), css);
 await fs.writeFile(path.join(clinic, 'styles.css'), css);
-await fs.writeFile(path.join(clinic, 'index.html'), `<!doctype html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="${process.env.SITE_INDEXABLE === 'true' ? 'index,follow' : 'noindex,nofollow'}"><title>Clinic WhatsApp Booking Automation | Datautomasi</title><meta name="description" content="Otomatisasi booking klinik melalui WhatsApp untuk cek jadwal, booking, reschedule, pembatalan, dan pencatatan data pasien secara lebih cepat dan profesional."><link rel="canonical" href="https://datautomasi.com/clinic/"><link rel="icon" href="/clinic/assets/sapphire-cyan.png"><link rel="preload" href="/clinic/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/clinic/styles.css"></head><body>${markup}</body></html>`);
+await fs.writeFile(path.join(clinic, 'index.html'), `<!doctype html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="${process.env.SITE_INDEXABLE === 'true' ? 'index,follow' : 'noindex,nofollow'}"><title>Clinic WhatsApp Booking Automation | Datautomasi</title><meta name="description" content="Otomatisasi booking klinik melalui WhatsApp untuk cek jadwal, booking, reschedule, pembatalan, dan pencatatan data pasien secara lebih cepat dan profesional."><link rel="canonical" href="https://datautomasi.com/clinic/"><link rel="icon" href="/clinic/assets/sapphire-cyan.png"><link rel="preload" href="/clinic/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/clinic/${stylesheet}"></head><body>${markup}</body></html>`);
 console.log('Built static landing page: out/clinic/index.html');
 await import('./check-output.mjs');
