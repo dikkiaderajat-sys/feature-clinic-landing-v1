@@ -10,7 +10,7 @@ const urls = [
   ...[...css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map(match => match[1]),
 ];
 for (const url of new Set(urls)) {
-  if (url.startsWith('#') || url.startsWith('data:')) continue;
+  if (url === '/' || url.startsWith('#') || url.startsWith('data:')) continue;
   if (url.startsWith('mailto:') || url.startsWith('https:')) {
     assert(['mailto:sales@datautomasi.com', 'https://wa.me/628155551600', 'https://datautomasi.com/clinic/'].includes(url), 'Unexpected external link: ' + url);
     continue;
@@ -22,12 +22,9 @@ for (const url of new Set(urls)) {
 }
 assert(html.includes('0815 555 1600'), 'Incorrect WhatsApp display');
 assert(html.includes('<link rel="canonical" href="https://datautomasi.com/clinic/">'), 'Incorrect canonical');
-assert.equal((await fs.readdir(root)).sort().join(','), '_headers,_redirects,clinic', 'Unexpected root output');
-const redirects = await fs.readFile(path.join(root, '_redirects'), 'utf8');
-assert.equal(redirects.trim(), '/ /clinic/ 302', 'Root redirect must be exactly "/ /clinic/ 302"');
-const redirectSource = redirects.trim().split(/\s+/)[0];
-assert.equal(redirectSource, '/', 'Only the root path may be redirected');
-assert.notEqual(redirectSource, '/clinic/', 'Clinic path must not be redirected');
+assert(html.includes('class="home-link" href="/"'));
+assert((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="/clinic/"'));
+assert(!(await fs.readdir(root)).includes('_redirects'));
 assert(html.includes('content="' + (process.env.SITE_INDEXABLE === 'true' ? 'index,follow' : 'noindex,nofollow') + '"'), 'Incorrect indexing mode');
 assert.equal((html.match(/class="feature-card"/g) || []).length, 3);
 assert.equal((html.match(/class="feature-pill"/g) || []).length, 28);

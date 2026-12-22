@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350">
+<defs>
+ <linearGradient id="slot"><stop stop-color="#3de8cb" stop-opacity=".3"/><stop offset="1" stop-color="#3de8cb" stop-opacity=".09"/></linearGradient>
+ <g id="visit"><rect width="115" height="40" rx="9" fill="url(#slot)" stroke="#5efce4" stroke-opacity=".5"/><path d="M16 20l6 6 10-12" stroke="#98ffec" stroke-width="3" fill="none"/><path d="M43 20H95" stroke="#85eade" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+ <g id="free" stroke="#769ce8"><rect width="115" height="40" rx="9" fill="#86bfff" fill-opacity=".09" stroke-opacity=".4"/><path d="M58 12V28M50 20H66" stroke-width="2"/></g>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#ecfaff">
+ <path d="M32 28h30v25H32zM32 36h30M39 22v11m16-11v11" stroke="#88fff0" fill="none" stroke-width="3"/>
+ <text x="82" y="47" font-size="24" font-weight="500">Appointment schedule</text>
+ <path d="M520 30l-8 8 8 8m30-16 8 8-8 8" fill="none" stroke="#91e9ec" stroke-width="3"/>
+ <g font-size="18" text-anchor="middle" fill="#b4cedd"><text x="90" y="97">Mon</text><text x="230" y="97">Tue</text><text x="370" y="97">Wed</text><text x="510" y="97">Thu</text></g>
+ <g transform="translate(33 116)">
+ <use href="#visit"/><use href="#free" x="140"/><use href="#visit" x="280"/><use href="#free" x="420"/>
+ <use href="#free" y="56"/><use href="#visit" x="140" y="56"/><use href="#free" x="280" y="56"/><use href="#visit" x="420" y="56"/>
+ <use href="#visit" y="112"/><use href="#visit" x="140" y="112"/><use href="#free" x="280" y="112"/><use href="#visit" x="420" y="112"/>
+ </g>
+ <g font-size="18" fill="#bed7f2"><circle fill="#68f6dc" cx="48" cy="308" r="5"/><text x="64" y="315">Confirmed</text><circle fill="#88b6ff" cx="243" cy="308" r="5"/><text x="259" y="315">Available</text></g>
+</g></svg>

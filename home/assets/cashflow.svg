@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350">
+<defs>
+ <linearGradient id="wash" x2="0" y2="1"><stop stop-color="#35c4ff" stop-opacity=".45"/><stop offset="1" stop-color="#1762ff" stop-opacity=".02"/></linearGradient>
+ <linearGradient id="line"><stop stop-color="#457cff"/><stop offset="1" stop-color="#8affff"/></linearGradient>
+ <pattern id="grid" width="60" height="40" patternUnits="userSpaceOnUse"><path d="M60 0H0V40" fill="none" stroke="#88cfff" opacity=".18"/></pattern>
+ <path id="curve" d="M34 247Q64 231 89 235T157 205T225 181T288 166T348 154T418 131T474 116T567 86"/>
+ <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#ecf6ff">
+ <path d="M32 24v27h32M38 42l8-10 7 3 10-12" fill="none" stroke="#68d9ff" stroke-width="3"/>
+ <text x="82" y="47" font-size="24" font-weight="500">Cashflow forecast</text>
+ <g fill="#73cdf7"><circle cx="526" cy="38" r="3"/><circle cx="542" cy="38" r="3"/><circle cx="558" cy="38" r="3"/></g>
+ <path d="M34 75H567V273H34z" fill="url(#grid)"/>
+ <path d="M34 247Q64 231 89 235T157 205T225 181T288 166T348 154T418 131T474 116T567 86V273H34Z" fill="url(#wash)"/>
+ <path d="M34 260Q68 231 120 252T234 213T344 214T457 180T567 151" fill="none" stroke="#728eff" stroke-width="3" stroke-dasharray="6 6"/>
+ <g stroke-width="4" fill="none"><use href="#curve" stroke="#20cfff" filter="url(#blur)"/><use href="#curve" stroke="url(#line)"/></g>
+ <g fill="#081c42" stroke="#93f8ff" stroke-width="3"><circle cx="157" cy="205" r="6"/><circle cx="288" cy="166" r="6"/><circle cx="418" cy="131" r="6"/><circle cx="567" cy="86" r="6"/></g>
+ <g font-size="18" fill="#bed7f2"><circle fill="#62dfff" cx="48" cy="308" r="5"/><text x="64" y="315">Receivables</text><circle fill="#728eff" cx="243" cy="308" r="5"/><text x="259" y="315">Payment commitments</text></g>
+</g></svg>
