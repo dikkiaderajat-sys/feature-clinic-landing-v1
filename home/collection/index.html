@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050a14">
+<link rel="canonical" href="https://datautomasi.com/collection/">
+<link rel="icon" href="/assets/titanium.png">
+<meta name="description" content="Explore how automated invoice reminders and customer payment commitments update a weekly and monthly cashflow forecast.">
+<title>Datautomasi Digital — Collection Automation &amp; Cashflow Forecast</title>
+<style>
+:root{color-scheme:dark;--bg:#050a14;--ink:#f6f9ff;--muted:#a4b4cd;--dim:#8497b6;--line:#ffffff1c;--blue:#609dff;--green:#46e7bb;--amber:#ffbf65;--red:#ff8588;--panel:#0c172a;--nav:84px;--w:min(86%,1560px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.value,.num{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.08;letter-spacing:-.048em;font-weight:620}
+h2{font-size:clamp(40px,4.25vw,76px);text-wrap:balance}
+h3{font-size:22px;letter-spacing:-.03em}
+p{color:var(--muted)}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;padding:0;background:none;font:inherit}
+a,button,.btn{transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #85c4ff;outline-offset:4px}
+a:hover,button:hover{color:white}
+svg{display:block;overflow:visible}
+.ico{width:1.3em;height:1.3em;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:var(--w);margin:auto}
+.flex,.brand,.btn,.actions,.label,.between,.journey a,.legend,.key,.row,.status{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.btn{justify-content:center;display:inline-flex;gap:12px;padding:0 24px;min-height:54px;font-size:16px;font-weight:570;letter-spacing:-.018em;border:1px solid #a4bde84a;border-radius:10px;background:#10192880;color:#f4f8ff;white-space:nowrap}
+.btn:hover{background:#192a44;border-color:#98bbf998}
+.primary{background:linear-gradient(115deg,#2365ed,#3987ff);border:1px solid #589bff;box-shadow:0 6px 26px #1666ff33,inset 0 1px #ffffff22;color:#fff}
+.primary:hover{background:#418bff;box-shadow:0 4px 30px #1666ff66}
+.btn .ico{width:19px;height:19px;stroke-width:1.9}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(3px)}
+header{position:fixed;z-index:15;top:0;left:0;width:100%;background:#050a14be;backdrop-filter:blur(18px);border-bottom:1px solid #a4bde816}
+header .wrap{height:var(--nav);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{width:max-content;font-size:clamp(23px,1.85vw,32px);font-weight:665;gap:10px;letter-spacing:-.042em}
+.logo{width:2.06em;height:1.35em;flex:none}
+nav{display:flex;gap:clamp(28px,3vw,56px);color:#c4cfe1;font-size:15px;font-weight:500}
+nav a{padding:12px 0}
+header .btn{justify-self:end;min-height:44px;padding:0 19px;font-size:15px;border-radius:9px;background:#0b1627a6}
+#progress{height:2px;position:absolute;left:0;bottom:-1px;background:linear-gradient(90deg,#2875ff,#52e8dc);width:100%;transform-origin:left;transform:scaleX(0)}
+.hero{min-height:max(100svh,clamp(740px,54vw,1000px));display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;isolation:isolate;padding-top:var(--nav);background:radial-gradient(ellipse at 71% 48%,#0b2051 0%,#08142b 26%,transparent 57%),linear-gradient(115deg,#060c17,#040912 70%)}
+.heroCore{width:var(--w);margin:auto;position:relative;flex:1;display:flex;align-items:center}
+.heroText{padding:54px 0 76px;position:relative}
+.label{color:#74aaff;text-transform:uppercase;letter-spacing:.155em;font-size:clamp(11px,.8vw,14px);font-weight:640;line-height:1.5;margin-bottom:24px}
+.label:before{content:"";width:32px;height:2px;background:#468cff;box-shadow:0 0 12px #378aff70}
+h1{font-size:clamp(62px,6.1vw,112px);line-height:1.045;letter-spacing:-.047em;font-weight:615}
+.accent{color:#5499ff;background:linear-gradient(104deg,#367dff 2%,#64b4ff 99%);background-clip:text;-webkit-text-fill-color:transparent}
+.heroText p,.intro p,.center p{font-size:clamp(18px,1.43vw,25px);letter-spacing:-.017em;line-height:1.55;margin-top:24px;text-wrap:pretty}
+.heroText p{max-width:22em;color:#b0bfd6}
+.actions{gap:16px;margin-top:36px;flex-wrap:wrap}
+.heroArt{position:absolute;width:70%;left:39%;top:50%;transform:translateY(-51%);z-index:-1;pointer-events:none}
+.heroArt>svg{width:100%;height:auto}
+#floatInvoice{animation:drift 6s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-7px)}}
+@keyframes breathe{50%{opacity:.35}}
+@keyframes streaming{to{stroke-dashoffset:-200}}
+@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(2);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}}
+@keyframes trace{from{stroke-dashoffset:1}}
+.trace{stroke-dasharray:1;animation:trace 1.9s cubic-bezier(.2,.5,.3,1) both}
+.pulse{animation:pulse 2.6s infinite;transform-box:fill-box;transform-origin:center}
+.stream{stroke-dasharray:4 196;animation:streaming 4s linear infinite}
+.scroll{position:absolute;bottom:5%;display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:.17em;color:#8c9db9;text-transform:uppercase;font-weight:590}
+.mouse{display:grid;justify-content:center;width:17px;height:26px;border:1.4px solid currentColor;border-radius:10px;padding-top:4px}
+.mouse:after{content:"";width:3px;height:6px;background:#70aaff;border-radius:3px;animation:roll 2s infinite}
+@keyframes roll{80%,100%{opacity:0;transform:translateY(7px)}}
+.journey{width:var(--w);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1.5vw;border-top:1px solid var(--line);padding:clamp(24px,3.8vh,52px) 0}
+.journey a{font-size:clamp(13px,1.01vw,18px);color:#b7c6df;font-weight:510;white-space:nowrap;gap:10px;padding:8px 0}
+.journey a:hover{color:#fff}
+.journey .ico{width:1.55em;height:1.55em;color:#6ca6ff}
+.journey a:last-child .ico{color:var(--green)}
+.journey i{flex:auto;height:1px;background:#263956;position:relative;overflow:hidden}
+.journey i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#4285ff);animation:travel 3s linear infinite}
+@keyframes travel{from{transform:translateX(-100%)}to{transform:translateX(110%)}}
+@media(min-width:1650px){:root{--nav:98px}.btn{min-height:62px;padding:0 30px;font-size:18px}header .btn{min-height:50px;font-size:17px}nav{font-size:17px}}
+
+/* The invoice journey */
+.story,.chapter,.closing{position:relative;isolation:isolate}
+.story{background:radial-gradient(ellipse 50% 25% at 70% 36%,#0b2350aa,transparent),radial-gradient(ellipse 60% 25% at 85% 85%,#09204799,transparent)}
+.rail{position:absolute;inset:6% 0 5%;width:1px;background:linear-gradient(transparent,#387eec77 9%,#387eec77 90%,transparent);left:calc(50% - min(3.44%,62.4px));pointer-events:none}
+#beacon{position:sticky;top:48vh;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#8fcaff;background:#0b2452;border:1px solid #548fff;transform:translateX(-50%);box-shadow:0 0 0 7px #0d24495c,0 0 36px #256aff80}
+.scene,.simulation{width:var(--w);margin:auto}
+.pin,.simulation{display:grid;grid-template-columns:41% 49%;justify-content:space-between;align-items:center}
+.pin{min-height:max(76svh,640px);padding:70px 0}
+.staged{min-height:126svh}
+.staged .pin{position:sticky;top:var(--nav);min-height:calc(100svh - var(--nav));padding:36px 0}
+.intro p{max-width:24em}
+small,.reference,.aside,#dateNote,.foot,.policy{font-size:14px;color:var(--muted);font-weight:420;line-height:1.48;letter-spacing:0}
+small{display:block}
+b,strong{font-weight:610}
+.red{color:var(--red)}
+.amber{color:var(--amber)}
+.green{color:var(--green)}
+.blue{color:var(--blue)}
+.num{font-size:clamp(36px,3.45vw,60px);margin:10px 0 30px}
+.reveal{transition:opacity .55s,transform .65s}
+.reveal.waiting{opacity:0;transform:translateY(26px)}
+.row{background:linear-gradient(110deg,#101f36,#091427);border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0;transition:opacity .4s,transform .5s}
+.row>div:nth-child(2){flex:1}
+.row:first-child{border-color:#3681ed80;background:linear-gradient(110deg,#112b55,#0d1e39)}
+.row:nth-child(2){transition-delay:.1s}
+.row:nth-child(3){transition-delay:.18s}
+.row:nth-child(4){transition-delay:.26s}
+.waiting .row{opacity:0;transform:translate(12px,16px)}
+.tile,.avatar{background:#2469fa22;color:#73acff;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;flex-shrink:0}
+.right{text-align:right}
+.totals,.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.totals{margin:24px 0 12px}
+.totals b,.split b{font-size:clamp(18px,1.5vw,26px);letter-spacing:-.025em}
+.map{display:grid;grid-template-columns:47% 24% 29%;align-items:center;font-size:clamp(15px,1.12vw,19px)}
+.sources{display:grid;grid-template-rows:24px repeat(3,74px) 34px 54px 54px;gap:8px}
+.sources strong{display:flex;align-items:end;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#78acff}
+.sources strong:nth-of-type(2){color:var(--green)}
+.source{display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:12px;border:1px solid #4a8fff59;background:#0e2040;font-weight:580}
+.source .ico{color:#68aeff}
+.source small{font-size:13px}
+.manual{border:1px dashed #46e7bb73;background:#09212a}
+.manual .ico{color:var(--green)}
+.links{width:100%;height:436px}
+.engine{text-align:center;line-height:1.4;font-weight:620;position:relative}
+.engine>div{display:grid;place-items:center;margin:0 auto 16px;width:clamp(78px,7vw,124px);height:clamp(78px,7vw,124px);border:1px solid #579fff;border-radius:28%;background:linear-gradient(150deg,#193c77,#08152d);box-shadow:0 0 0 10px #1f69ee1f,0 0 80px #126aff5c}
+.engine>div{grid-template:100% / 100%}.engine .logo{width:84%;height:70%;min-height:0;min-width:0}
+.link,.reset{display:inline-flex;align-items:center;gap:8px;color:#79afff;font-weight:570;font-size:15px;min-height:44px}
+.link:hover,.reset:hover{color:#bddeff}
+.link .ico,.reset .ico{width:17px}
+.intro .link{margin-top:24px}
+.panel,dialog{background:linear-gradient(120deg,#0f1c32,#091324 76%);border:1px solid #92b6ed38;border-radius:22px;box-shadow:0 20px 60px #0003;padding:clamp(24px,2.2vw,40px)}
+.timeline>.between{padding-bottom:22px;border-bottom:1px solid var(--line)}
+#steps{position:relative;margin:18px 0;--step:clamp(50px,6.9vh,70px)}
+#steps:before{content:"";position:absolute;left:17px;top:calc(var(--step) / 2);bottom:calc(var(--step) / 2);width:1px;background:linear-gradient(#488dff var(--complete,0%),#203453 0)}
+#runner{position:absolute;top:calc((var(--i,0) + .5) * var(--step));transform:translateY(-50%);transition:top .4s;display:grid;place-items:center;border-radius:50%;width:36px;height:36px;box-shadow:0 0 20px #246bff66;background:#286af0;z-index:1}
+.step{position:relative;height:var(--step);display:flex;align-items:center;gap:20px;color:#889bb9}
+.step:before{content:"";display:block;width:9px;height:9px;flex:none;margin:0 13px;border-radius:50%;background:#37496a;box-shadow:0 0 0 5px #0d192c}
+.step.done:before{background:#4691ff}
+.step.done{color:#d0dcef}
+.step.active{color:white;font-weight:620}
+.step time{margin-left:auto;font-size:14px;white-space:nowrap}
+.policy{border-top:1px solid var(--line);padding-top:18px}
+.aside{border-left:2px solid #457fe4;max-width:370px;padding-left:18px;margin-top:32px}
+.thread{padding-block:0}
+.subject{padding:18px 0;font-weight:590;gap:16px}
+.gmail{display:flex;align-items:center;font-size:18px;letter-spacing:-.02em;gap:9px;border-right:1px solid #ffffff35;padding-right:16px}
+.gmail svg{width:30px;height:24px}
+.subject span{color:#86b6ff;white-space:nowrap}
+article{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);transition:opacity .4s,transform .5s}
+article>div:last-child{flex:1}
+article p{margin-top:7px;font-size:15px;color:#d3deef}
+.avatar{border-radius:50%;width:38px;height:38px}
+.avatar .ico{width:20px;height:20px}
+.incoming .avatar{color:var(--green);background:#1ccaa61f}
+.direction{font-size:13px;line-height:1.45;color:#b2c3de}
+.direction strong{color:#86baff}
+.incoming .direction strong{color:var(--green)}
+.offstage{opacity:.16;transform:translateY(9px)}
+mark{color:inherit;background:transparent;transition:all .55s}
+.extract mark{color:#66acff;background:#3075ff29}
+.extract mark+mark{color:var(--green);background:#46e7bb1c}
+#commitments{margin-top:24px;transition:opacity .4s,transform .5s;scroll-margin-top:10vh}
+#commitments .flex{font-size:14px;color:#aec8ec;margin-bottom:13px}
+#commitments .ico{color:var(--blue)}
+.split>div{padding:14px 18px;background:#0d2346;border:1px solid #458aff70;border-radius:12px;color:#88bbff}
+.split>div+div{background:#0b262b;border-color:#35e4b159;color:var(--green)}
+/* Forecast */
+.chapter{padding:clamp(70px,8vw,140px) 0}
+#forecast{background:radial-gradient(ellipse 70% 65% at 50% 48%,#102f638f,transparent);padding-top:60px}
+.center{text-align:center}
+.center .label,.center .actions{justify-content:center}
+.center .label:before{display:none}
+.center h2{max-width:19em;margin:auto}
+.center p{margin-top:16px}
+.dashboard,.executive{max-width:1310px;margin:50px auto 0}
+.dashboard{position:relative}
+.switch{display:flex;gap:5px;background:#050e1f;padding:4px;border-radius:11px;border:1px solid var(--line);width:max-content;max-width:100%}
+.switch button{padding:9px 14px;border-radius:7px;color:#aabbda;font-size:14px;font-weight:530;min-height:39px}
+.switch button:hover{background:#152844;color:#fff}
+.switch [aria-pressed=true]{background:#1c3c70;color:#edf5ff;box-shadow:inset 0 0 0 1px #549cff70}
+#scenarios [aria-pressed=true],#dates [aria-pressed=true]{background:#266bf0;color:#fff}
+.toolbar{border-bottom:1px solid var(--line);padding-bottom:22px;flex-wrap:wrap}
+.reset{font-size:14px;color:#b5c7e0}
+.period,.chartHead{margin:24px 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{padding:clamp(14px,1.25vw,22px);border:1px solid var(--line);border-radius:13px;background:#12203996}
+.kpi:last-child{border-color:#37c9a844;background:#0b2a30}
+.kpi:last-child .value{color:var(--green)}
+.value{font-size:clamp(20px,1.87vw,30px);margin-top:8px;white-space:nowrap;letter-spacing:-.032em;font-variant-numeric:tabular-nums}
+.chartHead h3 small{display:inline}
+#chartNote{margin-top:6px}
+#emptyPlot{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;gap:5px;padding:10px;background:#0d192de8;border-radius:10px}
+#emptyPlot[hidden]{display:none}
+#emptyPlot small{max-width:32em}
+#plot{position:relative;height:clamp(185px,23vh,270px);margin:32px 0 48px 35px}
+.axis,.barslot,#bars,.bar{position:absolute;inset:0}
+.axis div{position:absolute;width:100%;border-top:1px dashed #90acd029}
+.axis span{position:absolute;right:calc(100% + 10px);transform:translateY(-55%);font-size:13px;color:#93a8c6}
+#bars{display:flex;justify-content:space-evenly}
+.barslot{position:relative;flex:1;display:flex;justify-content:center;gap:4px;align-items:flex-end}
+.bar{position:relative;width:18%;max-width:58px;border-radius:5px 5px 0 0;transition:height .55s cubic-bezier(.22,.68,.4,1);background:repeating-linear-gradient(135deg,#516482 0 3px,#344867 3px 6px);border-top:2px solid #879bbd}
+.bar.current{background:linear-gradient(#549cff,#205dea);border-color:#88c3ff}
+.bar.actual{background:linear-gradient(#57edc2,#149b87);border-color:#acffed}
+.bar span{font-size:13px;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-weight:600}
+.barslot small{position:absolute;top:calc(100% + 10px);font-size:13px}
+.legend{justify-content:center;gap:22px;flex-wrap:wrap}
+.key{font-size:13px;gap:7px;color:#bccae0}
+.key:before{content:"";height:10px;width:10px;border-radius:3px;background:#7489ab}
+.key.current:before{background:#438aff}
+.key.actual:before{background:var(--green)}
+.variance,#metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-block:1px solid var(--line);margin-top:20px;padding:18px 0}
+.variance b,#metrics b{display:block;margin-top:4px;font-size:18px}
+.foot{padding-top:10px;gap:18px}
+.foot .link{white-space:nowrap}
+.simulation{grid-template-columns:39% 55%;max-width:1390px}
+#dates{margin:28px 0 14px;flex-wrap:wrap}
+#dateNote{margin-bottom:12px;min-height:3em}
+
+.planner{min-width:0;font-variant-numeric:tabular-nums}
+.planner table{width:100%;border-collapse:collapse;table-layout:fixed}
+.planner th{font-weight:540;color:#bdcde4}
+.planner th:first-child{text-align:left}
+#calendar{margin:22px 0 12px;font-size:14px}
+#calendar th:first-child{width:22%}
+#calendar td,#calendar th{padding:5px 2px;text-align:center;border-bottom:1px solid var(--line);height:39px}
+#calendar th:first-child{text-align:left}
+#calendar thead th{background:#14243d}
+#calendar thead th:first-child{padding-left:7px}
+#calendar .target{background:#286bdf21}
+#calendar thead .target{background:#214682;color:#fff}
+.payment{display:block;position:relative;background:#286bea;color:white;border-radius:6px;padding:4px 0;font-weight:610}
+.payment.paid{background:#37e6b7;color:#051c1a}
+#calendar .original{color:#a7bbd9;background:#899fc517;border-radius:5px;display:block;padding:3px 0}
+#calendar td:empty:after{content:'·';color:#52637e}
+#calendar .change td{font-weight:600}
+#calendar .change td:empty:after{content:'–'}
+#scheduleKey{display:flex;align-items:center;gap:16px;font-size:13px;color:#bdcde4;flex-wrap:wrap;margin-bottom:19px}
+#scheduleKey span{display:flex;align-items:center;gap:6px}
+#scheduleKey span:before{content:'';width:9px;height:9px;background:#4285ff;border-radius:3px}
+#scheduleKey span+span:before{background:var(--green)}
+#rollover{font-size:15px}
+#rollover th:first-child{width:38%}
+#rollover td,#rollover th{text-align:right;border-bottom:1px solid var(--line);padding:8px 2px}
+#rollover th:first-child{text-align:left}
+#rollover thead th{font-weight:650;color:#f2f6ff}
+#rollover tfoot :is(th,td){font-weight:650;color:var(--green);border-bottom:none}
+#rollover tr[data-field="out"] td{color:#ffc28a}
+@media(max-width:540px){
+ #calendar{font-size:11px}
+ #calendar th:first-child{width:23%}
+ #calendar thead th:first-child{padding-left:2px}
+ #calendar td,#calendar th{padding:5px 1px}
+ #rollover{font-size:clamp(10px,3.08vw,14px)}
+ #scheduleKey{font-size:12px}
+ .payment{font-size:11px}
+}
+details{border-top:1px solid var(--line);margin:12px 0}
+summary{padding:14px 0;color:#c2d4f1}
+summary span{color:var(--blue);margin-left:6px}
+ol,ul{margin:0 0 14px;color:var(--muted);padding-left:22px;max-height:165px;overflow:auto}
+li+li{margin-top:6px}
+/* Closing balance and the effect of the remaining commitments. */
+.executive{font-variant-numeric:tabular-nums}
+.executive>.between:first-child{flex-wrap:wrap}
+#bridge{display:grid;grid-template-columns:42% 1fr;align-items:center;margin:24px 0 28px;border-top:1px solid var(--line);padding-top:28px}
+.cashMath{padding-right:clamp(28px,4vw,70px);border-right:1px solid var(--line)}
+.cashMath .between{font-size:15px;margin-bottom:13px;color:#bfcee4}
+.cashMath b,.comparison b{color:var(--ink);white-space:nowrap;font-weight:600}
+#receivedCash,#pendingCash{color:var(--green)}
+#outgoingCash{color:#ffb878}
+.closingAmount{border-top:1px solid var(--line);padding-top:16px}
+.closingAmount strong{display:block;font-size:clamp(27px,2.45vw,41px);color:var(--green);letter-spacing:-.04em;line-height:1.25;margin-top:4px}
+.comparison{padding-left:clamp(28px,4vw,70px)}
+.comparison figcaption{font-size:19px;font-weight:610;letter-spacing:-.02em}
+.comparison .between{font-size:15px;color:#c1cfe2;margin:22px 0 8px}
+.cashTrack{display:flex;height:22px;background:#1b2b44;border-radius:6px;overflow:hidden}
+.cashTrack i{display:block;background:linear-gradient(90deg,#285fd7,#629fff);transition:width .5s}
+.cashTrack i+ i{background:linear-gradient(90deg,#1bb592,#55efc9)}
+.cashScale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:7px}
+.comparison .between{gap:12px}
+.comparison figcaption small{display:inline;font-size:13px}
+.comparison.single #cashImpact:before{background:var(--blue)}
+#cashImpact{display:flex;align-items:center;gap:10px;margin-top:18px;color:#c6d6ec;font-size:14px}
+#cashImpact:before{content:"";height:10px;width:10px;border-radius:3px;flex:none;background:var(--green)}
+#gap{color:#c6d6ec}
+@media(max-width:950px){
+ #bridge{grid-template-columns:1fr;gap:26px;margin:18px 0;padding-top:20px}
+ .cashMath{padding:0;border:none}
+ .comparison{padding:20px 0 0;border-top:1px solid var(--line)}
+}
+.closing{display:grid;place-items:center;min-height:68svh;padding:110px 0;background:radial-gradient(ellipse at 50% 85%,#11356b8c,transparent 65%);overflow:hidden}
+.closing h2{font-size:clamp(42px,5vw,86px)}
+#finalArt{position:absolute;bottom:0;width:100%;height:76%;z-index:-1;opacity:.55}
+footer{padding:34px 0;border-top:1px solid var(--line)}
+footer .brand{font-size:21px}
+dialog{color:var(--ink);max-width:min(92%,490px);width:100%}
+dialog::backdrop{background:#010613cb;backdrop-filter:blur(9px)}
+dialog h2{font-size:36px}
+dialog p{margin:18px 0}
+dialog .btn{width:100%}
+dialog small{margin-top:16px}
+.contactLine{border:1px solid var(--line);padding:14px;border-radius:10px;margin-bottom:20px;color:#b6d2ff;user-select:all}
+.close{position:absolute;right:12px;top:12px;padding:11px;transform:rotate(45deg)}
+body:has(dialog[open]){overflow:hidden}
+
+@media(max-width:1200px){
+:root{--w:90%;--nav:74px}
+.heroArt{left:40%;width:68%}
+.heroText p{font-size:18px}
+.heroText .label{font-size:10px}
+.btn{padding-inline:18px;font-size:15px;gap:9px}
+.journey{gap:12px}
+.intro h2{font-size:4.15vw}
+.pin{grid-template-columns:39% 51%}
+.rail{left:45%}
+.source small{font-size:12px}
+
+#dates button,.switch button{padding:9px 10px}
+.kpi small{font-size:13px}
+}
+@media(max-width:1000px){
+:root{--nav:68px}
+h1{font-size:6.45vw}
+.hero{min-height:max(690px,91svh)}
+.heroText{padding-block:50px 72px}
+.heroText .label{font-size:9px;letter-spacing:.09em;gap:8px}
+.label:before{width:20px}
+.heroText p{max-width:19em;font-size:16px}
+.actions{gap:10px;margin-top:26px}
+.btn{min-height:48px;font-size:14px;padding:0 14px}
+.heroArt{width:65%;left:42%}
+.journey a{flex-direction:column;gap:8px;font-size:12px}
+.journey i{margin-bottom:22px}
+.scene,.simulation{width:min(90%,680px)}
+.pin,.simulation{display:block}
+.rail{display:none}
+.pin,.staged .pin{padding:60px 0;min-height:auto;position:relative;top:0}
+.staged{min-height:0}
+.intro{margin-bottom:34px}
+.intro h2,h2{font-size:clamp(38px,5.8vw,52px)}
+.intro p{max-width:100%;margin-top:14px}
+.label{margin-bottom:16px}
+.aside{max-width:100%;margin-top:15px}
+.intro .link{margin-top:10px}
+.offstage{opacity:1;transform:none}
+.toolbar{gap:6px}
+#scenarios{flex-wrap:wrap;width:100%}
+#scenarios button{flex:auto}
+.kpis{grid-template-columns:1fr 1fr}
+.value{font-size:25px}
+.kpi small{font-size:14px}
+.chapter{padding:54px 0}
+#forecast .wrap,#insight .wrap{width:94%}
+.dashboard,.executive{margin-top:34px}
+.switch button{min-height:44px}
+}
+@media(max-width:760px){
+:root{--nav:64px}
+.brand{font-size:21px;gap:6px}
+header .btn{min-height:40px;font-size:13px;padding:0 12px}
+header .wrap{display:flex;justify-content:space-between}
+header nav{display:flex;font-size:14px}
+header nav a:not(.siteHome){display:none}
+.hero{min-height:100svh}
+.heroCore{display:flex;flex-direction:column;justify-content:center}
+.heroText{width:100%;padding:50px 0 0;text-align:center}
+h1{font-size:clamp(38px,12vw,69px)}
+.heroText .label{justify-content:center;margin-bottom:17px;font-size:clamp(9px,2.42vw,12px);letter-spacing:.105em}
+.heroText .label:before,.scroll{display:none}
+.heroText p{margin:17px auto 0;font-size:clamp(16px,3.6vw,20px);max-width:22em}
+.actions{justify-content:center;gap:9px}
+.heroText .actions{margin-top:22px}
+.heroArt{position:relative;top:auto;left:auto;transform:translateX(-1.8%);width:min(118%,620px);margin:0 0 -2%}
+.heroArt>svg #projection>g[font-size]{font-size:19px}
+.journey{padding:16px 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.journey a{font-size:12px;gap:4px;padding:9px 0}
+.journey i{display:none}
+.btn{gap:7px;padding:0 13px}
+.btn .ico{width:16px}
+.heroText .btn{font-size:clamp(12px,3.42vw,15px)}
+#scenarios{display:grid;grid-template-columns:1fr 1fr}
+#scenarios button:first-child{grid-column:1/-1}
+.foot{align-items:flex-start;flex-direction:column;gap:2px}
+.variance,#metrics{grid-template-columns:1fr}
+.variance>div,#metrics>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.variance b,#metrics b{margin-top:0;font-size:15px;text-align:right}
+.panel{padding:18px;border-radius:16px}
+.thread{padding-block:0}
+.chartHead,.period{flex-wrap:wrap}
+.legend{gap:10px}
+.key{font-size:12px}
+.barslot{gap:2px}
+.barslot small,.axis span,.bar span{font-size:11px}
+.bar{width:25%}
+#plot{margin-left:22px}
+.kpis{gap:8px}
+.value{font-size:clamp(15px,4.45vw,23px)}
+.kpi{padding:12px 9px;border-radius:9px}
+.kpi small{font-size:12px}
+.cashMath .between,.comparison .between{font-size:14px}
+.comparison figcaption{font-size:17px}
+#reportMonth{width:100%;margin-top:8px}
+#reportMonth button{flex:1}
+footer{flex-direction:column}
+.closing{min-height:560px}
+#finalArt{height:38%}
+}
+@media(max-width:540px){
+.intro h2,h2,.closing h2{font-size:clamp(32px,9.1vw,46px)}
+.intro p,.center p{font-size:17px}
+.label{font-size:10px;letter-spacing:.12em}
+.chapter,.pin,.staged .pin,#forecast{padding:42px 0}
+.row,.timeline,.receivables,.thread,.planner{font-size:14px}
+small,.reference,.policy,.aside,.reset,.link,#dateNote,.foot{font-size:13px}
+.row{padding:14px 10px;gap:8px}
+.tile{height:34px;width:32px}
+.timeline .tile{display:none}
+.totals b,.split b{font-size:16px}
+.totals small{min-height:3.1em}
+.map{grid-template-columns:52% 15% 33%;font-size:13px}
+.source{gap:6px;padding:0 7px}
+.source .ico{width:17px}
+.sources strong{font-size:10px;letter-spacing:0}
+.source small{font-size:11px}
+.engine>div{width:65px;height:65px}
+.step{gap:10px}
+.step time{font-size:12px}
+.between{gap:7px}
+h3{font-size:17px}
+article{gap:9px;padding:15px 0}
+article p{font-size:14px}
+.avatar{width:29px;height:29px}
+.split{gap:8px}
+.split>div{padding:12px 9px}
+#commitments .flex{font-size:12px;gap:6px}
+#forecast .wrap,#insight .wrap{width:94%}
+.dashboard,.executive,.planner{padding:14px}
+.switch button,#dates button{font-size:13px;padding:7px 9px}
+#months,#views{width:100%}
+#views button,#months button{flex:1}
+#dates{display:grid;grid-template-columns:1fr 1fr;width:100%}
+#dates button{font-size:15px}
+.legend{gap:7px 12px}
+#plot{height:155px}
+
+#gap,.variance small,#metrics small{font-size:12px}
+.gmail{font-size:15px;gap:6px;padding-right:10px}
+.gmail svg{width:24px;height:20px}
+.subject{gap:10px;font-size:13px}
+.avatar .ico{width:16px;height:16px}
+.direction{font-size:12px}
+.cashMath .between,.comparison .between,#cashImpact{font-size:13px}
+.comparison .between{margin-top:16px}
+.cashTrack{height:18px}
+#metrics b{font-size:14px}
+}
+@media(max-width:370px){
+.btn{padding:0 10px}
+.brand{font-size:18px}
+.heroText .btn .ico,.tile{display:none}
+.heroText .label{letter-spacing:.04em}
+.totals b,.split b,.timeline b{font-size:13px}
+#scenarios button{font-size:12px;padding-inline:4px}
+.kpi small{font-size:11px}
+.step{font-size:12px;gap:6px}
+
+.map{font-size:12px}
+.source .ico{display:none}
+.subject{font-size:12px}
+.gmail{font-size:0;gap:0}
+.cashMath .between,.comparison .between{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.offstage,.waiting,.waiting .row{opacity:1!important;transform:none!important}
+.staged{min-height:0}.staged .pin{position:relative;top:auto;min-height:auto;padding-block:64px}
+}
+
+@media(min-width:761px) and (max-width:1000px) and (orientation:portrait){
+.hero{min-height:100svh}
+.heroCore{flex-direction:column;justify-content:center}
+.heroText{padding:46px 0 0;text-align:center}
+.heroText .label,.heroText .actions{justify-content:center}
+.heroText .label:before,.scroll{display:none}
+.heroText .label{font-size:12px;letter-spacing:.14em}
+h1{font-size:min(8.8vw,78px)}
+.heroText p{margin:20px auto 0;font-size:19px;max-width:23em}
+.heroArt{width:min(96%,680px);position:relative;left:0;top:0;transform:translateX(-3%);margin-bottom:-2%}
+}
+#transfer{position:absolute;top:0;left:0;width:100%;height:1px;pointer-events:none}
+#transfer path{stroke-linecap:round;fill:none}
+#forecast .label{position:relative}
+@media(max-width:760px){
+#projection text[font-size="16"]{font-size:21px}
+#projection text[font-size="28"]{font-size:29px}
+#floatInvoice text[font-size="13"]{font-size:15px}
+#floatInvoice text[font-size="14"]{font-size:17px}
+#floatInvoice text[font-size="13"][y="247"]{font-size:13px}
+}
+
+#inlineMove{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin-left:auto}
+#inlineMove[hidden]{display:none}
+select{border:1px solid #4e74a9;background:#102749;color:#fff;font:inherit;padding:8px;border-radius:8px;height:44px;cursor:pointer}
+select:focus-visible{outline:2px solid #91beff}
+.barslot{border-radius:8px 8px 0 0;cursor:pointer;transition:background .2s}
+.barslot:hover,.barslot[aria-pressed=true]{background:#509aff14}
+.barslot[aria-pressed=true] small{color:#88c1ff}
+#breakdown{padding:14px 16px;background:#132641;border-radius:12px;margin-top:16px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:#bdcce1}
+#breakdown:empty{display:none}
+#breakdown b{color:#f2f7ff}
+#breakdown span{display:flex;gap:6px}
+@media(max-width:1000px){
+.chartHead{flex-wrap:wrap}
+#inlineMove{margin-left:0}
+#breakdown span{justify-content:space-between;width:100%}
+}
+@media(max-width:540px){
+#forecast{padding-top:60px}
+#breakdown{font-size:13px}
+#inlineMove{width:100%;justify-content:space-between}
+}
+
+#breakdown:not(:empty)+.variance:before{content:attr(data-period);grid-column:1/-1;font-size:14px;font-weight:600;color:#b7d3ff}
+@media(max-width:399px){
+ header .brand{font-size:17px;gap:4px}
+ header .btn{padding-inline:10px;font-size:12px}
+ header .btn .ico{display:none}
+ header nav{font-size:13px}
+}
+@media(max-width:349px){header .brand{font-size:15px}header .btn{padding-inline:7px}}
+</style></head><body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="215 165 1106 724"><image width="1536" height="1024" href="/assets/titanium.png"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.5m3.5 0h.5m3.5 0h.5M8 17.5h.5m3.5 0h.5"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13a8.5 3.5 0 0 0 17 0v-13m-17 6.5a8.5 3.5 0 0 0 17 0"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12q0 2-2 2H6q-2 0-2-2V4q0-2 2-2Zm8 0v6h6M8 12h8m-8 4h6"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="m2 10 19-8-6 20-4.5-8.5ZM10.5 13.5 21 2"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l5-6 3 3 6-8m-5 0h5v5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .5 8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="bank" viewBox="0 0 24 24"><path d="M2 8 12 2 22 8H2ZM5 11v7m7-7v7m7-7v7M2 21h20"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M10 3q.8 9 9 10-8.2 1-9 10Q9 14 1 13 9 12 10 3ZM19 1v6m-3-3h6"/></symbol>
+</defs></svg>
+<header><div class="wrap">
+<a href="/" class="brand"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>Datautomasi</a>
+<nav aria-label="Main"><a class="siteHome" href="/">Home</a><a href="#forecast">Platform</a><a href="#problem">How It Works</a></nav>
+<button class="btn" data-demo>Book a Demo <svg class="ico " aria-hidden="true"><use href="#up"/></svg></button>
+</div><div id="progress"></div></header>
+<main>
+<section class="hero" id="home">
+<div class="heroCore">
+<div class="heroText">
+<div class="label">Collection Automation &amp; Cashflow Forecast</div>
+<h1>Collect smarter.<br><span class="accent">Forecast better.</span></h1>
+<p>Turn outstanding receivables into actionable cashflow intelligence.</p>
+<div class="actions"><a href="#problem" class="btn primary">Explore the Platform <svg class="ico arr" aria-hidden="true"><use href="#arrow"/></svg></a><button class="btn" data-demo><svg class="ico " aria-hidden="true"><use href="#cal"/></svg> Book a Demo</button></div>
+</div>
+<div class="heroArt">
+<svg viewBox="0 0 860 650" role="img" aria-label="Illustrative projection. Invoice INV-2026-015 for IDR 50 million flows into projected cash of IDR 190 million.">
+<defs>
+<radialGradient id="haze"><stop stop-color="#1d73ff" stop-opacity=".57"/><stop offset="1" stop-color="#005aff" stop-opacity="0"/></radialGradient>
+<radialGradient id="fade"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="gridmask"><ellipse cx="430" cy="360" rx="490" ry="380" fill="url(#fade)"/></mask>
+<pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="#558fe6" stroke-opacity=".17"/><circle r="1.3" fill="#568ddc" opacity=".44"/></pattern>
+<pattern id="floor" width="90" height="44" patternUnits="userSpaceOnUse"><path d="M0 22 45 0 90 22 45 44Z" fill="none" stroke="#3075f0" stroke-opacity=".32"/></pattern>
+<linearGradient id="glass" x1="0" y1="0" x2=".88" y2=".85"><stop stop-color="#234982"/><stop offset=".42" stop-color="#102957"/><stop offset="1" stop-color="#091932"/></linearGradient>
+<linearGradient id="rim" x2=".9" y2=".5"><stop stop-color="#d4edff"/><stop offset=".26" stop-color="#6bb6ff"/><stop offset=".68" stop-color="#307aff"/><stop offset="1" stop-color="#84c9ff"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#2563ff" stop-opacity="0"/><stop offset=".53" stop-color="#257aff"/><stop offset="1" stop-color="#90eeff"/></linearGradient>
+<linearGradient id="line"><stop stop-color="#2779ff"/><stop offset=".52" stop-color="#38c3ff"/><stop offset="1" stop-color="#48f4bb"/></linearGradient>
+<linearGradient id="fill" x2="0" y2="1"><stop stop-color="#25efcf" stop-opacity=".28"/><stop offset=".6" stop-color="#008fff" stop-opacity=".13"/><stop offset="1" stop-color="#0d61fa" stop-opacity="0"/></linearGradient>
+<linearGradient id="plate" x2=".2" y2="1"><stop stop-color="#164ba9" stop-opacity=".24"/><stop offset=".65" stop-color="#126dff" stop-opacity=".4"/><stop offset="1" stop-color="#1264ff" stop-opacity=".13"/></linearGradient>
+<filter id="bloom" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+<path id="slab" d="M147 444 330 367Q344 361 359 366L550 438Q569 446 550 455L367 538Q352 545 337 539L147 462Q127 454 147 444Z"/>
+<path id="curve" d="M380 415C441 427 457 383 512 379S566 313 611 306 664 324 701 268 733 206 775 178" pathLength="1"/>
+<g id="sheet"><rect width="266" height="289" rx="19" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.5"/><path d="M25 85h216M25 202h216" stroke="#82baff" opacity=".28"/></g>
+</defs>
+<g mask="url(#gridmask)"><path fill="url(#grid)" d="M0 0H860V580H0Z"/><path fill="url(#floor)" d="M0 370H860V650H0Z"/></g>
+<ellipse cx="352" cy="432" rx="320" ry="180" fill="url(#haze)"/>
+<g id="dust"></g>
+<g id="fibers" fill="none"></g>
+<g fill="url(#plate)" stroke="#2e78ff">
+<use href="#slab" y="47" opacity=".36"/><use href="#slab" y="28" opacity=".73"/>
+<use href="#slab" stroke-width="6" filter="url(#bloom)"/><use href="#slab" stroke="url(#rim)" stroke-width="2"/>
+<use href="#slab" transform="translate(65 85) scale(.814)" stroke="#83ceff" stroke-opacity=".65"/>
+</g>
+<ellipse cx="351" cy="448" rx="155" ry="35" fill="#217bff" filter="url(#soft)"/>
+<ellipse cx="351" cy="446" rx="95" ry="12" fill="#59cfff" filter="url(#bloom)"/>
+<g stroke="#73c5ff" opacity=".55" stroke-dasharray="3 7"><path d="M243 350v98m38-40v62m34-70v45m87-42v55m49-118v95m-19-55v90"/></g>
+<g id="projection">
+<path d="M380 415C441 427 457 383 512 379S566 313 611 306 664 324 701 268 733 206 775 178V505H369Z" fill="url(#fill)"/>
+<path d="M512 379V505M611 306V505M701 268V505M775 178V505" fill="none" stroke="#65d7ff" stroke-opacity=".5" stroke-dasharray="4 6"/>
+<g fill="none" stroke="url(#line)"><use href="#curve" stroke-width="11" opacity=".48" filter="url(#bloom)"/><use href="#curve" class="trace" stroke-width="3.6"/></g>
+<g stroke-width="3" fill="#0a1b32"><circle cx="512" cy="379" r="5.5" stroke="#3fbaff"/><circle cx="611" cy="306" r="5.5" stroke="#43d8ed"/><circle cx="701" cy="268" r="5.5" stroke="#44e6cb"/></g>
+<circle cx="775" cy="178" r="24" fill="#35f5bc" opacity=".23" filter="url(#bloom)"/><circle cx="775" cy="178" r="14" class="pulse" fill="none" stroke="#48f4bb"/><circle cx="775" cy="178" r="7" fill="#4ffac7" stroke="#cdfff3" stroke-width="2.5"/>
+<g font-size="13" fill="#90a8ca" text-anchor="middle"><text x="512" y="531">Dec 1</text><text x="611" y="531">Dec 9</text><text x="701" y="531">Dec 16</text><text x="775" y="531">Dec 23</text></g>
+<g transform="translate(555 91)">
+<text fill="#addee2" font-size="16" x="33" y="7">Projected cash</text>
+<path d="m3 6 7-8 5 5 10-11m-8 0h8v8" stroke="#46efbc" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<text fill="#5cf5cb" font-size="28" font-weight="620" letter-spacing="-.8" y="43">IDR 190,000,000</text>
+</g>
+</g>
+<g id="floatInvoice">
+<g transform="translate(210 171) skewY(-9)">
+<use href="#sheet" x="-62" y="-32" opacity=".28"/>
+<use href="#sheet" x="-32" y="-16" opacity=".6"/>
+<rect width="266" height="289" rx="19" stroke="#267dff" stroke-width="7" opacity=".64" filter="url(#bloom)"/>
+<use href="#sheet"/>
+<rect x="24" y="22" width="43" height="43" rx="11" fill="#2879ff" fill-opacity=".28" stroke="#569dff" stroke-opacity=".65"/>
+<use href="#doc" width="26" height="26" x="32.5" y="30.5" stroke="#8ecbff" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text fill="#fff" font-weight="620" font-size="19" x="80" y="40">Invoice</text>
+<text fill="#a9c8fb" font-size="13" x="80" y="60" letter-spacing=".6">INV-2026-015</text>
+<text x="25" y="118" font-size="14" fill="#abc6f1">Outstanding amount</text>
+<text x="24" y="151" font-size="27.5" letter-spacing="-.9" font-weight="640" fill="#f4faff">IDR 50,000,000</text>
+<text x="25" y="181" font-size="14" fill="#b9cff2">Due Nov 30, 2026</text>
+<rect x="24" y="226" width="119" height="33" fill="#f5b84b" fill-opacity=".12" stroke="#f5b84b" stroke-opacity=".25" rx="16.5"/>
+<circle cx="40" cy="242.5" r="3.5" fill="#ffbe53"/><text font-size="13" font-weight="550" fill="#ffc563" x="51" y="247">Outstanding</text>
+<g fill="#77abff" opacity=".48"><path d="M179 229h3v26h-3zm6 0h1v26h-1zm3 0h5v26h-5zm8 0h2v26h-2zm5 0h1v26h-1zm4 0h4v26h-4zm7 0h2v26h-2zm5 0h6v26h-6zm9 0h2v26h-2zm5 0h3v26h-3zm6 0h1v26h-1z"/></g>
+</g></g>
+</svg></div>
+<a class="scroll" href="#problem"><span class="mouse"></span>Scroll to explore</a>
+</div>
+<div class="journey" aria-label="Invoice journey">
+<a href="#connected"><svg class="ico " aria-hidden="true"><use href="#db"/></svg> ERP Data</a><i></i><a href="#problem"><svg class="ico " aria-hidden="true"><use href="#doc"/></svg> Invoice</a><i></i><a href="#collection"><svg class="ico " aria-hidden="true"><use href="#send"/></svg> Collection</a><i></i><a href="#conversation"><svg class="ico " aria-hidden="true"><use href="#mail"/></svg> Email Reply</a><i></i><a href="#commitments"><svg class="ico " aria-hidden="true"><use href="#check"/></svg> Commitment</a><i></i><a href="#forecast"><svg class="ico " aria-hidden="true"><use href="#chart"/></svg> Cashflow Forecast</a>
+</div>
+</section>
+<div class="story">
+<div class="rail" aria-hidden="true"><span id="beacon"><svg class="ico " aria-hidden="true"><use href="#doc"/></svg></span></div>
+<section class="scene" id="problem">
+<div class="pin">
+<div class="intro"><div class="label">Outstanding receivables</div><h2>Invoiced doesn’t<br>mean collected.</h2><p>Revenue is recorded. Cash is still uncertain.</p></div>
+<div class="receivables reveal">
+<div class="between"><span>Outstanding receivables</span><small>Illustrative ledger</small></div>
+<div class="num">IDR 150,000,000</div>
+<div id="ledger"></div>
+<div class="totals"><div><small>Overdue receivables</small><b class="red">IDR 80,000,000</b></div><div><small>Payment date unconfirmed</small><b class="amber">IDR 70,000,000</b></div></div>
+<small>Overdue and unconfirmed amounts can overlap.</small>
+</div></div></section>
+<section class="scene" id="connected">
+<div class="pin">
+<div class="intro"><div class="label">Financial data</div><h2>Your ERP.<br><span class="accent">Connected.</span></h2><p>One connected view of your financial future.</p></div>
+<div class="map reveal">
+<div class="sources">
+<strong>Automatic · From your ERP</strong>
+<div class="source"><svg class="ico " aria-hidden="true"><use href="#bank"/></svg> <div>Bank Book<small>Actual transactions &amp; balances</small></div></div>
+<div class="source"><svg class="ico " aria-hidden="true"><use href="#doc"/></svg> <div>Accounts Receivable<small>Outstanding invoices</small></div></div>
+<div class="source"><svg class="ico " aria-hidden="true"><use href="#send"/></svg> <div>Accounts Payable<small>Supplier obligations &amp; outflows</small></div></div>
+<strong>User-managed</strong>
+<div class="source manual"><svg class="ico " aria-hidden="true"><use href="#chart"/></svg> Budget</div><div class="source manual"><svg class="ico " aria-hidden="true"><use href="#plus"/></svg> Unbilled</div>
+</div>
+<svg class="links" aria-hidden="true" viewBox="0 0 150 420" preserveAspectRatio="none"></svg>
+<div class="engine"><div><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></div>Datautomasi<br>Cashflow Engine</div>
+</div>
+</div></section>
+<section class="scene staged" id="collection">
+<div class="pin">
+<div class="intro"><div class="label">Automated collection</div><h2>The right reminder.<br>At the right time.</h2><p>Every outstanding invoice, intelligently followed up.</p>
+<button class="link" id="policies">Explore collection rules <svg class="ico " aria-hidden="true"><use href="#plus"/></svg></button></div>
+<div class="panel timeline reveal">
+<div class="between"><div class="flex"><span class="tile"><svg class="ico " aria-hidden="true"><use href="#doc"/></svg></span><div><h3>INV-2026-015</h3><small>Example Industries</small></div></div><div class="right"><b>IDR 50,000,000</b><small>Due Nov 30, 2026</small></div></div>
+<div id="steps"><span id="runner"><svg class="ico " aria-hidden="true"><use href="#mail"/></svg></span></div>
+<div class="policy">Reminders follow your rules and adapt to each reply.</div>
+</div></div></section>
+<section class="scene staged" id="conversation">
+<div class="pin">
+<div class="intro"><div class="label">Intelligent email</div><h2>More than reminders.<br><span class="accent">Real conversations.</span></h2><p>Every reply becomes actionable information.</p>
+<div class="aside">Unclear reply? The assistant can request details, continue a negotiation or forward the email for review.</div></div>
+<div class="conversation reveal">
+<div class="panel thread">
+<div class="subject flex">
+  <div class="gmail">
+    <svg viewBox="0 0 32 24" aria-hidden="true">
+      <path fill="#4285f4" d="M0 5v16.8Q0 24 2.2 24H7V10Z"/>
+      <path fill="#34a853" d="M32 5v16.8q0 2.2-2.2 2.2H25V10Z"/>
+      <path fill="#ea4335" d="M7 1.8 16 8.55 25 1.8v8.5l-9 6.75-9-6.75Z"/>
+      <path fill="#c5221f" d="M0 5.05V3.5C0 .7 3.1-.8 5.4 .6L7 1.8v8.5Z"/>
+      <path fill="#fbbc04" d="M32 5.05V3.5c0-2.8-3.1-4.3-5.4-2.9L25 1.8v8.5Z"/>
+    </svg>Gmail
+  </div>
+  <div>Payment date · <span>INV-2026-015</span></div>
+</div>
+<article>
+  <div class="avatar"><svg class="ico" aria-hidden="true"><use href="#send"/></svg></div>
+  <div><div class="between"><b>Collection Assistant</b><small>Dec 3</small></div>
+    <div class="direction"><strong>Sent</strong> to Example Industries</div>
+    <p>Could you please confirm the expected payment date for your outstanding invoice of IDR 50,000,000?</p>
+  </div>
+</article>
+<article class="incoming">
+  <div class="avatar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v10m-4-4 4 4 4-4M6 7H5l-3 8v5q0 1 1 1h18q1 0 1-1v-5l-3-8h-1M2 15h6l2 3h4l2-3h6"/></svg></div>
+  <div><div class="between"><b>Example Industries</b><small>Dec 4</small></div>
+    <div class="direction"><strong>Received</strong> by Collection Assistant</div>
+    <p>We will pay <mark>50% on December 9</mark> and the <mark>remaining balance on December&nbsp;23</mark>.</p>
+  </div>
+</article>
+<article>
+  <div class="avatar"><svg class="ico" aria-hidden="true"><use href="#send"/></svg></div>
+  <div><div class="between"><b>Collection Assistant</b><small>Dec 4</small></div>
+    <div class="direction"><strong>Sent</strong> to Example Industries</div>
+    <p>Thank you. Your payment schedule has been recorded.</p>
+  </div>
+</article>
+</div>
+<div id="commitments">
+<div class="flex"><svg class="ico " aria-hidden="true"><use href="#spark"/></svg> AI extracted two commitments · INV-2026-015</div>
+<div class="split"><div><small>December 9, 2026</small><b>IDR 25,000,000</b></div><div><small>December 23, 2026</small><b>IDR 25,000,000</b></div></div>
+</div></div>
+</div></section>
+</div>
+<section class="chapter" id="forecast"><svg id="transfer" aria-hidden="true"></svg>
+<div class="wrap">
+<div class="center"><div class="label">Interactive forecast · Illustrative simulation</div><h2>Every commitment reshapes your forecast.</h2><p>From conversation to financial visibility.</p></div>
+<div class="dashboard panel">
+<div class="between toolbar"><div id="scenarios" class="switch" role="group" aria-label="Invoice scenario"></div><button class="reset flex"><svg class="ico " aria-hidden="true"><use href="#reset"/></svg> Reset Simulation</button></div>
+<div class="between period"><h3>Cashflow forecast</h3><div class="switch" role="group" aria-label="Forecast month" id="months"></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="between chartHead"><div><h3>Collections <small>· IDR millions</small></h3><small id="chartNote"></small></div>
+<label id="inlineMove" hidden>First payment <select id="quickDate"></select></label><div class="switch" id="views" role="group" aria-label="View"></div></div>
+<div id="plot">
+<div class="axis" aria-hidden="true"></div><div id="bars"></div>
+<div id="emptyPlot" role="status" hidden><b>No payment commitment yet</b><small>Select Payment Committed to see the original schedule.</small></div></div>
+<div class="legend"><span class="key">Original baseline</span><span class="key current">Current schedule</span><span class="key actual">Actual receipts</span></div>
+<div id="breakdown" aria-live="polite"></div><div class="variance" aria-live="polite" id="variance"></div>
+<div class="between foot"><span id="scenarioNote"></span><a class="link" href="#reschedule">Change payment date <svg class="ico arr" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+</div></section>
+<section class="chapter" id="reschedule">
+<div class="wrap simulation">
+<div class="intro"><div class="label">Rescheduling simulation</div><h2>Plans change.<br>Your forecast adapts.</h2>
+<p>Move the first IDR 25,000,000 payment.</p>
+<div id="dates" class="switch" role="group" aria-label="First payment date"></div>
+<div id="dateNote"></div>
+<button class="reset flex"><svg class="ico " aria-hidden="true"><use href="#reset"/></svg> Reset Simulation</button>
+</div>
+<div class="panel planner">
+<div class="between"><h3>Payment schedule</h3><span class="reference">INV-2026-015</span></div>
+<div id="calendar"></div>
+<div id="scheduleKey"><span>Scheduled</span><span>Received</span></div>
+<div aria-live="polite" id="rollover"></div>
+<details><summary>Schedule history <span id="count"></span></summary><ol id="history"></ol></details>
+<a href="#forecast" class="link">View full forecast <svg class="ico " aria-hidden="true"><use href="#up"/></svg></a>
+</div>
+</div>
+</section>
+<section id="insight" class="chapter">
+<div class="wrap">
+<div class="center"><div class="label">Financial intelligence</div><h2>See tomorrow’s cash. <span class="accent">Today.</span></h2></div>
+<div class="panel executive">
+<div class="between"><h3>Cashflow visibility</h3><div class="switch" id="reportMonth" role="group" aria-label="Cashflow month"></div></div>
+<div id="bridge">
+  <div class="cashMath">
+    <div class="between">Opening balance<b id="startCash"></b></div>
+    <div class="between">Payments received<b id="receivedCash"></b></div>
+    <div class="between">Expected collections<b id="pendingCash"></b></div>
+    <div class="between">Scheduled outflows<b id="outgoingCash"></b></div>
+    <div class="closingAmount"><small>Projected closing cash</small><strong id="endCash" aria-live="polite"></strong></div>
+  </div>
+  <figure class="comparison">
+    <figcaption>Month-end cash <small>· IDR millions</small></figcaption>
+    <div class="between"><span id="baseLabel"></span><b id="withoutPending"></b></div>
+    <div class="cashTrack" aria-hidden="true"><i class="cashBase"></i></div>
+    <div id="collectionCase" hidden>
+      <div class="between"><span>If scheduled payments arrive</span><b id="withPending"></b></div>
+      <div class="cashTrack" aria-hidden="true"><i class="cashBase"></i><i id="cashLift"></i></div>
+    </div>
+    <div class="cashScale" aria-hidden="true"></div>
+    <p id="cashImpact" aria-live="polite"></p>
+  </figure>
+</div>
+<div id="metrics"></div>
+<div class="between foot"><span id="gap"></span><a class="link" href="#forecast">Explore scenarios <svg class="ico " aria-hidden="true"><use href="#up"/></svg></a></div>
+</div></div></section>
+<section class="closing" id="demo">
+<svg id="finalArt" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true">
+<path id="endline" d="M-20 404C110 398 128 270 240 302S450 500 720 392 925 351 1070 259 1284 275 1460 34" fill="none" stroke="url(#line)" stroke-width="2.5"/>
+<use href="#endline" stroke-width="12" filter="url(#bloom)"/>
+</svg>
+<div class="center wrap"><h2>Stop chasing invoices.<br>Start planning cashflow.</h2><p>Connected. Automated. Intelligent.</p>
+<div class="actions"><button class="btn primary" data-demo>Book a Private Demo <svg class="ico " aria-hidden="true"><use href="#up"/></svg></button><a href="#home" class="btn" id="again"><svg class="ico " aria-hidden="true"><use href="#reset"/></svg> Explore Again</a></div></div>
+</section>
+</main>
+<footer class="wrap between"><a href="/" class="brand"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>Datautomasi</a><small>Datautomasi Digital · Illustrative simulation</small></footer>
+<dialog id="contact" aria-labelledby="contactTitle"><button class="close" aria-label="Close"><svg class="ico " aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="label">Datautomasi Digital</div><h2 id="contactTitle">Book a private demo</h2><p>Contact our team by email to arrange a walkthrough.</p>
+<div class="contactLine flex"><svg class="ico " aria-hidden="true"><use href="#mail"/></svg> <span>sales&#64;datautomasi.com</span></div>
+<button id="copy" class="btn primary">Copy email address</button><small aria-live="polite" id="copyNote">Copy the address to contact us using your email app.</small>
+</dialog>
+<dialog id="rules" aria-labelledby="rulesTitle"><button class="close" aria-label="Close"><svg class="ico " aria-hidden="true"><use href="#plus"/></svg></button><div class="label">Collection policies</div><h2 id="rulesTitle">Collection rules</h2><p>Choose a group to see when a reminder applies.</p>
+<details open><summary>Invoice due dates</summary><ul><li>Pre-due reminder</li><li>Due date reminder</li><li>Overdue H+1</li><li>Overdue follow-up</li></ul></details>
+<details><summary>Replies &amp; commitments</summary><ul><li>Awaiting payment date follow-up</li><li>Awaiting payment date details follow-up</li><li>Negotiation follow-up</li><li>No response follow-up</li><li>Missed payment commitment</li></ul></details>
+<details><summary>Consolidated emails</summary><ul><li>Consolidated outstanding statement</li><li>Consolidated missed commitment summary</li></ul></details>
+</dialog>
+<script>'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const icon=name=>'<svg class="ico" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function initArt(){
+ let seed=34, rand=()=> (seed=seed*16807%2147483647)/2147483647, dust='', rays='';
+ for(let i=0;i<152;i++){
+  let x=rand()*790,y=rand()*535+46;
+  dust+='<circle cx="'+x+'" cy="'+y+'" r="'+(rand()*1.5+.3)+'" opacity="'+(.15+rand()*.65)+'" fill="#589dff" '+(i%5?'':'style="animation:breathe 3s '+(-rand()*3)+'s infinite"')+'/>';
+ }
+ for(let i=0;i<23;i++){
+  const d='M-130 '+(420+rand()*225)+' C40 '+(420+rand()*235)+' 90 '+(380+rand()*140)+' 338 '+(420+rand()*44);
+  rays+='<path d="'+d+'" stroke="url(#beam)" opacity="'+(.14+rand()*.48)+'" stroke-width="'+(.6+rand()*.9)+'"/>';
+  if(i%3===0)rays+='<path d="'+d+'" pathLength="400" class="stream" stroke="url(#beam)" stroke-width="3" style="animation-delay:-'+rand()*4+'s"/>';
+ }
+ $('#dust').innerHTML=dust;$('#fibers').innerHTML=rays;
+}
+initArt();
+
+// Amounts in IDR millions. Day 1 is December 1, 2026. January starts on day 32.
+const invoice=Object.freeze({amount:50,parts:Object.freeze([9,23]),opening:170,outflow:30});
+const installment=invoice.amount/invoice.parts.length;
+const periods=[{name:'December 2026',short:'Dec 2026',start:1,end:31},{name:'January 2027',short:'Jan 2027',start:32,end:62}];
+const dates=[9,16,30,37], modes=['Outstanding','Payment Committed','Payment Rescheduled','Partial Payment','Payment Received'];
+const labelDay=d=>d>31?'Jan '+(d-31):'Dec '+d;
+const money=n=>'IDR '+(Math.round(n*1e6)).toLocaleString('en-US');
+const signed=n=>(n>0?'+':n<0?'−':'')+money(Math.abs(n));
+const initial=()=>({bucket:-1,mode:1,date:9,month:0,view:0,history:[]});
+let state=initial(),interactive=false,scrollCommit=null;
+function plan(){
+ return invoice.parts.map((base,i)=>({
+  base, day:i?base:state.date, amount:installment,
+  status:state.mode===0?'open':state.mode===4||(state.mode===3&&i===0)?'paid':'scheduled'
+ }));
+}
+function distribution(items,start,end){
+ const within=day=>day>=start&&day<=end;
+ let baseline=0,scheduled=0,actual=0;
+ for(const item of items){
+  // An outstanding invoice has no agreed schedule to compare against.
+  if(item.status==='open') continue;
+  if(within(item.base)) baseline+=item.amount;
+  if(!within(item.day)) continue;
+  if(item.status==='scheduled') scheduled+=item.amount;
+  if(item.status==='paid') actual+=item.amount;
+ }
+ return {baseline,scheduled,actual,delta:scheduled+actual-baseline,actualDelta:actual-baseline};
+}
+function model(){
+ const items=plan();
+ let balance=invoice.opening;
+ const months=periods.map((p,i)=>{
+  const values=distribution(items,p.start,p.end),opening=balance,out=i?0:invoice.outflow;
+  balance=opening+values.scheduled+values.actual-out;
+  const weeks=[];
+  for(let d=p.start;d<=p.end;d+=7){
+   const last=Math.min(d+6,p.end);
+   weeks.push({label:(d-p.start+1)+'–'+(last-p.start+1),...distribution(items,d,last)});
+  }
+  return {...values,opening,out,closing:balance,weeks,label:p.short};
+ });
+ return {items,months,selected:months[state.month]};
+}
+function controls(id,labels,callback){
+ const root=$(id);
+ root.innerHTML=labels.map(name=>'<button type="button">'+name+'</button>').join('');
+ Array.from(root.children).forEach((button,i)=>button.onclick=()=>{interactive=true;callback(i);render()});
+}
+function select(id,index){
+ Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+function moveTo(day){
+ if(day!==state.date){
+  state.history.push({from:state.date,to:day});
+ }
+ state.date=day;
+ state.mode=day===9?1:2;
+}
+controls('#scenarios',modes,i=>{
+ if(i===1)moveTo(9);
+ if(i===2)moveTo(state.date===9?16:state.date);
+ state.mode=i;
+});
+for(const id of ['#months','#reportMonth']){
+ controls(id,periods.map(p=>p.name),i=>{state.month=i;state.bucket=-1});
+}
+controls('#views',['Weekly','Monthly'],i=>{state.view=i;state.bucket=-1});
+controls('#dates',dates.map(d=>labelDay(d)+(d>31?', 2027':'')),i=>moveTo(dates[i]));
+all('.reset').forEach(b=>b.onclick=()=>{interactive=true;state=initial();render()});
+$('#again').onclick=()=>{interactive=false;scrollCommit=null;state=initial();render()};
+$('#quickDate').innerHTML=dates.map(d=>'<option value="'+d+'">'+labelDay(d)+(d>31?', 2027':', 2026')+'</option>').join('');
+$('#quickDate').onchange=e=>{
+ interactive=true;
+ const next=Number(e.target.value);
+ moveTo(next);
+ render();
+ if(next===9)$('#scenarios button:nth-child(2)').focus({preventScroll:true});
+};
+const metrics=['Beginning Balance','Scheduled In','Scheduled Out','Projected Closing Cash'];
+$('#kpis').innerHTML=metrics.map(s=>'<div class="kpi"><small>'+s+'</small><div class="value"></div></div>').join('');
+const frames=new WeakMap();
+function counter(node,target){
+ const from=node.amount??target;
+ cancelAnimationFrame(frames.get(node));
+ const start=performance.now();
+ function tick(now){
+  const t=reduced.matches||from===target?1:Math.min(1,Math.max(0,(now-start)/540));
+  node.amount=t===1?target:Math.round((target+(from-target)*(1-t)**3)*1000)/1000;
+  node.textContent=money(node.amount);
+  if(t<1)frames.set(node,requestAnimationFrame(tick));
+ }
+ tick(start);
+}
+function drawPlot(current,months){
+ const data=state.view?months:current.weeks;
+ const ceiling=state.view?50:25;
+ const root=$('#bars');
+ const unconfirmed=state.mode===0;
+ $('#emptyPlot').hidden=!unconfirmed;
+ if(unconfirmed) state.bucket=-1;
+ if(root.childElementCount!==data.length){
+  root.innerHTML=data.map(()=>'<button type="button" class="barslot"><span class="bar"><span></span></span><span class="bar current"><span></span></span><span class="bar actual"><span></span></span><small></small></button>').join('');
+  $('.axis').innerHTML=Array.from({length:6},(_,i)=>'<div style="bottom:'+i*20+'%"><span>'+i*ceiling/5+'</span></div>').join('');
+ }
+ data.forEach((d,i)=>{
+  const slot=root.children[i];
+  slot.disabled=unconfirmed;
+  slot.lastElementChild.textContent=d.label;
+  [d.baseline,d.scheduled,d.actual].forEach((v,j)=>{
+   const bar=slot.children[j];
+   bar.style.height=v/ceiling*100+'%';
+   bar.style.opacity=v?1:0;
+   bar.firstElementChild.textContent=v||'';
+  });
+  slot.setAttribute('aria-pressed',String(state.bucket===i));
+  slot.onclick=()=>{
+   state.bucket=state.bucket===i?-1:i;
+   drawPlot(current,months);
+  };
+  slot.setAttribute('aria-label',d.label+'. Baseline '+money(d.baseline)+', scheduled '+money(d.scheduled)+', received '+money(d.actual));
+ });
+ const bucket=data[state.bucket];
+ $('#breakdown').innerHTML=bucket?'<b>'+(state.view?'':periods[state.month].short.slice(0,3)+' ')+bucket.label+'</b><span>Current + actual vs. baseline <b>'+signed(bucket.delta)+'</b></span><span>Actual vs. baseline <b>'+signed(bucket.actualDelta)+'</b></span>':'';
+ $('#chartNote').textContent=(state.view?'December 2026 – January 2027 · Monthly totals':periods[state.month].name)+(unconfirmed?'':' · Select a column for variance');
+}
+const varianceText=value=>state.mode===0?'—':signed(value);
+const summary=(label,value)=>'<div><small>'+label+'</small><b>'+value+'</b></div>';
+function drawForecast({selected:m,months,items}){
+ $('#inlineMove').hidden=state.mode!==2;
+ $('#quickDate').value=String(state.date);
+ select('#scenarios',state.mode);select('#months',state.month);select('#views',state.view);
+ const values=[m.opening,m.scheduled,m.out,m.closing];
+ all('.value').forEach((n,i)=>counter(n,values[i]));
+ drawPlot(m,months);
+ $('#variance').dataset.period=periods[state.month].name+' totals';
+ $('#variance').innerHTML=summary('Actual receipts',money(m.actual))+summary('Current + actual vs. baseline',varianceText(m.delta))+summary('Actual vs. baseline',varianceText(m.actualDelta));
+ const note=['Variance is available once a payment date is confirmed.','Two scheduled receipts · '+items.map(t=>labelDay(t.day)).join(' and ')+'.','First payment moved to '+labelDay(state.date)+'. Original baseline preserved.','First installment received. The balance remains scheduled.','Both payments received. No scheduled balance remains.'][state.mode];
+ $('#scenarioNote').textContent=note;
+}
+const slots=[9,16,23,30,37];
+
+const tableHead=(unit,labels)=>'<thead><tr><th scope="col">'+unit+'</th>'+labels.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead>';
+const tableRow=(name,cells,attrs='')=>'<tr '+attrs+'><th scope="row">'+name+'</th>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+function drawPlanner({items,months}){
+ const open=state.mode===0, day=state.date;
+ select('#dates',open?-1:dates.indexOf(day));
+ $('#dateNote').textContent=open||state.mode>=3?'Choose a date to replay both installments as unpaid commitments.':
+ day===9?'Both payments match the original schedule. Payment 2 stays on Dec 23.':
+ day>31?'Payment 1 moves to January. December closes '+money(installment)+' lower.':
+ 'Payment 1 moves to '+labelDay(day)+'. The December total stays the same.';
+ const prior=$('#firstPayment')?.getBoundingClientRect();
+ const byDate=slots.map(d=>distribution(items,d,d));
+ const original=byDate.map(d=>d.baseline?'<span class="original">'+d.baseline+'M</span>':'');
+ const rows=items.map((item,i)=>tableRow('Payment '+(i+1),slots.map(d=>{
+  if(open||item.day!==d)return '';
+  const paid=item.status==='paid';
+  return '<span id="'+(i?'secondPayment':'firstPayment')+'" class="payment'+(paid?' paid':'')+'" aria-label="'+(paid?'Received ':'Scheduled ')+money(item.amount)+'">'+item.amount+'M'+(paid?' ✓':'')+'</span>';
+ }))).join('');
+ const changes=byDate.map(d=>d.delta?'<span class="'+(d.delta>0?'green':'amber')+'">'+(d.delta>0?'+':'−')+Math.abs(d.delta)+'M</span>':'');
+ $('#calendar').innerHTML='<table aria-label="Payments by date in IDR millions">'+tableHead('IDR M',slots.map(labelDay))+'<tbody>'+
+  tableRow('Baseline',original)+rows+tableRow('Change',changes,'class="change"')+'</tbody></table>';
+ if(!open)all('#calendar tr').forEach(r=>r.cells[slots.indexOf(day)+1].classList.add('target'));
+ const chip=$('#firstPayment');
+ if(prior&&chip&&!reduced.matches){
+  const dx=prior.left-chip.getBoundingClientRect().left;
+  if(Math.abs(dx)>1)chip.animate([{transform:'translateX('+dx+'px)'},{transform:'translateX(0)'}],{duration:460,easing:'cubic-bezier(.22,.7,.3,1)'});
+ }
+ const previous=all('#rollover td').map(td=>td.textContent);
+ const cashRow=(title,key)=>tableRow(title,months.map(m=>{
+  const n=key==='out'?-m[key]:m[key];
+  return (key==='opening'||key==='closing'?money(n):signed(n)).replace('IDR ','');
+ }),'data-field="'+key+'"');
+ $('#rollover').innerHTML='<table aria-label="Monthly cash flow in IDR">'+tableHead('Cash flow · IDR',months.map(m=>m.label))+
+  '<tbody>'+cashRow('Opening balance','opening')+cashRow('Scheduled in','scheduled')+cashRow('Actual receipts','actual')+cashRow('Scheduled out','out')+
+  '</tbody><tfoot>'+cashRow('Closing cash','closing')+'</tfoot></table>';
+ if(previous.length&&!reduced.matches)all('#rollover td').forEach((td,i)=>{
+  if(previous[i]!==td.textContent)td.animate([{backgroundColor:'#367df05c'},{backgroundColor:'transparent'}],{duration:850});
+ });
+ $('#count').textContent=state.history.length;
+ $('#history').innerHTML=state.history.length?state.history.map(e=>'<li>'+labelDay(e.from)+' → '+labelDay(e.to)+' · '+money(installment)+'</li>').join(''):'<li>No changes yet.</li>';
+}
+// Use the same zero-based range for both months and all invoice scenarios.
+const cashScale=Math.ceil(Math.max(invoice.opening,invoice.opening+invoice.amount-invoice.outflow)/50)*50;
+$('.cashScale').innerHTML=Array.from({length:5},(_,i)=>'<span>'+i*cashScale/4+'</span>').join('');
+function drawIntelligence({items,selected:m}){
+ select('#reportMonth',state.month);
+ const cashOnly=m.opening+m.actual-m.out;
+ $('#startCash').textContent=money(m.opening);
+ $('#receivedCash').textContent=signed(m.actual);
+ $('#pendingCash').textContent=signed(m.scheduled);
+ $('#outgoingCash').textContent=signed(-m.out);
+ $('#endCash').textContent=money(m.closing);
+ $('#withoutPending').textContent=money(cashOnly);
+ $('#withPending').textContent=money(m.closing);
+ const hasPending=m.scheduled>0;
+ $('#baseLabel').textContent=hasPending?'If no more payments arrive':'Projected closing balance';
+ $('#collectionCase').hidden=!hasPending;
+ $('.comparison').classList.toggle('single',!hasPending);
+ all('.cashBase').forEach(el=>el.style.width=(100*cashOnly/cashScale)+'%');
+ $('#cashLift').style.width=(100*m.scheduled/cashScale)+'%';
+ $('#cashImpact').textContent=m.scheduled
+  ? 'Scheduled collections would add '+money(m.scheduled)+' to the closing balance.'
+  : state.mode===0?'No payment date is confirmed yet. The forecast excludes this invoice.'
+  : m.actual?'All payments due this month have been received and are included in the balance.'
+  : 'No collections are scheduled this month. The balance carries over from last month.';
+ const paid=items.filter(x=>x.status==='paid').length;
+ $('#metrics').innerHTML=summary('Change from opening balance',signed(m.closing-m.opening))+summary('Invoice payments',state.mode===0?'Awaiting reply':paid+' of '+items.length+' received')+summary('Collections vs. baseline',varianceText(m.delta));
+ const gap=Math.max(0,m.out-m.opening-m.actual-m.scheduled);
+ $('#gap').textContent=gap?'Projected cash shortfall · '+money(gap):'No cash shortfall projected at month-end.';
+}
+function render(){
+ const snapshot=model();
+ drawForecast(snapshot);drawPlanner(snapshot);drawIntelligence(snapshot);
+}
+render();
+
+// The ledger includes one overdue invoice without a confirmed date.
+const ledger=[[15,50,true,false],[16,30,true,true],[17,20,false,false],[18,50,false,true]];
+$('#ledger').innerHTML=ledger.map(([id,amount,late,confirmed])=>'<div class="row"><div class="tile">'+icon('doc')+'</div><div><b>INV-2026-0'+id+'</b><small>'+(confirmed?'Date confirmed':'Date unknown')+'</small></div><div class="right"><b>'+money(amount)+'</b><small class="due">Outstanding</small></div></div>').join('');
+const events=[['Nov 27','Pre-due reminder'],['Nov 30','Due date reminder'],['Dec 1','Overdue reminder'],['Dec 3','Intelligent follow-up'],['Dec 4','Customer response'],['Dec 4','Payment commitment']];
+$('#steps').insertAdjacentHTML('beforeend',events.map(([when,name])=>'<div class="step">'+name+'<time>'+when+'</time></div>').join(''));
+function connect(){
+ // Route the two extracted amounts to the forecast, in document coordinates.
+ const section=$('#forecast').getBoundingClientRect(),middle=section.width/2;
+ const pinBox=$('#conversation .pin').getBoundingClientRect();
+ const bottomGap=pinBox.bottom-$('.split').getBoundingClientRect().bottom;
+ const y=bottomGap+(parseFloat(getComputedStyle($('.conversation')).transform.split(', ')[5])||0);
+ $('#transfer').innerHTML=all('.split>div').map((chip,i)=>{
+  const box=chip.getBoundingClientRect(),x=box.left+box.width/2,c=i?'#46e7bb':'#4285ff';
+  const d='M'+x+' '+(-y)+' C'+x+' '+(35-y*.4)+' '+middle+' '+(-y*.34)+' '+middle+' 37';
+  return '<path d="'+d+'" stroke="'+c+'" opacity=".25"/><path class="token" d="'+d+'" stroke="'+c+'" stroke-width="2" pathLength="1" stroke-dasharray="1"/><circle cx="'+middle+'" cy="37" r="3" fill="'+c+'"/>';
+ }).join('');
+ const links=$('.links'),box=links.getBoundingClientRect(),engine=$('.engine>div').getBoundingClientRect();
+ const dest=(engine.top+engine.height/2-box.top)*420/box.height;
+ links.innerHTML=all('.source').map((s,i)=>{
+  const r=s.getBoundingClientRect(),start=(r.top+r.height/2-box.top)*420/box.height;
+  const path='M0 '+start+' C85 '+start+' 58 '+dest+' 175 '+dest;
+  const color=i<3?'#508dff':'#43dfba';
+  return '<path d="'+path+'" fill="none" stroke="'+color+'" opacity=".62" stroke-width="1.6" '+(i>2?'stroke-dasharray="5 4"':'')+'/><path d="'+path+'" stroke-width="4" stroke="'+color+'" stroke-linecap="round" fill="none" class="stream" pathLength="200" style="animation-delay:-'+i*.7+'s;animation-duration:2.6s"/>';
+ }).join('');
+}
+const observer=new IntersectionObserver(entries=>{
+ for(const entry of entries)entry.target.classList.toggle('waiting',!entry.isIntersecting);
+},{rootMargin:'0px 0px 0px 0px'});
+all('.reveal').forEach(n=>observer.observe(n));
+const clamp=x=>Math.max(0,Math.min(x,1)),steps=all('.step'),articles=all('article');
+let stage=-1,reply=-1,late=null,beacon='',scheduledFrame=false;
+function timeline(index){
+ if(stage===index)return;
+ stage=index;
+ $('#steps').style.setProperty('--i',index);
+ $('#steps').style.setProperty('--complete',index*20+'%');
+ $('#runner').innerHTML=icon(index===5?'check':index===4?'mail':'send');
+ steps.forEach((s,i)=>{s.classList.toggle('done',i<=index);s.classList.toggle('active',i===index)});
+}
+function email(index){
+ if(reply===index)return;
+ reply=index;
+ articles.forEach((a,i)=>a.classList.toggle('offstage',index<i));
+ $('.thread').classList.toggle('extract',index>=2);
+ $('#commitments').classList.toggle('offstage',index<2);
+}
+const desktop=matchMedia('(min-width:1001px)');
+function scrollScene(){
+ scheduledFrame=false;
+ const h=innerHeight,top=$('header').offsetHeight;
+ const boxes=['#problem','#connected','#collection','#conversation','#forecast'].map(id=>$(id).getBoundingClientRect());
+ const [problem,data,collect,conversation,forecast]=boxes;
+ const pin=desktop.matches&&!reduced.matches;
+ const sceneProgress=(box,section)=>{
+  const duration=box.height-$(section+' .pin').offsetHeight;
+  return pin&&duration>120?clamp((top-box.top)/duration):clamp((h*.75-box.top)/(box.height*.75));
+ };
+ const emailProgress=sceneProgress(conversation,'#conversation');
+ const ledgerLate=problem.top<h*.38||reduced.matches;
+ const showCommit=$('#kpis').getBoundingClientRect().top<h*.87||forecast.top<=top+5||reduced.matches;
+ if(forecast.top<h*1.25&&forecast.top>-100){
+  const t=clamp((h*1.03-forecast.top)/(h*.52));
+  all('#transfer .token').forEach((el,i)=>el.style.strokeDashoffset=reduced.matches?0:1-clamp((t-i*.08)*1.12));
+ }
+ const symbol=forecast.top<h*.6?'chart':conversation.top<h*.5?(emailProgress>.5?'check':'mail'):collect.top<h*.5?'send':data.top<h*.5?'db':'doc';
+ const progress=clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-h));
+ $('#progress').style.transform='scaleX('+progress+')';
+ if(ledgerLate!==late){
+  late=ledgerLate;
+  all('.due').forEach((el,i)=>{
+   const isLate=ledger[i][2]&&late;
+   el.textContent=isLate?'Overdue':'Outstanding';el.classList.toggle('red',isLate);
+  });
+ }
+ if(beacon!==symbol){
+  beacon=symbol;$('#beacon').innerHTML=icon(symbol);
+  if(!reduced.matches)$('#beacon .ico').animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:320});
+ }
+ timeline(reduced.matches?5:Math.round(sceneProgress(collect,'#collection')*5));
+ email(reduced.matches?2:Math.min(2,Math.floor(emailProgress*3.5)));
+ if(!interactive&&scrollCommit!==showCommit){
+  scrollCommit=showCommit;state.mode=showCommit?1:0;render();
+ }
+ if(!reduced.matches&&scrollY<h*1.2){
+  const t=clamp(scrollY/h);
+  $('#floatInvoice').style.opacity=String(1-t*.7);
+  $('.heroArt').style.translate='0 '+t*65+'px';
+ }
+}
+function schedule(){
+ if(!scheduledFrame){scheduledFrame=true;requestAnimationFrame(scrollScene)}
+}
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',()=>{connect();schedule()});
+reduced.addEventListener('change',schedule);
+connect();scrollScene();
+all('[data-demo]').forEach(b=>b.onclick=()=>{
+ $('#copyNote').textContent='Copy the address to contact us using your email app.';
+ $('#contact').showModal();
+});
+$('#copy').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText('sales@datautomasi.com');
+  $('#copyNote').textContent='Email address copied. No message was sent.';
+ }catch{
+  const range=document.createRange();range.selectNodeContents($('.contactLine'));
+  const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+  $('#copyNote').textContent='Address selected. Use Copy on your device.';
+ }
+};
+$('#policies').onclick=()=>$('#rules').showModal();
+all('#rules details').forEach(d=>d.ontoggle=()=>{
+ if(d.open)all('#rules details').forEach(other=>{if(other!==d)other.open=false});
+});
+all('dialog').forEach(dialog=>{
+ dialog.querySelector('.close').onclick=()=>dialog.close();
+ dialog.onclick=e=>{
+  const r=dialog.getBoundingClientRect();
+  if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
+ };
+});
+</script></body></html>
