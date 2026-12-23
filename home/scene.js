@@ -46,12 +46,53 @@ function measure(){
   request()
 }
 function request(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame)}
+// Wait for the real animation event. A cancellation (e.g. reduced motion)
+// should settle the entire headline immediately.
+function completed(element, name){
+  const animation=element.getAnimations?.().find(a=>a.animationName===name)
+  if(!animation) return false
+  return new Promise(resolve=>{
+    animation.addEventListener('finish',()=>resolve(true),{once:true})
+    animation.addEventListener('cancel',()=>resolve(false),{once:true})
+  })
+}
+async function revealBrand(){
+  const title=headline.querySelector('h1')
+  const name=title.textContent
+  try{
+    headline.dataset.reveal='polish'
+    const polished=await completed($('.sweep'),'polish')
+    root.classList.remove('cooled')
+    if(!polished || motion.matches) return
+
+    // Inline spans retain the original font kerning. Restore plain text at rest.
+    let index=0
+    title.setAttribute('aria-label',name)
+    title.replaceChildren(...Array.from(name,char=>{
+      if(char===' ') return char
+      const letter=document.createElement('span')
+      letter.textContent=char
+      letter.style.setProperty('--i',index++)
+      return letter
+    }))
+    headline.dataset.reveal='name'
+    if(!await completed(title.lastElementChild,'brand-letter')) return
+    title.textContent=name
+    if(motion.matches) return
+    headline.dataset.reveal='tagline'
+    await completed(headline.querySelector('p span:last-child'),'brand-word')
+  }finally{
+    if(title.childElementCount) title.textContent=name
+    title.removeAttribute('aria-label')
+    delete headline.dataset.reveal
+  }
+}
 function finish(cool=false){
   intro=false
   root.classList.remove('opening')
   if(cool){
     root.classList.add('cooled')
-    setTimeout(()=>root.classList.remove('cooled'),1420)
+    revealBrand()
   }
   skip.hidden=true
   torch=null

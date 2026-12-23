@@ -41,8 +41,39 @@ details{position:relative}
 .cooled .sweep{animation:polish 1.35s ease-in-out}
 @keyframes polish{0%{opacity:0}40%,60%{opacity:1}100%{opacity:0;mask-position:0 0}}
 h1{margin:0;font-size:clamp(19px,min(3.48vw,6.3vh),76px);font-weight:500;letter-spacing:.185em;line-height:1.25;white-space:nowrap;text-indent:.185em;background:linear-gradient(#fff 16%,#e6f1ff 54%,#9eb4d0 100%);background-clip:text;color:transparent;text-shadow:0 0 35px #4885cd35}
-.headline p{margin:clamp(10px,1.9vh,25px) 0 0;color:#c6d8ee;font-size:clamp(18px,min(1.7vw,3.25vh),32px);font-weight:350;letter-spacing:.082em}
-.headline p span{color:#60d6ff}
+.headline p{margin:clamp(10px,1.9vh,25px) 0 0;color:#c6d8ee;font-size:clamp(18px,min(1.7vw,3.25vh),32px);font-weight:350;letter-spacing:.082em;white-space:nowrap}
+.headline .diamond{
+  color:#53d9ff;font-size:.5em;line-height:0;vertical-align:.26em;
+  letter-spacing:0;margin-inline:.28em;
+}
+.headline[data-reveal="polish"] h1,
+.headline[data-reveal="polish"] p,
+.headline[data-reveal="name"] p{opacity:0}
+.headline[data-reveal="name"] h1{background:none;text-shadow:none}
+.headline[data-reveal="name"] h1 span{
+  background:linear-gradient(#fff 16%,#e6f1ff 54%,#9eb4d0 100%);
+  background-clip:text;
+  animation:brand-letter .48s cubic-bezier(.22,.61,.36,1) calc(var(--i) * 23ms) both;
+}
+@keyframes brand-letter{
+  from{opacity:0;text-shadow:none}
+  60%{text-shadow:0 0 .32em #89d8ff55}
+  to{opacity:1;text-shadow:0 0 35px #4885cd35}
+}
+.headline[data-reveal="tagline"] p span{
+  animation:brand-word .32s cubic-bezier(.25,.65,.3,1) both;
+}
+.headline[data-reveal="tagline"] p .diamond{animation-name:brand-diamond}
+.headline[data-reveal="tagline"] p :nth-child(2){animation-delay:.32s}
+.headline[data-reveal="tagline"] p :nth-child(3){animation-delay:.64s}
+.headline[data-reveal="tagline"] p :nth-child(4){animation-delay:.96s}
+.headline[data-reveal="tagline"] p :nth-child(5){animation-delay:1.28s}
+@keyframes brand-word{from{opacity:0}to{opacity:1}}
+@keyframes brand-diamond{
+  from{opacity:0;text-shadow:none}
+  48%{opacity:1;color:#a4edff;text-shadow:0 0 .65em #53d9ffbd}
+  to{opacity:1;color:#53d9ff;text-shadow:none}
+}
 .explore{display:inline-flex;flex-direction:column;align-items:center;gap:13px;font-size:11px;text-transform:uppercase;font-weight:500;letter-spacing:.22em;text-indent:.22em;color:#deeefe;padding:12px;white-space:nowrap}
 .explore i{width:20px;height:32px;border:1.4px solid #deefffd6;border-radius:20px;box-shadow:0 0 14px #0a519959;background:#03112752}
 .explore i:before{content:"";display:block;width:3px;height:7px;margin:6px auto;border-radius:5px;background:#93eaff;box-shadow:0 0 7px #66dcff;animation:wheel 2s infinite}
@@ -99,7 +130,7 @@ dialog a{color:var(--blue)}
 .opening .portal,.opening footer{visibility:hidden}
 .opening header{pointer-events:none}
 .opening header:focus-within{opacity:1!important}
-.cooled :is(.sky,#dust,.emblem:before,header,.headline,.explore){animation:arrive .95s both}
+.cooled :is(.sky,#dust,.emblem:before,header,.explore){animation:arrive .95s both}
 @keyframes arrive{from{opacity:0}}
 @media(max-aspect-ratio:6/5){
  :root{--mark:min(64vw,48vh);--cy:40%}
