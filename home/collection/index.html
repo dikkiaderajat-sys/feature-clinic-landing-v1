@@ -132,6 +132,7 @@ b,strong{font-weight:610}
 .link .ico,.reset .ico{width:17px}
 .intro .link{margin-top:24px}
 .panel,dialog{background:linear-gradient(120deg,#0f1c32,#091324 76%);border:1px solid #92b6ed38;border-radius:22px;box-shadow:0 20px 60px #0003;padding:clamp(24px,2.2vw,40px)}
+.timelineTrack{display:contents}
 .timeline>.between{padding-bottom:22px;border-bottom:1px solid var(--line)}
 #steps{position:relative;margin:18px 0;--step:clamp(50px,6.9vh,70px)}
 #steps:before{content:"";position:absolute;left:17px;top:calc(var(--step) / 2);bottom:calc(var(--step) / 2);width:1px;background:linear-gradient(#488dff var(--complete,0%),#203453 0)}
@@ -473,6 +474,32 @@ article p{font-size:14px}
 .gmail{font-size:0;gap:0}
 .cashMath .between,.comparison .between{font-size:12px}
 }
+/* Mobile collection timeline. Reserve one short scroll interval per event. */
+@media(max-width:1000px) and (prefers-reduced-motion:no-preference){
+ .timelineTrack{display:block;--travel:clamp(460px,63svh,620px)}
+ .timeline.reveal{transform:none;transition:opacity .32s}
+ #steps{--step:clamp(50px,6.9svh,70px)}
+ #runner{top:calc(var(--step) * .5);transition:background-color .16s,color .16s;
+  transform:translateY(calc(-50% + var(--position,0) * var(--step)))}
+ #steps:before{background:#233853}
+ #steps:after{content:"";position:absolute;left:17px;top:calc(var(--step) / 2);
+  bottom:calc(var(--step) / 2);width:2px;background:#488dff;transform-origin:top;
+  transform:scaleY(var(--progress,0))}
+ .step{transition:color .14s;isolation:isolate;z-index:1}
+ .step:after{content:"";position:absolute;inset:3px -7px;border-radius:10px;z-index:-1;
+  background:linear-gradient(90deg,#347dff26,#347dff0a);opacity:0;transition:opacity .15s}
+ .step.active:after{opacity:1}
+ .step.active time{color:#99c8ff}
+ .step.active:last-child,.step.active:last-child time{color:var(--green)}
+ .step.active:last-child:after{background:#39dbae12}
+ #runner{z-index:2}
+ #runner.committed{background:var(--green);color:#081928}
+}
+@media(max-width:1000px) and (min-height:650px) and (prefers-reduced-motion:no-preference){
+ .timelineTrack{--anchor:calc(var(--nav) + clamp(8px,(100svh - 660px) * .48,165px))}
+ .timelineTrack:after{content:"";display:block;height:var(--travel)}
+ .timeline{position:sticky;top:var(--anchor)}
+}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .offstage,.waiting,.waiting .row{opacity:1!important;transform:none!important}
@@ -663,10 +690,12 @@ select:focus-visible{outline:2px solid #91beff}
 <div class="pin">
 <div class="intro"><div class="label">Automated collection</div><h2>The right reminder.<br>At the right time.</h2><p>Every outstanding invoice, intelligently followed up.</p>
 <button class="link" id="policies">Explore collection rules <svg class="ico " aria-hidden="true"><use href="#plus"/></svg></button></div>
+<div class="timelineTrack">
 <div class="panel timeline reveal">
 <div class="between"><div class="flex"><span class="tile"><svg class="ico " aria-hidden="true"><use href="#doc"/></svg></span><div><h3>INV-2026-015</h3><small>Example Industries</small></div></div><div class="right"><b>IDR 50,000,000</b><small>Due Nov 30, 2026</small></div></div>
 <div id="steps"><span id="runner"><svg class="ico " aria-hidden="true"><use href="#mail"/></svg></span></div>
 <div class="policy">Reminders follow your rules and adapt to each reply.</div>
+</div>
 </div></div></section>
 <section class="scene staged" id="conversation">
 <div class="pin">
@@ -1064,12 +1093,75 @@ const observer=new IntersectionObserver(entries=>{
 all('.reveal').forEach(n=>observer.observe(n));
 const clamp=x=>Math.max(0,Math.min(x,1)),steps=all('.step'),articles=all('article');
 let stage=-1,reply=-1,late=null,beacon='',scheduledFrame=false;
+const track=$('.timelineTrack'),panel=$('.timeline'),rail=$('#steps'),runner=$('#runner');
+const mobilePin=matchMedia('(min-height:650px)');
+let lastPosition=-1,markerTarget=0,markerFrame=0,restTimer=0,lastTick=0;
+function paintMarker(position){
+ if(lastPosition===position)return;
+ lastPosition=position;
+ rail.style.setProperty('--position',position);
+ rail.style.setProperty('--progress',position/(steps.length-1));
+ timeline(Math.round(position));
+}
+function animateMarker(now){
+ markerFrame=0;
+ if(desktop.matches||reduced.matches)return;
+ const elapsed=Math.max(0,now-lastTick);
+ lastTick=now;
+ const delta=markerTarget-lastPosition;
+ const next=markerTarget-delta*Math.exp(-elapsed/38);
+ if(Math.abs(markerTarget-next)<.002)paintMarker(markerTarget);
+ else{
+  paintMarker(next);
+  markerFrame=requestAnimationFrame(animateMarker);
+ }
+}
+function followMarker(position){
+ if(position===markerTarget&&lastPosition>=0)return;
+ markerTarget=position;
+ clearTimeout(restTimer);
+ if(lastPosition<0||Math.abs(position-lastPosition)>1.5){
+  cancelAnimationFrame(markerFrame);
+  markerFrame=0;
+  paintMarker(position);
+ }else if(!markerFrame){
+  lastTick=performance.now();
+  markerFrame=requestAnimationFrame(animateMarker);
+ }
+ // Settle just the indicator, never the page or the visitor's scroll position.
+ if(!Number.isInteger(position))restTimer=setTimeout(()=>followMarker(Math.round(position)),100);
+}
+function mobileTimeline(headerHeight){
+ const last=steps.length-1;
+ let phase;
+ if(mobilePin.matches){
+  // The wrapper stays in the document flow while the invoice is pinned.
+  const rect=track.getBoundingClientRect();
+  const distance=rect.height-panel.getBoundingClientRect().height;
+  const start=parseFloat(getComputedStyle(panel).top);
+  phase=clamp((start-rect.top)/Math.max(1,distance))*last;
+ }else{
+  // Short screens keep native scrolling. Follow the row at the reading line.
+  const rect=rail.getBoundingClientRect();
+  const line=headerHeight+(innerHeight-headerHeight)*.49;
+  phase=clamp(((line-rect.top)*steps.length/rect.height-.5)/last)*last;
+ }
+ // Ease into each stop without queuing animations behind a fast swipe.
+ const whole=Math.floor(phase),t=clamp((phase-whole-.09)/.82);
+ const position=whole+t*t*(3-2*t);
+ followMarker(position);
+}
 function timeline(index){
  if(stage===index)return;
  stage=index;
  $('#steps').style.setProperty('--i',index);
  $('#steps').style.setProperty('--complete',index*20+'%');
- $('#runner').innerHTML=icon(index===5?'check':index===4?'mail':'send');
+ const glyph=index===5?'check':index===4?'mail':'send';
+ if(runner.dataset.glyph!==glyph){
+  runner.innerHTML=icon(glyph);
+  runner.dataset.glyph=glyph;
+ }
+ runner.classList.toggle('committed',index===steps.length-1);
  steps.forEach((s,i)=>{s.classList.toggle('done',i<=index);s.classList.toggle('active',i===index)});
 }
 function email(index){
@@ -1111,7 +1203,15 @@ function scrollScene(){
   beacon=symbol;$('#beacon').innerHTML=icon(symbol);
   if(!reduced.matches)$('#beacon .ico').animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:320});
  }
- timeline(reduced.matches?5:Math.round(sceneProgress(collect,'#collection')*5));
+ if(reduced.matches||desktop.matches){
+  if(lastPosition>=0){
+   clearTimeout(restTimer);
+   cancelAnimationFrame(markerFrame);
+   markerFrame=0;
+   lastPosition=-1;
+  }
+  timeline(reduced.matches?steps.length-1:Math.round(sceneProgress(collect,'#collection')*(steps.length-1)));
+ }else mobileTimeline(top);
  email(reduced.matches?2:Math.min(2,Math.floor(emailProgress*3.5)));
  if(!interactive&&scrollCommit!==showCommit){
   scrollCommit=showCommit;state.mode=showCommit?1:0;render();
