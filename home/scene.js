@@ -3,7 +3,7 @@
 const $=q=>document.querySelector(q)
 const root=document.documentElement
 const sky=$('.sky'), dust=$('#dust'), ctx=dust.getContext('2d')
-const emblem=$('.emblem'), headline=$('.headline'), hint=$('.explore'), contact=$('footer')
+const emblem=$('.emblem'), headline=$('.headline'), hint=$('.explore')
 const skip=$('#skip'), menu=$('details'), dialog=$('dialog'), logo=$('#logo')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const low=(navigator.hardwareConcurrency||8)<=4 || (navigator.deviceMemory||8)<=4
@@ -181,7 +181,7 @@ function orbit(s){
 function render(now,dt){
   const reduced=motion.matches
   const stage=reduced?(t<.17?0:stop):t
-  const p=span(stage,.01,.76), appear=span(stage,.11,.67),end=span(stage,stop-.68,stop)
+  const p=span(stage,.01,.76), appear=span(stage,.11,.67)
   const quiet=selected!==null
   const movement=reduced?0:1
   const zOffset=flying?smooth((now-flying.time)/315):0
@@ -197,15 +197,11 @@ function render(now,dt){
   visibility(headline,heading)
   headline.style.transform='translate(-50%,'+(-p*h*.06)+'px) scale('+(1-p*.33)+')'
   visibility(hint,1-span(stage,0,.21))
-  visibility(contact,end)
-  const current=stage<.28?'home':t>stop-.25?'contact':'solutions'
+  const current=stage<.28?'home':'solutions'
   if(root.dataset.current!==current){
     root.dataset.current=current
-    for(const name of ['home','contact']){
-      const link=$('.'+name)
-      if(current===name)link.setAttribute('aria-current','location')
-      else link.removeAttribute('aria-current')
-    }
+    if(current==='home')$('.home').setAttribute('aria-current','location')
+    else $('.home').removeAttribute('aria-current')
     menu.classList.toggle('current',current==='solutions')
   }
   const phase=orbit(clamp((stage-.78)*stop/(stop-.78),0,stop))
@@ -368,7 +364,7 @@ if(intro&&ctx&&typeof createForge==='function'){
   }).catch(()=>finish())
   setTimeout(()=>{if(intro&&!torch)finish()},2600)
 }else finish()
-if(location.hash==='#contact')go(stop)
+if(location.hash==='#contact')$('.contact').focus()
 if(location.hash==='#solutions')go(.795)
 })()
 
