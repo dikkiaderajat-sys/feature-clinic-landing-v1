@@ -8,7 +8,7 @@ const skip=$('#skip'), menu=$('details'), dialog=$('dialog'), logo=$('#logo')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const low=(navigator.hardwareConcurrency||8)<=4 || (navigator.deviceMemory||8)<=4
 const portals=[...document.querySelectorAll('.portal')].map(el=>({
-  el, tilt:+el.dataset.tilt, scale:+el.dataset.size, lift:+el.dataset.lift, hover:0
+  el, caption:el.querySelector('.caption'), tilt:+el.dataset.tilt, scale:+el.dataset.size, lift:+el.dataset.lift, hover:0
 }))
 const n=portals.length, tau=2*Math.PI
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x))
@@ -16,6 +16,7 @@ const mix=(a,b,t)=>a+(b-a)*t
 const smooth=x=>clamp(x)**2*(3-2*clamp(x))
 const span=(x,a,b)=>smooth((x-a)/(b-a))
 let w,h,lens,compact,flat,unit,range,ratio,base
+let mobileOrbit,markScale,orbitWidth,orbitHeight,orbitTilt
 let t=0,x=0,y=0,xAim=0,yAim=0,clock=0,previous=0,raf=0,lastDust=-100
 let intro=root.classList.contains('opening'), torch, start, selected=null, flying=null
 const stop=n+1
@@ -30,6 +31,8 @@ function measure(){
   w=innerWidth; h=innerHeight
   compact=w<760&&w/h<1.16 || w/h<.83
   flat=h<550&&w>h
+  mobileOrbit=n===2 && (compact || (flat && w<=960))
+  root.classList.toggle('mobile-orbit',mobileOrbit)
   ratio=Math.min(devicePixelRatio||1,low?1:1.6)
   dust.width=w*ratio; dust.height=h*ratio
   ctx?.setTransform(ratio,0,0,ratio,0,0)
@@ -37,7 +40,23 @@ function measure(){
   root.style.setProperty('--lens',lens+'px')
   base=compact?Math.min(w*.86,h*.42,405):Math.min(w*.284,h*.415,480)
   if(flat)base=Math.min(w*.305,h*.55)
-  for(const {el} of portals) el.style.width=base+'px'
+  if(mobileOrbit){
+    orbitWidth=Math.min(w*.297,h*.58)
+    orbitHeight=h*(flat ? .167 : .16)
+    orbitTilt=h*(flat ? .048 : h<740 ? .072 : .09)
+    markScale=Math.min(w*.36,h*(flat ? .201 : .184),202)/(.698*emblem.offsetWidth)
+    base=Math.min(w*.71,h*(flat ? .286 : .262),370)
+  }
+  for(const {el,caption} of portals){
+    el.style.width=base+'px'
+    if(!mobileOrbit){
+      el.classList.remove('lower')
+      el.style.removeProperty('--light')
+      caption.style.removeProperty('transform')
+      caption.style.removeProperty('opacity')
+      caption.style.removeProperty('pointer-events')
+    }
+  }
   unit=motion.matches?h/stop:Math.max(h*.94,440)
   $('main').style.height=h+unit*stop+'px'
   range=root.scrollHeight-h
@@ -105,18 +124,54 @@ function go(value){
   menu.open=false
   scrollTo({top:range*value/stop,behavior:motion.matches?'instant':'smooth'})
 }
+// Project the same inclined orbit for both the light trail and the two links.
+function orbitPoint(a){
+  const side=-Math.cos(a),depth=Math.sin(a)
+  return {side,depth,dx:orbitWidth*side,dy:orbitHeight*depth-orbitTilt*side}
+}
+function drawMobilePath(amount,phase){
+  ctx.save()
+  ctx.translate(w/2,h/2)
+  ctx.globalAlpha=amount
+  const light=ctx.createLinearGradient(0,-orbitHeight,0,orbitHeight)
+  light.addColorStop(0,'#72adff4d')
+  light.addColorStop(.55,'#70c7ffa6')
+  light.addColorStop(1,'#9befff70')
+  ctx.strokeStyle=light
+  ctx.lineWidth=1
+  ctx.beginPath()
+  for(let j=0;j<=100;j++){
+    const {dx,dy}=orbitPoint(tau*j/100)
+    ctx.lineTo(dx,dy)
+  }
+  ctx.stroke()
+  // Small moving glints keep the far arc legible during the crossover.
+  for(const offset of [-Math.PI/2,Math.PI/2]){
+    const {dx,dy}=orbitPoint(phase+offset)
+    const glow=ctx.createRadialGradient(dx,dy,0,dx,dy,14)
+    glow.addColorStop(0,'#c4faff')
+    glow.addColorStop(.16,'#59caffab')
+    glow.addColorStop(1,'#0963ff00')
+    ctx.fillStyle=glow
+    ctx.fillRect(dx-14,dy-14,28,28)
+  }
+  ctx.restore()
+}
 function drawField(p,amount){
   if(!ctx)return
   ctx.clearRect(0,0,w,h)
   ctx.save()
   ctx.globalCompositeOperation='lighter'
   const m=motion.matches?0:clock
+  if(mobileOrbit && amount>0)drawMobilePath(amount,p)
   // Three orbital planes. Depth varies around each ellipse and drives trail intensity.
-  const cx=w*.5+x*8, cy=h*(.398+.066*amount)+y*6
+  const cx=w*.5+x*8, cy=h*(.398+(mobileOrbit?.102:.066)*amount)+y*6
   const R=Math.min(w*.515,h*.94)*(1-.17*amount)
   const planes=[[-.225,.248,1,.52,2.78],[.19,.38,.88,.28,5.63],[-.35,.43,1.20,.2,3.9]]
   for(const [slope,axis,size,opacity,seed] of planes){
     ctx.save()
+    const fade=mobileOrbit?1-.78*amount:1
+    ctx.globalAlpha=fade
     ctx.translate(cx,cy)
     ctx.rotate(slope+p*.059)
     const a=R*size, b=a*axis
@@ -130,7 +185,7 @@ function drawField(p,amount){
     for(let j=0;j<(size===1?2:1);j++){
       const u=head+j*Math.PI, dx=a*Math.cos(u),dy=b*Math.sin(u)
       const strength=(.7+.25*Math.sin(u))*clamp(Math.abs(Math.cos(u))*1.45)*opacity*1.85
-      ctx.globalAlpha=clamp(strength)
+      ctx.globalAlpha=clamp(strength)*fade
       const trail=ctx.createLinearGradient(a*Math.cos(u-.48),b*Math.sin(u-.48),dx,dy)
       trail.addColorStop(0,'#227eff00');trail.addColorStop(1,'#91e9ff')
       ctx.strokeStyle=trail;ctx.lineWidth=1.15
@@ -178,6 +233,43 @@ function orbit(s){
   if(s>=n)return lead+(n-1)*arc+(arc-lead)*smooth(s-n)
   return lead+arc*(Math.floor(s)-1+smooth(s%1))
 }
+// One full, reversible revolution after pullback. The two focus positions
+// slow down at the front of the orbit without snapping the user's scroll.
+function mobilePhase(stage){
+  const entry=span(stage,.08,.8)
+  const turn=clamp((stage-.8)/(stop-.8))*2
+  const step=Math.floor(turn)
+  return Math.PI*(.5*entry+step+mix(turn-step,smooth(turn-step),.55))
+}
+function placeMobile(item,angle,p,appear,jump,alpha,active){
+  const {el,caption,tilt,scale,lift,hover}=item
+  const {side,depth,dx,dy}=orbitPoint(angle)
+  // Perspective comes from distance to the camera. Leave a safe inset at
+  // the two lateral extremes, including while a portal has keyboard focus.
+  const distance=1-.29*depth
+  const width=Math.min(base*.71/distance,w*.917-2*Math.abs(dx))
+  const travel=(.35+.65*p)*(1-jump)
+  const px=dx*travel,py=(dy+lift)*travel
+  const zoom=scale*(1+hover*.035)*(.44+.56*p)*(1+jump*1.7)
+  const front=depth>=0
+  visibility(el,appear*alpha)
+  el.style.zIndex=front||jump>0?'3':'1'
+  el.style.width=(width*zoom)+'px'
+  el.style.transform='translate(-50%,-50%) translate3d('+px+'px,'+py+'px,0)'
+  el.style.setProperty('--light',active?1:.91+.15*depth)
+  el.style.setProperty('--angle',(-side*tilt*1.25*(1-hover))+'deg')
+  el.style.setProperty('--pitch',(-5+depth*5)+'deg')
+  el.style.setProperty('--hover',hover)
+  // The caption belongs to the same accessible link. Keep its type readable
+  // independently of distance, with the far label above and the near one below.
+  const lower=dy>=0
+  const captionY=lower ? h*(flat ? .374 : .326) : -h*(flat ? .294 : .284)
+  const copy=span(Math.abs(dy)/h,0,.042)*span(p,.53,1)
+  el.classList.toggle('lower',lower)
+  caption.style.opacity=copy
+  caption.style.pointerEvents=copy>.45?'auto':'none'
+  caption.style.transform='translate(-50%,-50%) translate('+(-px)+'px,'+(captionY-py)+'px)'
+}
 function render(now,dt){
   const reduced=motion.matches
   const stage=reduced?(t<.17?0:stop):t
@@ -186,10 +278,10 @@ function render(now,dt){
   const movement=reduced?0:1
   const zOffset=flying?smooth((now-flying.time)/315):0
   const heading=1-span(stage,.015,.41)
-  const scale=mix(1,compact?.355:flat?.46:.51,p)
-  const anchor=compact ? .159 : n===1 ? .266 : flat ? .37 : .4
-  const markTop=compact?.40:.39
-  const driftX=x*10, driftY=y*7
+  const scale=mix(1,mobileOrbit?markScale:compact?.355:flat?.46:.51,p)
+  const anchor=mobileOrbit ? .5 : compact ? .159 : n===1 ? .266 : flat ? .37 : .4
+  const markTop=mobileOrbit ? (w/h<=1.2?.40:.39) : compact?.40:.39
+  const driftX=x*10*(mobileOrbit?1-p:1), driftY=y*7*(mobileOrbit?1-p:1)
   emblem.style.transform='translate(-50%,-50%) translate3d('+driftX+'px,'+((anchor-markTop)*p*h+driftY)+'px,0) scale('+scale+')'
   emblem.style.opacity=1-zOffset
   sky.style.transform='translate3d('+(-x*7)+'px,'+(-y*6)+'px,0) scale('+(1+.045*p+.035*zOffset)+')'
@@ -204,7 +296,7 @@ function render(now,dt){
     else $('.home').removeAttribute('aria-current')
     menu.classList.toggle('current',current==='solutions')
   }
-  const phase=orbit(clamp((stage-.78)*stop/(stop-.78),0,stop))
+  const phase=mobileOrbit ? mobilePhase(stage) : orbit(clamp((stage-.78)*stop/(stop-.78),0,stop))
   // A common lens projects world X/Y/Z into CSS pixels. UI text remains HTML.
   portals.forEach((item,i)=>{
     const {el,scale:factor,tilt,lift}=item
@@ -212,11 +304,17 @@ function render(now,dt){
     item.hover=mix(item.hover,active?1:0,reduced?1:1-Math.exp(-dt/145))
     const hover=item.hover
     const angle=phase-i*tau/n+movement*.047*Math.sin(clock*.31)
+    const jump=flying?.el===el?zOffset:0
+    const alpha=(quiet&&!active ? .68 : 1)*(1-zOffset)
+    if(mobileOrbit){
+      placeMobile(item,angle,p,appear,jump,alpha,active)
+      return
+    }
     const depth=Math.sin(angle),side=-Math.cos(angle)
     const rest=n===1?0:side
     let posX=.298*rest, posY=.475+.128*depth+.016*rest
     let z=.255*depth, size=1,opacity=1
-    if(n===2&&!compact){
+    if(n===2){
       // Deeper objects pass behind the mark in the crossover.
       const cross=1-span(Math.abs(side),.08,.57)
       posX*=1+.19*depth*depth
@@ -239,21 +337,10 @@ function render(now,dt){
     }
     if(compact){
       // Portrait: reproject the orbit along its vertical axis with a lateral crossover.
-      const focus=span(Math.abs(depth),.16,.83)
       z=depth*.145
       size=.78
       if(n===1){posY=.54;size=.95;z=0}
-      else if(n===2){
-        const vertical=clamp((rest+.035*depth)/.56,-1,1)
-        const cross=1-span(Math.abs(vertical),.26,.99)
-        
-        const offset=.16-(depth>0?.005:0)*focus
-        posY=.529+vertical*offset
-        posX=(depth>0?-.245:.245)*cross*(1-z)
-        const target=depth>0?.91:.625
-        size=mix(mix(.78,target,focus),.505,cross)*(1-z)
-        if(h<731) size*=.95
-      }else{
+      else{
         const u=angle-Math.min(.94,tau/n*.44)
         const delta=Math.atan2(Math.sin(u),Math.cos(u))/(tau/n)
         const d=Math.abs(delta)
@@ -266,13 +353,11 @@ function render(now,dt){
       }
     }
     if(flat&&n===2){posY=.509+.069*depth;z*=.59;size*=.92}
-    const jump=flying?.el===el?zOffset:0
     z=mix(-1.72,z,p)+hover*.082+jump*.49
     const projection=1-z
     const px=posX*w*(.68+.32*p)*(1-jump)+driftX*(1+depth)
     const py=((posY-.5)*h+lift+driftY*(1+depth)+movement*Math.sin(clock*.69+i*3)*4)*projection*(1-jump)
-    const alpha=appear*opacity*(quiet&&!active ? .68 : 1)*(1-zOffset)
-    visibility(el,alpha*(active?1:1+Math.min(0,z)*.42))
+    visibility(el,appear*opacity*alpha*(active?1:1+Math.min(0,z)*.42))
     el.style.zIndex=Math.round(100+100*z)
     el.style.transform='translate(-50%,-50%) translate3d('+px+'px,'+py+'px,'+z*lens+'px) scale('+(size*factor)+')'
     el.style.setProperty('--angle',(-side*tilt*(1-hover)+x*3)+'deg')

@@ -166,5 +166,26 @@ dialog a{color:var(--blue)}
  .cta,.description{margin-top:5px;font-size:13px}
  .object{margin-bottom:10px;width:80%}
 }
+/* Let the two projected links pass on opposite sides of the logo's layer. */
+.live.mobile-orbit #solutions{perspective:none;transform-style:flat}
+.live.mobile-orbit .emblem{z-index:2}
+.live.mobile-orbit .object{width:100%;margin:0;filter:brightness(var(--light,1))}
+.mobile-orbit .caption{
+ position:absolute;left:50%;top:50%;width:min(92vw,450px);
+ transform-origin:center;text-align:center;
+}
+.mobile-orbit .caption strong{font-size:clamp(17px,4.9vw,24px)}
+.mobile-orbit .description{font-size:clamp(13px,3.6vw,16px);margin-top:6px}
+.mobile-orbit .cta{font-size:15px;margin-top:10px;text-shadow:0 1px 5px #010712,0 0 12px #010712}
+.mobile-orbit .portal:not(.lower) .description{display:none}
+.mobile-orbit .portal:not(.lower) .caption strong{font-size:clamp(14px,3.85vw,18px)}
+.mobile-orbit .portal:not(.lower) .cta{font-size:13px;margin-top:6px}
+@media(max-height:550px) and (orientation:landscape){
+ .mobile-orbit .caption{width:85vw}
+ .mobile-orbit .caption strong{font-size:15px}
+ .mobile-orbit .portal:not(.lower) .caption strong{font-size:14px}
+ .mobile-orbit .description,.mobile-orbit .portal:not(.lower) .cta{display:none}
+ .mobile-orbit .cta{font-size:13px;margin-top:5px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){h1{color:CanvasText}}
