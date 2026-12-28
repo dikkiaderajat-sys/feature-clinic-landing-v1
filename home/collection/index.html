@@ -104,6 +104,14 @@ b,strong{font-weight:610}
 .reveal.waiting{opacity:0;transform:translateY(26px)}
 .row{background:linear-gradient(110deg,#101f36,#091427);border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0;transition:opacity .4s,transform .5s}
 .row>div:nth-child(2){flex:1}
+#ledger .row{padding-block:8px;margin-block:6px}
+#problem .num{margin-bottom:18px}
+#problem .totals{margin-top:16px}
+@media(min-width:961px) and (max-height:820px){
+ #ledger .row{padding-block:5px;font-size:14px}
+ #ledger .tile{width:34px;height:34px}
+ #problem .pin{padding-block:20px}
+}
 .row:first-child{border-color:#3681ed80;background:linear-gradient(110deg,#112b55,#0d1e39)}
 .row:nth-child(2){transition-delay:.1s}
 .row:nth-child(3){transition-delay:.18s}
@@ -607,6 +615,8 @@ select:focus-visible{outline:2px solid #91beff}
 #detailBody table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 #detailBody :is(td,th){padding:10px 2px;border-bottom:1px solid var(--line);text-align:left}
 #detailBody :is(td,th):last-child{text-align:right}
+#detailBody td small{display:block;font-size:.9em;line-height:1.45;margin-top:2px}
+#dueTrail>small{margin:0 0 7px}
 #detailBody th{color:#adc2e4;font-weight:500}
 #detailBody .result{color:var(--green);margin-bottom:3px}
 .coda{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(80px,12vh,150px) 0 clamp(65px,9vh,125px);gap:13px}
@@ -678,6 +688,10 @@ select:focus-visible{outline:2px solid #91beff}
 }
 @media(max-width:370px){
  #detailBody table{font-size:10.5px}
+ .axis span{right:calc(100% + 5px)}
+ .bar span{font-size:10px}
+ .evidenceScenario{flex-wrap:wrap}
+ .evidenceScenario select{font-size:12px}
  .evidenceIntro p{font-size:15px}
  .scoreline span{font-size:12px}
 }
@@ -713,7 +727,7 @@ select:focus-visible{outline:2px solid #91beff}
 <div class="actions"><a href="#reliability" class="btn primary">Explore the Platform <svg class="ico arr" aria-hidden="true"><use href="#arrow"/></svg></a><button class="btn" data-demo><svg class="ico " aria-hidden="true"><use href="#cal"/></svg> Book a Demo</button></div>
 </div>
 <div class="heroArt">
-<svg viewBox="0 0 860 650" role="img" aria-label="Illustrative projection. Invoice INV-2026-015 for IDR 50 million flows into projected cash of IDR 190 million.">
+<svg viewBox="0 0 860 650" role="img" aria-label="Illustrative projection. Invoice INV-2026-015 for IDR 50 million flows into projected cash of IDR 290 million.">
 <defs>
 <radialGradient id="haze"><stop stop-color="#1d73ff" stop-opacity=".57"/><stop offset="1" stop-color="#005aff" stop-opacity="0"/></radialGradient>
 <radialGradient id="fade"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -754,7 +768,7 @@ select:focus-visible{outline:2px solid #91beff}
 <g transform="translate(555 91)">
 <text fill="#addee2" font-size="16" x="33" y="7" id="projectionTitle">Projected cash</text>
 <path d="m3 6 7-8 5 5 10-11m-8 0h8v8" stroke="#46efbc" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<text fill="#5cf5cb" font-size="28" font-weight="620" letter-spacing="-.8" y="43" id="heroBalance">IDR 190,000,000</text>
+<text fill="#5cf5cb" font-size="28" font-weight="620" letter-spacing="-.8" y="43" id="heroBalance">IDR 290,000,000</text>
 </g>
 </g>
 <g id="floatInvoice">
@@ -806,7 +820,7 @@ select:focus-visible{outline:2px solid #91beff}
   <h2 id="confidenceHeading">How much cash is still expected?</h2>
   <p id="confidenceSentence"></p>
   <div id="evidenceMonths" class="switch" role="group" aria-label="Confidence month"></div>
-  <label class="evidenceScenario">Invoice scenario <select id="evidenceMode"></select></label>
+  <label class="evidenceScenario">INV-2026-015 <select aria-label="Scenario for INV-2026-015" id="evidenceMode"></select></label>
   <div id="dueTrail"></div>
   <a class="link" href="#reschedule">Change payment date <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
  </div>
@@ -831,7 +845,7 @@ select:focus-visible{outline:2px solid #91beff}
 <div class="intro"><div class="label">Outstanding receivables</div><h2>Invoiced doesn’t<br>mean collected.</h2><p>Revenue is recorded. Cash is still uncertain.</p></div>
 <div class="receivables reveal">
 <div class="between"><span>Outstanding receivables</span><small>Before collection</small></div>
-<div class="num">IDR 150,000,000</div>
+<div class="num">IDR 270,000,000</div>
 <div id="ledger"></div>
 <div class="totals"><div><small>Overdue receivables</small><b class="red">IDR 80,000,000</b></div><div><small>Payment date unconfirmed</small><b class="amber">IDR 70,000,000</b></div></div>
 <small id="ledgerSummary"></small>
@@ -911,10 +925,10 @@ select:focus-visible{outline:2px solid #91beff}
 </div>
 <section class="chapter" id="forecast"><svg id="transfer" aria-hidden="true"></svg>
 <div class="wrap">
-<div class="center"><div class="label">Interactive forecast · Illustrative simulation</div><h2>Every commitment reshapes your forecast.</h2><p>From conversation to financial visibility.</p></div>
+<div class="center"><div class="label">Interactive forecast · Illustrative simulation</div><h2>Every commitment reshapes your forecast.</h2><p>Change the status of INV-2026-015 to see how it affects the full portfolio.</p></div>
 <div class="dashboard panel">
 <div class="between toolbar"><div id="scenarios" class="switch" role="group" aria-label="Invoice scenario"></div><button class="reset flex"><svg class="ico " aria-hidden="true"><use href="#reset"/></svg> Reset Simulation</button></div>
-<div class="between period"><h3>Cashflow forecast</h3><div class="switch" role="group" aria-label="Forecast month" id="months"></div></div>
+<div class="between period"><h3>Portfolio cashflow forecast</h3><div class="switch" role="group" aria-label="Forecast month" id="months"></div></div>
 <div class="kpis" id="kpis"></div>
 <div class="between chartHead"><div><h3>Collections <small>· IDR millions</small></h3><small id="chartNote"></small></div>
 <label id="inlineMove" hidden>First payment <select id="quickDate"></select></label><div class="switch" id="views" role="group" aria-label="View"></div></div>
@@ -948,7 +962,7 @@ select:focus-visible{outline:2px solid #91beff}
 <div class="wrap">
 <div class="center"><div class="label">Financial intelligence</div><h2>See tomorrow’s cash. <span class="accent">Today.</span></h2></div>
 <div class="panel executive">
-<div class="between"><h3>Cashflow visibility</h3><div class="switch" id="reportMonth" role="group" aria-label="Cashflow month"></div></div>
+<div class="between"><h3>Portfolio cashflow</h3><div class="switch" id="reportMonth" role="group" aria-label="Cashflow month"></div></div>
 <div id="bridge">
   <div class="cashMath">
     <div class="between">Opening balance<b id="startCash"></b></div>
@@ -1041,7 +1055,21 @@ const priorReceipts=[
  ['2026-10-12','2026-10-16','2026-10-16',25],
  ['2026-10-28','2026-11-04','2026-11-09',25]
 ].map(([due,promise,paid,amount])=>({due:dateNumber(due),promise:dateNumber(promise),paid:dateNumber(paid),amount}));
-function paymentEvidence(items,period){
+// Other confirmed invoices in the same ledger. History is summarized in
+// IDR millions paid by the promised date vs. late, outside the forecast.
+const accounts=[
+ {number:16,customer:'Sample A',overdue:true, kept:55,late:45,dates:[[18,20],[31+18,10]]},
+ {number:18,customer:'Sample B',overdue:false,kept:95,late:5, dates:[[4,30],[31+4,20]]},
+ {number:19,customer:'Sample C',overdue:false,kept:85,late:15,dates:[[11,25],[31+11,20]]},
+ {number:20,customer:'Sample D',overdue:false,kept:70,late:30,dates:[[22,10],[31+22,30]]},
+ {number:21,customer:'Sample E',overdue:false,kept:30,late:70,dates:[[29,15],[31+29,20]]}
+];
+const amountOf=rows=>rows.reduce((sum,x)=>sum+x.amount,0);
+const otherPayments=accounts.flatMap(a=>a.dates.map(([day,amount])=>({
+ id:'INV-2026-0'+a.number,customer:a.customer,base:day,day,amount,status:'scheduled',
+ kept:a.kept,total:a.kept+a.late
+})));
+function paymentEvidence(items,allItems,period){
  const receipts=priorReceipts.map(r=>({...r})).concat(items.filter(x=>x.status==='paid'&&x.day<=period.end)
   .map(x=>({due:dateNumber(invoice.due),promise:x.day,paid:x.day,amount:x.amount})));
  const timing=timingBands.map(()=>0),confidence=confidenceBands.map(()=>0);
@@ -1053,12 +1081,18 @@ function paymentEvidence(items,period){
   total+=r.amount;
   if(r.paid<=r.promise)kept+=r.amount;
  }
- const scheduled=items.filter(x=>x.status==='scheduled'&&x.day>=period.start&&x.day<=period.end);
- const eligible=scheduled.reduce((sum,x)=>sum+x.amount,0);
- // A transparent illustrative indicator for this one customer, never a cash adjustment.
- const score=eligible&&total?100*kept/total:null;
- if(score!==null)confidence[bandFor(score)]=eligible;
- return {timing,confidence,receipts,scheduled,total,kept,eligible,score,onTime:timing[0]+timing[1]};
+ // Each invoice inherits its customer's track record. Weight the score
+ // by unpaid cash due this month, never discount the cash itself.
+ const scheduled=allItems.filter(x=>x.status==='scheduled'&&x.day>=period.start&&x.day<=period.end)
+  .map(x=>{
+   const history=x.id===invoice.id?{kept,total}:x;
+   const score=100*history.kept/history.total;
+   confidence[bandFor(score)]+=x.amount;
+   return {...x,score};
+  }).sort((a,b)=>a.day-b.day);
+ const eligible=amountOf(scheduled);
+ const score=eligible?scheduled.reduce((sum,x)=>sum+x.amount*x.score,0)/eligible:null;
+ return {timing,confidence,receipts,scheduled,total,eligible,score,onTime:timing[0]+timing[1]};
 }
 const prettyShare=(a,b)=>b?Number((100*a/b).toFixed(1))+'%':'—';
 const scoreText=n=>n===null?'—':n.toFixed(2)+'%';
@@ -1132,7 +1166,7 @@ function evidencePanel(id,score,badge,amount,amountTitle,heading,labels,values,e
 function evidenceRow(date,amount,label,tone){
  return '<div class="receiptRow"><span>'+date+'</span><b>'+money(amount)+'</b><span style="--tone:'+tone+'">'+label+'</span></div>';
 }
-function drawEvidence({items,evidence:e,selected:m}){
+function drawEvidence({evidence:e,selected:m}){
  const period=periods[state.month];
  select('#evidenceMonths',state.month);
  $('#evidenceMode').value=String(state.mode);
@@ -1140,23 +1174,32 @@ function drawEvidence({items,evidence:e,selected:m}){
  $('#historySentence').textContent=invoice.customer+' paid '+money(e.onTime)+' of '+money(e.total)+' by the invoice due date.';
  $('#receiptTrail').innerHTML=e.receipts.map(r=>evidenceRow(displayDate(r.paid),r.amount,r.band===0?'Early':r.band===1?'On time':(r.paid-r.due)+' days late',historyColors[r.band])).join('');
  evidencePanel('#timingChart',100*e.onTime/e.total,'Paid on time',e.total,'Illustrative receipts','Payment timing by amount',timingBands,e.timing);
- $('#confidenceScope').textContent=invoice.customer+' · '+invoice.id+' · '+period.short;
+ $('#confidenceScope').textContent='All customers · '+period.name+' · Illustrative data';
  $('#confidenceSentence').textContent=money(m.scheduled)+' is scheduled for '+period.name+'. Projected closing cash is '+money(m.closing)+'.';
- $('#dueTrail').innerHTML=items.map(x=>evidenceRow(x.status==='open'?'No date':displayDate(x.day),x.amount,x.status==='open'?'Unconfirmed':x.status==='paid'?'Received':'Scheduled',x.status==='paid'?'var(--green)':x.status==='open'?'var(--amber)':'#81b4ff')).join('');
- const empty=state.mode===0?'The customer has not confirmed a date.':state.mode===4?'Both installments have been received.':'No unpaid installment falls in '+period.name+'.';
+ const focus=e.scheduled.filter(x=>x.id===invoice.id);
+ const others=e.scheduled.filter(x=>x.id!==invoice.id);
+ $('#dueTrail').innerHTML='<small>Scheduled in '+period.short+'</small>'+
+  (focus.length?focus.map(x=>evidenceRow(displayDate(x.day),x.amount,'Scheduled','#81b4ff')).join(''):
+   evidenceRow(invoice.id,0,state.mode===0?'No date':state.mode===4?'Paid':'None due','var(--muted)'))+
+  evidenceRow('Other invoices',amountOf(others),others.length+' payments','var(--muted)');
+ const empty='No confirmed payments are pending for '+period.name+'.';
  evidencePanel('#confidenceChart',e.score,e.score===null?'Unrated':confidenceBands[bandFor(e.score)],e.eligible,'Eligible scheduled cash in','Share of scheduled cash by confidence',confidenceBands,e.confidence,empty);
- $('#scoreMeaning').textContent=e.eligible?'Illustrative score based on past payment promises. The full scheduled amount stays in the forecast.':'Only confirmed payments still due in the selected month qualify.';
+ $('#scoreMeaning').textContent=e.eligible?'Confidence reflects how often customers kept payment promises, weighted by scheduled cash. The full amount stays in the forecast.':'Only confirmed payments still due in the selected month qualify.';
 }
 function openEvidence(kind){
  const {evidence:e}=model(),timing=kind==='timing';
  $('#detailTitle').textContent=timing?'Payment Reliability':'Cash In Confidence';
  const row=cells=>'<tr>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
- const data=timing?e.receipts.map(r=>[displayDate(r.due),displayDate(r.promise),displayDate(r.paid),money(r.amount)]):e.scheduled.map(x=>[displayDate(x.day),confidenceBands[bandFor(e.score)],money(x.amount)]);
- const fields=timing?['Due','Promised','Paid','Received']:['Due to arrive','Confidence','Scheduled'];
+ const data=timing?e.receipts.map(r=>[displayDate(r.due),displayDate(r.promise),displayDate(r.paid),money(r.amount)]):e.scheduled.map(x=>[
+  x.id+'<small>'+x.customer+'</small>',
+  '<span style="color:'+historyColors[bandFor(x.score)]+'">'+confidenceBands[bandFor(x.score)]+'</span><small>'+Number(x.score.toFixed(2))+'%</small>',
+  money(x.amount)+'<small>'+displayDate(x.day)+'</small>'
+ ]);
+ const fields=timing?['Due','Promised','Paid','Received']:['Invoice','Confidence','Scheduled'];
  const table=data.length?'<table>'+tableHead(fields[0],fields.slice(1))+'<tbody>'+data.map(row).join('')+'</tbody></table>':'';
- const intro=timing?'Receipts through '+periods[state.month].name+'. Earlier receipts are already reflected in the opening balance.':'The simulation scores '+invoice.customer+' by the share of received cash paid by the promised date. Both installments use the same customer history.';
- const result=timing?money(e.onTime)+' ÷ '+money(e.total)+' = '+scoreText(100*e.onTime/e.total)+' on time':e.eligible?money(e.kept)+' ÷ '+money(e.total)+' = '+scoreText(e.score):'No scheduled amount to score this month.';
- const note=timing?'History starts in September 2026. Simulated receipts for '+invoice.id+' use the selected payment dates.':'This illustrative indicator measures past behavior. It does not predict a probability of payment or reduce closing cash.';
+ const intro=timing?'Receipts through '+periods[state.month].name+'. Earlier receipts are already reflected in the opening balance.':periods[state.month].name+' · Each score is the share of a customer’s past payments, by amount, received by the promised date.';
+ const result=timing?money(e.onTime)+' ÷ '+money(e.total)+' = '+scoreText(100*e.onTime/e.total)+' on time':e.eligible?money(e.eligible)+' scheduled · '+scoreText(e.score)+' weighted confidence':'No scheduled amount to score this month.';
+ const note=timing?'History starts in September 2026. Simulated receipts for '+invoice.id+' use the selected payment dates.':'The portfolio score is the average customer score weighted by scheduled cash. This illustration excludes payments already received and invoices without a confirmed date.';
  $('#detailBody').innerHTML='<p>'+intro+'</p>'+table+'<p class="result">'+result+'</p><small>'+note+'</small>';
  $('#evidenceDetail').showModal();
 }
@@ -1192,34 +1235,30 @@ reduced.addEventListener('change',()=>{
 
 // The collection conversation is a record of the original reply.
 // Show changes to its two installments without rewriting the email.
-function drawJourney({items,selected:m}){
+function drawJourney({items,allItems,selected:m}){
  const paid=items.reduce((sum,x)=>sum+(x.status==='paid'?x.amount:0),0);
  const remaining=invoice.amount-paid;
  const current=interactive;
  const tag=current?['Outstanding','Committed','Rescheduled','Partly paid','Paid'][state.mode]:'Outstanding';
  const projected=money(m.closing);
  $('#heroBalance').textContent=projected;
- $('#projectionTitle').textContent=current?'Projected · '+periods[state.month].short:'Projected cash';
+ $('#projectionTitle').textContent='Projected · '+periods[state.month].short;
  $('#heroBalanceDue').textContent=money(remaining);
  $('#heroStatus').textContent=tag;
  $('.heroArt>svg').setAttribute('aria-label',invoice.id+' · '+tag+' · '+money(remaining)+' outstanding. '+periods[state.month].name+' projected closing cash '+projected);
- // Keep the opening illustration intact until a scenario is explicitly selected.
  const axis=all('#projection text[y="531"]');
- const labels=state.month?[32,37,47,62]:[1,9,16,23];
- if(!state.month&&state.date===30&&state.mode!==0)labels.splice(1,3,9,23,30);
+ const labels=state.month?[32,37,47,62]:[1,9,16,31];
  const xs=[512,611,701,775];
- const ys=current?labels.map(day=>{
-  const soFar=distribution(items,periods[state.month].start,day);
-  return 379-201*(soFar.actual+soFar.scheduled)/invoice.amount;
- }):[379,306,268,178];
+ const ys=labels.map(day=>{
+  const soFar=distribution(allItems,periods[state.month].start,day);
+  return 379-201*(soFar.actual+soFar.scheduled)/Math.max(1,m.actual+m.scheduled);
+ });
  const curve=$('#curve');
- if(!curve.dataset.original)curve.dataset.original=curve.getAttribute('d');
  let d='M380 415C441 427 457 383 512 379';
  for(let i=1;i<xs.length;i++){
   const middle=(xs[i-1]+xs[i])/2;
   d+='C'+middle+' '+ys[i-1]+' '+middle+' '+ys[i]+' '+xs[i]+' '+ys[i];
  }
- if(!current)d=curve.dataset.original;
  curve.setAttribute('d',d);
  const paths=all('#projection>path');
  paths[0].setAttribute('d',d+'V505H369Z');
@@ -1234,12 +1273,12 @@ function drawJourney({items,selected:m}){
   chip.querySelector('small').textContent=label;
   chip.querySelector('b').textContent=x.status==='open'?'—':money(x.amount);
  });
- $('#ledgerSummary').textContent=current?'Current invoice balance · '+money(remaining):'Overdue and unconfirmed amounts can overlap.';
+ $('#ledgerSummary').textContent=current?invoice.id+' · Current balance '+money(remaining):'Overdue and unconfirmed amounts can overlap.';
 }
 
 function plan(){
  return invoice.parts.map((base,i)=>({
-  base, day:i?base:state.date, amount:installment,
+  id:invoice.id,customer:invoice.customer,base,day:i?base:state.date,amount:installment,
   status:state.mode===0?'open':state.mode===4||(state.mode===3&&i===0)?'paid':'scheduled'
  }));
 }
@@ -1257,19 +1296,19 @@ function distribution(items,start,end){
  return {baseline,scheduled,actual,delta:scheduled+actual-baseline,actualDelta:actual-baseline};
 }
 function model(){
- const items=plan();
+ const items=plan(),allItems=items.concat(otherPayments);
  let balance=invoice.opening;
  const months=periods.map((p,i)=>{
-  const values=distribution(items,p.start,p.end),opening=balance,out=i?0:invoice.outflow;
+  const values=distribution(allItems,p.start,p.end),opening=balance,out=i?0:invoice.outflow;
   balance=opening+values.scheduled+values.actual-out;
   const weeks=[];
   for(let d=p.start;d<=p.end;d+=7){
    const last=Math.min(d+6,p.end);
-   weeks.push({label:(d-p.start+1)+'–'+(last-p.start+1),...distribution(items,d,last)});
+   weeks.push({label:(d-p.start+1)+'–'+(last-p.start+1),...distribution(allItems,d,last)});
   }
   return {...values,opening,out,closing:balance,weeks,label:p.short};
  });
- return {items,months,selected:months[state.month],evidence:paymentEvidence(items,periods[state.month])};
+ return {items,allItems,months,selected:months[state.month],evidence:paymentEvidence(items,allItems,periods[state.month])};
 }
 function controls(id,labels,callback){
  const root=$(id);
@@ -1324,11 +1363,19 @@ function counter(node,target){
  }
  tick(start);
 }
+// Allow for the movable installment in either month and its possible weeks.
+const maxCashIn=(start,end)=>distribution(otherPayments,start,end).scheduled+
+ (invoice.parts[1]>=start&&invoice.parts[1]<=end?installment:0)+
+ (dates.some(day=>day>=start&&day<=end)?installment:0);
+const monthlyLimit=Math.max(...periods.map(p=>maxCashIn(p.start,p.end)));
+const weeklyLimit=Math.max(...periods.flatMap(p=>
+ Array.from({length:Math.ceil((p.end-p.start+1)/7)},(_,i)=>maxCashIn(p.start+i*7,Math.min(p.start+i*7+6,p.end)))));
 function drawPlot(current,months){
  const data=state.view?months:current.weeks;
- const ceiling=state.view?50:25;
+ // Keep axes stable across scenario and month changes.
+ const ceiling=state.view?monthlyLimit:weeklyLimit;
  const root=$('#bars');
- const unconfirmed=state.mode===0;
+ const unconfirmed=!data.some(d=>d.baseline||d.scheduled||d.actual);
  $('#emptyPlot').hidden=!unconfirmed;
  if(unconfirmed) state.bucket=-1;
  if(root.childElementCount!==data.length){
@@ -1356,7 +1403,6 @@ function drawPlot(current,months){
  $('#breakdown').innerHTML=bucket?'<b>'+(state.view?'':periods[state.month].short.slice(0,3)+' ')+bucket.label+'</b><span>Current + actual vs. baseline <b>'+signed(bucket.delta)+'</b></span><span>Actual vs. baseline <b>'+signed(bucket.actualDelta)+'</b></span>':'';
  $('#chartNote').textContent=(state.view?'December 2026 – January 2027 · Monthly totals':periods[state.month].name)+(unconfirmed?'':' · Select a column for variance');
 }
-const varianceText=value=>state.mode===0?'—':signed(value);
 const summary=(label,value)=>'<div><small>'+label+'</small><b>'+value+'</b></div>';
 function drawForecast({selected:m,months,items}){
  $('#inlineMove').hidden=state.mode!==2;
@@ -1366,9 +1412,9 @@ function drawForecast({selected:m,months,items}){
  all('.value').forEach((n,i)=>counter(n,values[i]));
  drawPlot(m,months);
  $('#variance').dataset.period=periods[state.month].name+' totals';
- $('#variance').innerHTML=summary('Actual receipts',money(m.actual))+summary('Current + actual vs. baseline',varianceText(m.delta))+summary('Actual vs. baseline',varianceText(m.actualDelta));
- const note=['Variance is available once a payment date is confirmed.','Two scheduled receipts · '+items.map(t=>labelDay(t.day)).join(' and ')+'.','First payment moved to '+labelDay(state.date)+'. Original baseline preserved.','First installment received. The balance remains scheduled.','Both payments received. No scheduled balance remains.'][state.mode];
- $('#scenarioNote').textContent=note;
+ $('#variance').innerHTML=summary('Actual receipts',money(m.actual))+summary('Current + actual vs. baseline',signed(m.delta))+summary('Actual vs. baseline',signed(m.actualDelta));
+ const note=['No confirmed date. Other invoices remain in the forecast.','Two scheduled receipts · '+items.map(t=>labelDay(t.day)).join(' and ')+'.','First payment moved to '+labelDay(state.date)+'. Original baseline preserved.','First installment received. The balance remains scheduled.','Both payments received. No scheduled balance remains.'][state.mode];
+ $('#scenarioNote').textContent=invoice.id+' · '+note;
 }
 const slots=[9,16,23,30,37];
 
@@ -1403,7 +1449,7 @@ function drawPlanner({items,months}){
   const n=key==='out'?-m[key]:m[key];
   return (key==='opening'||key==='closing'?money(n):signed(n)).replace('IDR ','');
  }),'data-field="'+key+'"');
- $('#rollover').innerHTML='<table aria-label="Monthly cash flow in IDR">'+tableHead('Cash flow · IDR',months.map(m=>m.label))+
+ $('#rollover').innerHTML='<table aria-label="Monthly cash flow in IDR">'+tableHead('All invoices · IDR',months.map(m=>m.label))+
   '<tbody>'+cashRow('Opening balance','opening')+cashRow('Scheduled in','scheduled')+cashRow('Actual receipts','actual')+cashRow('Scheduled out','out')+
   '</tbody><tfoot>'+cashRow('Closing cash','closing')+'</tfoot></table>';
  if(previous.length&&!reduced.matches)all('#rollover td').forEach((td,i)=>{
@@ -1413,7 +1459,7 @@ function drawPlanner({items,months}){
  $('#history').innerHTML=state.history.length?state.history.map(e=>'<li>'+labelDay(e.from)+' → '+labelDay(e.to)+' · '+money(installment)+'</li>').join(''):'<li>No changes yet.</li>';
 }
 // Use the same zero-based range for both months and all invoice scenarios.
-const cashScale=Math.ceil(Math.max(invoice.opening,invoice.opening+invoice.amount-invoice.outflow)/50)*50;
+const cashScale=Math.ceil(Math.max(invoice.opening,invoice.opening+invoice.amount+amountOf(otherPayments)-invoice.outflow)/50)*50;
 $('.cashScale').innerHTML=Array.from({length:5},(_,i)=>'<span>'+i*cashScale/4+'</span>').join('');
 function drawIntelligence({items,selected:m}){
  select('#reportMonth',state.month);
@@ -1437,7 +1483,7 @@ function drawIntelligence({items,selected:m}){
   : m.actual?'All payments due this month have been received and are included in the balance.'
   : 'No collections are scheduled this month. The balance carries over from last month.';
  const paid=items.filter(x=>x.status==='paid').length;
- $('#metrics').innerHTML=summary('Change from opening balance',signed(m.closing-m.opening))+summary('Invoice payments',state.mode===0?'Awaiting reply':paid+' of '+items.length+' received')+summary('Collections vs. baseline',varianceText(m.delta));
+ $('#metrics').innerHTML=summary('Change from opening balance',signed(m.closing-m.opening))+summary(invoice.id,state.mode===0?'Awaiting reply':paid+' of '+items.length+' received')+summary('Collections vs. baseline',signed(m.delta));
  const gap=Math.max(0,m.out-m.opening-m.actual-m.scheduled);
  $('#gap').textContent=gap?'Projected cash shortfall · '+money(gap):'No cash shortfall projected at month-end.';
 }
@@ -1448,7 +1494,10 @@ function render(){
 render();
 
 // The ledger includes one overdue invoice without a confirmed date.
-const ledger=[[15,invoice.amount,true,false],[16,30,true,true],[17,20,false,false],[18,50,false,true]];
+const ledger=[
+ [15,invoice.amount,true,false],[17,20,false,false],
+ ...accounts.map(a=>[a.number,a.dates.reduce((sum,[,amount])=>sum+amount,0),a.overdue,true])
+].sort((a,b)=>a[0]-b[0]);
 const sumLedger=filter=>money(ledger.reduce((total,row)=>total+(filter(row)?row[1]:0),0));
 $('.receivables .num').textContent=sumLedger(()=>true);
 $('.totals .red').textContent=sumLedger(r=>r[2]);
@@ -1607,7 +1656,7 @@ function scrollScene(){
   // Animate the transition without changing the shared payment state on scroll.
   if(showCommit&&!reduced.matches){
    const cells=all('.value'),m=model().selected;
-   cells[1].amount=0;cells[3].amount=m.opening-m.out;
+   cells[1].amount=m.scheduled-invoice.amount;cells[3].amount=m.closing-invoice.amount;
    counter(cells[1],m.scheduled);counter(cells[3],m.closing);
   }
  }
