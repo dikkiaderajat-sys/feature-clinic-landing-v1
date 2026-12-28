@@ -558,6 +558,129 @@ select:focus-visible{outline:2px solid #91beff}
  header nav{font-size:13px}
 }
 @media(max-width:349px){header .brand{font-size:15px}header .btn{padding-inline:7px}}
+
+#originalThread{font-size:12px;margin-top:2px}
+/* Shared invoice history and cash-in distribution */
+#evidence{isolation:isolate;background:radial-gradient(ellipse 49% 35% at 76% 49%,#08344875,transparent),radial-gradient(ellipse 50% 23% at 46% 82%,#0c2443a1,transparent);padding-top:36px}
+.evidenceScene{display:grid;grid-template-columns:35% 59%;align-items:center;justify-content:space-between;max-width:1430px;min-height:560px}
+.evidenceIntro h2{font-size:clamp(38px,3.65vw,65px);text-wrap:balance}
+.evidenceIntro p{font-size:clamp(16px,1.24vw,21px);margin:18px 0 24px}
+.evidencePanel{border-color:#4dc7d641;background:linear-gradient(120deg,#102b3b 0%,#101e32 42%,#0a1629 100%);padding:clamp(20px,2vw,34px);min-width:0}
+.evidencePanel h3{font-size:clamp(19px,1.6vw,26px)}
+.inspect{display:flex;align-items:center;gap:6px;min-height:44px;color:#53e9ce;padding:0 16px;font-size:14px;font-weight:600;border:1px solid #7eaede3d;background:#12233b;border-radius:30px}
+.inspect:hover{background:#173954}
+.inspect span{font-size:20px;line-height:1}
+.evidenceScope{margin:2px 0 16px}
+.scoreline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px}
+.scoreline>div{display:flex;gap:10px;align-items:center}
+.scoreline strong{font-size:clamp(35px,3.45vw,60px);font-weight:660;letter-spacing:-.055em;line-height:1.15;color:#40e4cc}
+.scoreline span{padding:5px 10px;border-radius:16px;color:#70f4df;background:#0c494e9c;font-size:13px;font-weight:600}
+.scoreline>div+div{display:block;text-align:right}
+.scoreline b{font-size:clamp(17px,1.32vw,22px);letter-spacing:-.02em}
+.pieHeading{margin:20px 0 6px;font-size:14px;font-weight:600}
+.pieLayout{display:grid;grid-template-columns:42% 55%;align-items:center;justify-content:space-between;min-height:218px}
+.pie{width:100%;max-width:340px;margin:auto;filter:drop-shadow(0 17px 12px #01081263)}
+.pie text{fill:#09172b;font-weight:640;text-anchor:middle}
+.category{display:grid;align-items:center;grid-template-columns:10px 1fr auto 46px;gap:8px;font-size:clamp(12px,.94vw,15px);padding:11px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.category:last-child{border-bottom:none}
+.category i{width:10px;height:10px;background:var(--tone);border-radius:50%}
+.category strong,.category b{text-align:right;white-space:nowrap}
+.category b{color:#cad8e9}
+.category.zero,.category.zero b,.category.zero strong{color:#93a8c4;font-weight:400}
+.method{border-top:1px solid var(--line);padding-top:14px;margin-top:10px;font-size:13px;line-height:1.55}
+.receiptRow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.receiptRow b{font-variant-numeric:tabular-nums}
+.receiptRow span:last-child{font-size:13px;color:var(--tone);text-align:right;min-width:78px}
+.evidenceFlow{width:min(82%,1310px);height:clamp(85px,9vw,160px);margin:0 auto;opacity:.6}
+.evidenceFlow .stream{stroke-width:5px;filter:drop-shadow(0 0 6px #43edde)}
+.evidenceScenario{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#b6c9e4;max-width:385px;margin:12px 0 15px}
+.evidenceScenario select{font-size:14px;max-width:63%;color:var(--ink)}
+#evidenceMonths{width:min(100%,385px)}
+#evidenceMonths button{flex:1;padding-inline:5px}
+#dueTrail{max-width:385px}
+.emptyScore{min-height:200px;display:grid;align-content:center;text-align:center;gap:10px;padding:20px}
+.emptyScore .ico{margin:auto;color:#7eaefa;font-size:26px}
+.emptyScore p{max-width:32em;margin:auto;font-size:14px}
+#evidenceDetail{max-width:min(92%,660px);padding:clamp(18px,3vw,36px)}
+#evidenceDetail h2{font-size:clamp(24px,3vw,34px)}
+#detailBody{font-size:15px}
+#detailBody table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#detailBody :is(td,th){padding:10px 2px;border-bottom:1px solid var(--line);text-align:left}
+#detailBody :is(td,th):last-child{text-align:right}
+#detailBody th{color:#adc2e4;font-weight:500}
+#detailBody .result{color:var(--green);margin-bottom:3px}
+.coda{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(80px,12vh,150px) 0 clamp(65px,9vh,125px);gap:13px}
+.codaBeam{width:1px;height:78px;margin-bottom:18px;background:linear-gradient(transparent,#44ebd6);position:relative}
+.codaBeam:after{content:"";position:absolute;bottom:0;left:-3px;width:7px;height:7px;background:#6cfff0;border-radius:50%;box-shadow:0 0 18px #28ffe5}
+.coda p{color:#eff6ff;line-height:1.19;font-size:clamp(28px,3.7vw,66px);letter-spacing:-.043em;font-weight:560;text-wrap:balance}
+.coda p:first-of-type{color:#97adca}
+.coda p:nth-of-type(2){color:#c4d4eb}
+.coda em{font-style:normal;color:#41efda;text-shadow:0 0 30px #23e3d044}
+@media(prefers-reduced-motion:no-preference){
+ .coda p{opacity:0;transform:translateY(18px);filter:blur(5px);transition:opacity .64s,transform .76s,filter .7s}
+ .coda.present p{opacity:1;transform:none;filter:none}
+ .coda.present p:nth-of-type(2){transition-delay:.34s}
+ .coda.present p:nth-of-type(3){transition-delay:.71s}
+ .coda.fast p{transition-duration:.25s;transition-delay:0s!important}
+
+}
+@media(max-width:1150px){
+ .evidenceScene{grid-template-columns:34% 62%}
+ .pieLayout{grid-template-columns:37% 60%}
+ .receiptRow{gap:6px;font-size:13px}
+}
+@media(max-width:960px){
+ .evidenceScene{display:block;max-width:680px;min-height:0}
+ .evidenceIntro{margin:0 0 24px}
+ .evidenceIntro h2{font-size:clamp(34px,5.8vw,50px)}
+ .evidenceFlow{width:2px;margin:22px auto;height:55px;background:linear-gradient(#396ff2,#42e4cf)}
+ .evidenceFlow>*{display:none}
+ .receiptRow{font-size:14px;grid-template-columns:1fr 1fr 1fr}
+ .receiptRow b{text-align:right}
+ #evidenceMonths,.evidenceScenario,#dueTrail{max-width:none;width:100%}
+ .pieLayout{grid-template-columns:40% 56%}
+ .category{font-size:13px}
+}
+@media(max-width:630px){
+ .evidencePanel{padding:15px}
+ .evidencePanel h3{font-size:18px}
+ .inspect{padding:0 11px;font-size:13px}
+ .evidenceScope{font-size:12px;margin:5px 0 12px}
+ .scoreline{display:block;padding-bottom:14px}
+ .scoreline>div+div{display:flex;justify-content:space-between;align-items:center;gap:5px;text-align:left;margin-top:10px}
+ .scoreline b{font-size:15px}
+ .scoreline small{font-size:12px}
+ .pieLayout{display:block;min-height:0}
+ .pie{width:min(86%,235px);margin-bottom:8px}
+ .category{padding:8px 0;font-size:12px;grid-template-columns:9px 1fr auto 40px;gap:6px}
+ .receiptRow{grid-template-columns:1fr auto auto;font-size:13px}
+ .method{font-size:12px}
+ .coda{gap:16px}
+ .coda p{font-size:clamp(23px,5.8vw,34px)}
+ .codaBeam{height:48px}
+ .evidenceScenario,#detailBody table{font-size:12px}
+ #detailBody{font-size:14px}
+}
+@media(max-width:370px){
+ .evidencePanel{padding:12px}
+ .receiptRow,.receiptRow span:last-child,.category,#detailBody table{font-size:11px}
+ .scoreline b{font-size:13px}
+ .evidencePanel h3{font-size:16px}
+}
+
+
+.receiptRow span:last-child{min-width:0}
+#receiptTrail .receiptRow,#dueTrail .receiptRow{grid-template-columns:1fr auto minmax(78px,26%)}
+@media(min-width:961px) and (max-width:1110px){
+ .category{grid-template-columns:8px 1fr auto 36px;gap:5px;font-size:11.5px}
+ .scoreline strong{font-size:30px}
+ .scoreline>div{gap:6px}
+}
+@media(max-width:370px){
+ #detailBody table{font-size:10.5px}
+ .evidenceIntro p{font-size:15px}
+ .scoreline span{font-size:12px}
+}
 </style></head><body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="logo" viewBox="215 165 1106 724"><image width="1536" height="1024" href="/assets/titanium.png"/></symbol>
@@ -629,9 +752,9 @@ select:focus-visible{outline:2px solid #91beff}
 <circle cx="775" cy="178" r="24" fill="#35f5bc" opacity=".23" filter="url(#bloom)"/><circle cx="775" cy="178" r="14" class="pulse" fill="none" stroke="#48f4bb"/><circle cx="775" cy="178" r="7" fill="#4ffac7" stroke="#cdfff3" stroke-width="2.5"/>
 <g font-size="13" fill="#90a8ca" text-anchor="middle"><text x="512" y="531">Dec 1</text><text x="611" y="531">Dec 9</text><text x="701" y="531">Dec 16</text><text x="775" y="531">Dec 23</text></g>
 <g transform="translate(555 91)">
-<text fill="#addee2" font-size="16" x="33" y="7">Projected cash</text>
+<text fill="#addee2" font-size="16" x="33" y="7" id="projectionTitle">Projected cash</text>
 <path d="m3 6 7-8 5 5 10-11m-8 0h8v8" stroke="#46efbc" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<text fill="#5cf5cb" font-size="28" font-weight="620" letter-spacing="-.8" y="43">IDR 190,000,000</text>
+<text fill="#5cf5cb" font-size="28" font-weight="620" letter-spacing="-.8" y="43" id="heroBalance">IDR 190,000,000</text>
 </g>
 </g>
 <g id="floatInvoice">
@@ -645,10 +768,10 @@ select:focus-visible{outline:2px solid #91beff}
 <text fill="#fff" font-weight="620" font-size="19" x="80" y="40">Invoice</text>
 <text fill="#a9c8fb" font-size="13" x="80" y="60" letter-spacing=".6">INV-2026-015</text>
 <text x="25" y="118" font-size="14" fill="#abc6f1">Outstanding amount</text>
-<text x="24" y="151" font-size="27.5" letter-spacing="-.9" font-weight="640" fill="#f4faff">IDR 50,000,000</text>
+<text x="24" y="151" font-size="27.5" letter-spacing="-.9" font-weight="640" fill="#f4faff" id="heroBalanceDue">IDR 50,000,000</text>
 <text x="25" y="181" font-size="14" fill="#b9cff2">Due Nov 30, 2026</text>
 <rect x="24" y="226" width="119" height="33" fill="#f5b84b" fill-opacity=".12" stroke="#f5b84b" stroke-opacity=".25" rx="16.5"/>
-<circle cx="40" cy="242.5" r="3.5" fill="#ffbe53"/><text font-size="13" font-weight="550" fill="#ffc563" x="51" y="247">Outstanding</text>
+<circle cx="40" cy="242.5" r="3.5" fill="#ffbe53"/><text font-size="13" font-weight="550" fill="#ffc563" x="51" y="247" id="heroStatus">Outstanding</text>
 <g fill="#77abff" opacity=".48"><path d="M179 229h3v26h-3zm6 0h1v26h-1zm3 0h5v26h-5zm8 0h2v26h-2zm5 0h1v26h-1zm4 0h4v26h-4zm7 0h2v26h-2zm5 0h6v26h-6zm9 0h2v26h-2zm5 0h3v26h-3zm6 0h1v26h-1z"/></g>
 </g></g>
 </svg></div>
@@ -664,11 +787,11 @@ select:focus-visible{outline:2px solid #91beff}
 <div class="pin">
 <div class="intro"><div class="label">Outstanding receivables</div><h2>Invoiced doesn’t<br>mean collected.</h2><p>Revenue is recorded. Cash is still uncertain.</p></div>
 <div class="receivables reveal">
-<div class="between"><span>Outstanding receivables</span><small>Illustrative ledger</small></div>
+<div class="between"><span>Outstanding receivables</span><small>Before collection</small></div>
 <div class="num">IDR 150,000,000</div>
 <div id="ledger"></div>
 <div class="totals"><div><small>Overdue receivables</small><b class="red">IDR 80,000,000</b></div><div><small>Payment date unconfirmed</small><b class="amber">IDR 70,000,000</b></div></div>
-<small>Overdue and unconfirmed amounts can overlap.</small>
+<small id="ledgerSummary"></small>
 </div></div></section>
 <section class="scene" id="connected">
 <div class="pin">
@@ -713,7 +836,7 @@ select:focus-visible{outline:2px solid #91beff}
       <path fill="#fbbc04" d="M32 5.05V3.5c0-2.8-3.1-4.3-5.4-2.9L25 1.8v8.5Z"/>
     </svg>Gmail
   </div>
-  <div>Payment date · <span>INV-2026-015</span></div>
+  <div>Payment date · <span>INV-2026-015</span><small id="originalThread">Original exchange · Dec 3–4, 2026</small></div>
 </div>
 <article>
   <div class="avatar"><svg class="ico" aria-hidden="true"><use href="#send"/></svg></div>
@@ -738,7 +861,7 @@ select:focus-visible{outline:2px solid #91beff}
 </article>
 </div>
 <div id="commitments">
-<div class="flex"><svg class="ico " aria-hidden="true"><use href="#spark"/></svg> AI extracted two commitments · INV-2026-015</div>
+<div class="flex"><svg class="ico " aria-hidden="true"><use href="#spark"/></svg> <span id="replySummary"></span></div>
 <div class="split"><div><small>December 9, 2026</small><b>IDR 25,000,000</b></div><div><small>December 23, 2026</small><b>IDR 25,000,000</b></div></div>
 </div></div>
 </div></section>
@@ -778,6 +901,49 @@ select:focus-visible{outline:2px solid #91beff}
 </div>
 </div>
 </section>
+<div id="evidence">
+<section class="evidenceScene wrap" id="reliability" aria-labelledby="timingHeading">
+ <div class="evidenceIntro">
+  <div class="label">Payment history</div>
+  <h2 id="timingHeading">How often does this customer pay on time?</h2>
+  <p id="historySentence"></p>
+  <div class="receiptTrail" id="receiptTrail"></div>
+ </div>
+ <div class="panel evidencePanel" id="reliabilityPanel">
+  <div class="between"><h3>Payment Reliability</h3><button class="inspect" data-inspect="timing">Details <span aria-hidden="true">›</span></button></div>
+  <small class="evidenceScope" id="timingScope"></small>
+  <div id="timingChart"></div>
+  <small class="method">On time means paid on or before the invoice due date.</small>
+ </div>
+</section>
+<svg class="evidenceFlow" viewBox="0 0 800 130" preserveAspectRatio="none" aria-hidden="true">
+ <path id="flowCurve" d="M650 0 C650 98 150 32 150 130" fill="none" stroke="url(#line)" stroke-width="1.4" pathLength="200"/>
+ <use href="#flowCurve" class="stream" stroke-width="4"/>
+</svg>
+<section class="evidenceScene wrap" id="confidence" aria-labelledby="confidenceHeading">
+ <div class="evidenceIntro">
+  <div class="label">Payment commitments</div>
+  <h2 id="confidenceHeading">How much cash is still expected?</h2>
+  <p id="confidenceSentence"></p>
+  <div id="evidenceMonths" class="switch" role="group" aria-label="Confidence month"></div>
+  <label class="evidenceScenario">Invoice scenario <select id="evidenceMode"></select></label>
+  <div id="dueTrail"></div>
+  <a class="link" href="#reschedule">Change payment date <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+ </div>
+ <div class="panel evidencePanel" id="confidencePanel">
+  <div class="between"><h3>Cash In Confidence</h3><button class="inspect" data-inspect="confidence">Details <span aria-hidden="true">›</span></button></div>
+  <small class="evidenceScope" id="confidenceScope"></small>
+  <div id="confidenceChart" aria-live="polite"></div>
+  <small class="method" id="scoreMeaning"></small>
+ </div>
+</section>
+<div class="coda wrap">
+ <div class="codaBeam" aria-hidden="true"></div>
+ <p>Every invoice has a value.</p>
+ <p>Every payment has a history.</p>
+ <p>Now, every forecast has a <em>confidence</em>.</p>
+</div>
+</div>
 <section id="insight" class="chapter">
 <div class="wrap">
 <div class="center"><div class="label">Financial intelligence</div><h2>See tomorrow’s cash. <span class="accent">Today.</span></h2></div>
@@ -821,6 +987,10 @@ select:focus-visible{outline:2px solid #91beff}
 <div class="contactLine flex"><svg class="ico " aria-hidden="true"><use href="#mail"/></svg> <span>sales&#64;datautomasi.com</span></div>
 <button id="copy" class="btn primary">Copy email address</button><small aria-live="polite" id="copyNote">Copy the address to contact us using your email app.</small>
 </dialog>
+<dialog id="evidenceDetail" aria-labelledby="detailTitle">
+<button class="close" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="label">Illustrative simulation</div><h2 id="detailTitle"></h2><div id="detailBody"></div>
+</dialog>
 <dialog id="rules" aria-labelledby="rulesTitle"><button class="close" aria-label="Close"><svg class="ico " aria-hidden="true"><use href="#plus"/></svg></button><div class="label">Collection policies</div><h2 id="rulesTitle">Collection rules</h2><p>Choose a group to see when a reminder applies.</p>
 <details open><summary>Invoice due dates</summary><ul><li>Pre-due reminder</li><li>Due date reminder</li><li>Overdue H+1</li><li>Overdue follow-up</li></ul></details>
 <details><summary>Replies &amp; commitments</summary><ul><li>Awaiting payment date follow-up</li><li>Awaiting payment date details follow-up</li><li>Negotiation follow-up</li><li>No response follow-up</li><li>Missed payment commitment</li></ul></details>
@@ -846,7 +1016,7 @@ function initArt(){
 initArt();
 
 // Amounts in IDR millions. Day 1 is December 1, 2026. January starts on day 32.
-const invoice=Object.freeze({amount:50,parts:Object.freeze([9,23]),opening:170,outflow:30});
+const invoice=Object.freeze({id:'INV-2026-015',customer:'Example Industries',due:'2026-11-30',amount:50,parts:Object.freeze([9,23]),opening:170,outflow:30});
 const installment=invoice.amount/invoice.parts.length;
 const periods=[{name:'December 2026',short:'Dec 2026',start:1,end:31},{name:'January 2027',short:'Jan 2027',start:32,end:62}];
 const dates=[9,16,30,37], modes=['Outstanding','Payment Committed','Payment Rescheduled','Partial Payment','Payment Received'];
@@ -855,6 +1025,218 @@ const money=n=>'IDR '+(Math.round(n*1e6)).toLocaleString('en-US');
 const signed=n=>(n>0?'+':n<0?'−':'')+money(Math.abs(n));
 const initial=()=>({bucket:-1,mode:1,date:9,month:0,view:0,history:[]});
 let state=initial(),interactive=false,scrollCommit=null;
+
+// Earlier settled invoices belong only to the customer's payment history.
+// The forecast always starts with the existing Bank Book opening balance.
+const historyColors=['#40dcca','#71baff','#f6c56b','#ff986b','#ef718b'];
+const timingBands=['Early','On due date','1–7 days late','8–30 days late','More than 30 days late'];
+const confidenceBands=['Very High','High','Moderate','Low','Very Low'];
+const bandFor=score=>score>=90?0:score>=80?1:score>=60?2:score>=40?3:4;
+const dateNumber=iso=>(Date.parse(iso)-Date.UTC(2026,10,30))/86400000;
+const displayDate=day=>new Date(Date.UTC(2026,10,30+day)).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const priorReceipts=[
+ // Due, confirmed date, actual date, received amount in IDR millions
+ ['2026-09-10','2026-09-10','2026-09-09',20],
+ ['2026-09-30','2026-09-30','2026-09-30',30],
+ ['2026-10-12','2026-10-16','2026-10-16',25],
+ ['2026-10-28','2026-11-04','2026-11-09',25]
+].map(([due,promise,paid,amount])=>({due:dateNumber(due),promise:dateNumber(promise),paid:dateNumber(paid),amount}));
+function paymentEvidence(items,period){
+ const receipts=priorReceipts.map(r=>({...r})).concat(items.filter(x=>x.status==='paid'&&x.day<=period.end)
+  .map(x=>({due:dateNumber(invoice.due),promise:x.day,paid:x.day,amount:x.amount})));
+ const timing=timingBands.map(()=>0),confidence=confidenceBands.map(()=>0);
+ let total=0,kept=0;
+ for(const r of receipts){
+  const late=r.paid-r.due;
+  r.band=late<0?0:late===0?1:late<=7?2:late<=30?3:4;
+  timing[r.band]+=r.amount;
+  total+=r.amount;
+  if(r.paid<=r.promise)kept+=r.amount;
+ }
+ const scheduled=items.filter(x=>x.status==='scheduled'&&x.day>=period.start&&x.day<=period.end);
+ const eligible=scheduled.reduce((sum,x)=>sum+x.amount,0);
+ // A transparent illustrative indicator for this one customer, never a cash adjustment.
+ const score=eligible&&total?100*kept/total:null;
+ if(score!==null)confidence[bandFor(score)]=eligible;
+ return {timing,confidence,receipts,scheduled,total,kept,eligible,score,onTime:timing[0]+timing[1]};
+}
+const prettyShare=(a,b)=>b?Number((100*a/b).toFixed(1))+'%':'—';
+const scoreText=n=>n===null?'—':n.toFixed(2)+'%';
+const evidenceCharts=new Map();
+function pieShape(values,progress,labels){
+ const total=values.reduce((a,b)=>a+b,0);
+ const point=t=>[160+144*Math.cos(t),113+98*Math.sin(t)].map(x=>x.toFixed(2)).join(' ');
+ let angle=-Math.PI/2,top='',wall='';
+ values.forEach((value,i)=>{
+  if(!value)return;
+  const arc=Math.PI*2*progress*value/total,end=angle+arc;
+  const color=historyColors[i];
+  const path='M160 113 L'+point(angle)+' A144 98 0 '+(arc>Math.PI?1:0)+' 1 '+point(end)+'Z';
+  top+=arc>=Math.PI*2-1e-6?'<ellipse cx="160" cy="113" rx="144" ry="98" fill="'+color+'"/>':'<path d="'+path+'" fill="'+color+'" stroke="'+color+'" stroke-width=".55"/>';
+  const a=Math.max(0,angle),b=Math.min(Math.PI,end);
+  if(a<b){
+   const lower=t=>' '+(160+144*Math.cos(t)).toFixed(2)+' '+(143+98*Math.sin(t)).toFixed(2);
+   wall+='<path fill="'+color+'" d="M'+point(a)+' A144 98 0 0 1 '+point(b)+' L'+lower(b)+' A144 98 0 0 0'+lower(a)+'Z"/>';
+  }
+  angle=end;
+ });
+ const single=values.filter(Boolean).length===1;
+ return '<g style="filter:brightness(.63)">'+wall+'</g>'+top+
+  (single?'<g opacity="'+Math.max(0,(progress-.77)/.23)+'"><text x="160" y="113" font-size="35">100%</text><text x="160" y="139" font-size="17">'+labels[values.findIndex(Boolean)]+'</text></g>':'');
+}
+function sweep(entry){
+ const {svg,values}=entry;
+ cancelAnimationFrame(entry.frame);
+ const start=performance.now();
+ function draw(now){
+  const p=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/980));
+  svg.innerHTML=pieShape(values,1-(1-p)**2,entry.labels);
+  if(p<1)entry.frame=requestAnimationFrame(draw);
+  else {entry.finished=true;syncEnding()}
+ }
+ draw(start);
+}
+const pieObserver=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  const chart=evidenceCharts.get(e.target);
+  if(chart&&e.isIntersecting&&!chart.started){
+   chart.started=true;
+   sweep(chart);
+   pieObserver.unobserve(e.target);
+  }
+ }
+},{threshold:.1});
+function evidencePanel(id,score,badge,amount,amountTitle,heading,labels,values,empty){
+ const node=$(id);
+ const signature=JSON.stringify([score,badge,amount,values,empty]);
+ if(node.dataset.signature===signature)return;
+ node.dataset.signature=signature;
+ const old=node.querySelector('svg.pie');
+ if(old){
+  pieObserver.unobserve(old);
+  cancelAnimationFrame(evidenceCharts.get(old)?.frame);
+  evidenceCharts.delete(old);
+ }
+ const line='<div class="scoreline"><div><strong>'+scoreText(score)+'</strong><span>'+badge+'</span></div><div><small>'+amountTitle+'</small><b>'+money(amount)+'</b></div></div>';
+ if(!amount){
+  node.innerHTML=line+'<div class="emptyScore">'+icon('cal')+'<b>No eligible cash in</b><p>'+empty+'</p></div>';
+  return;
+ }
+ const legend=labels.map((name,i)=>'<div class="category '+(values[i]?'':'zero')+'" style="--tone:'+historyColors[i]+'"><i></i><span>'+name+'</span><strong>'+money(values[i])+'</strong><b>'+prettyShare(values[i],amount)+'</b></div>').join('');
+ node.innerHTML=line+'<div class="pieHeading">'+heading+'</div><div class="pieLayout"><svg class="pie" viewBox="0 0 320 262" aria-hidden="true"></svg><div>'+legend+'</div></div>';
+ const svg=node.querySelector('.pie'),entry={svg,values,labels};
+ evidenceCharts.set(svg,entry);
+ if(reduced.matches){entry.started=true;sweep(entry)}
+ else pieObserver.observe(svg);
+}
+function evidenceRow(date,amount,label,tone){
+ return '<div class="receiptRow"><span>'+date+'</span><b>'+money(amount)+'</b><span style="--tone:'+tone+'">'+label+'</span></div>';
+}
+function drawEvidence({items,evidence:e,selected:m}){
+ const period=periods[state.month];
+ select('#evidenceMonths',state.month);
+ $('#evidenceMode').value=String(state.mode);
+ $('#timingScope').textContent=invoice.customer+' · Through '+period.name;
+ $('#historySentence').textContent=invoice.customer+' paid '+money(e.onTime)+' of '+money(e.total)+' by the invoice due date.';
+ $('#receiptTrail').innerHTML=e.receipts.map(r=>evidenceRow(displayDate(r.paid),r.amount,r.band===0?'Early':r.band===1?'On time':(r.paid-r.due)+' days late',historyColors[r.band])).join('');
+ evidencePanel('#timingChart',100*e.onTime/e.total,'Paid on time',e.total,'Illustrative receipts','Payment timing by amount',timingBands,e.timing);
+ $('#confidenceScope').textContent=invoice.customer+' · '+invoice.id+' · '+period.short;
+ $('#confidenceSentence').textContent=money(m.scheduled)+' is scheduled for '+period.name+'. Projected closing cash is '+money(m.closing)+'.';
+ $('#dueTrail').innerHTML=items.map(x=>evidenceRow(x.status==='open'?'No date':displayDate(x.day),x.amount,x.status==='open'?'Unconfirmed':x.status==='paid'?'Received':'Scheduled',x.status==='paid'?'var(--green)':x.status==='open'?'var(--amber)':'#81b4ff')).join('');
+ const empty=state.mode===0?'The customer has not confirmed a date.':state.mode===4?'Both installments have been received.':'No unpaid installment falls in '+period.name+'.';
+ evidencePanel('#confidenceChart',e.score,e.score===null?'Unrated':confidenceBands[bandFor(e.score)],e.eligible,'Eligible scheduled cash in','Share of scheduled cash by confidence',confidenceBands,e.confidence,empty);
+ $('#scoreMeaning').textContent=e.eligible?'Illustrative score based on past payment promises. The full scheduled amount stays in the forecast.':'Only confirmed payments still due in the selected month qualify.';
+}
+function openEvidence(kind){
+ const {evidence:e}=model(),timing=kind==='timing';
+ $('#detailTitle').textContent=timing?'Payment Reliability':'Cash In Confidence';
+ const row=cells=>'<tr>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+ const data=timing?e.receipts.map(r=>[displayDate(r.due),displayDate(r.promise),displayDate(r.paid),money(r.amount)]):e.scheduled.map(x=>[displayDate(x.day),confidenceBands[bandFor(e.score)],money(x.amount)]);
+ const fields=timing?['Due','Promised','Paid','Received']:['Due to arrive','Confidence','Scheduled'];
+ const table=data.length?'<table>'+tableHead(fields[0],fields.slice(1))+'<tbody>'+data.map(row).join('')+'</tbody></table>':'';
+ const intro=timing?'Receipts through '+periods[state.month].name+'. Earlier receipts are already reflected in the opening balance.':'The simulation scores '+invoice.customer+' by the share of received cash paid by the promised date. Both installments use the same customer history.';
+ const result=timing?money(e.onTime)+' ÷ '+money(e.total)+' = '+scoreText(100*e.onTime/e.total)+' on time':e.eligible?money(e.kept)+' ÷ '+money(e.total)+' = '+scoreText(e.score):'No scheduled amount to score this month.';
+ const note=timing?'History starts in September 2026. Simulated receipts for '+invoice.id+' use the selected payment dates.':'This illustrative indicator measures past behavior. It does not predict a probability of payment or reduce closing cash.';
+ $('#detailBody').innerHTML='<p>'+intro+'</p>'+table+'<p class="result">'+result+'</p><small>'+note+'</small>';
+ $('#evidenceDetail').showModal();
+}
+all('[data-inspect]').forEach(button=>button.onclick=()=>openEvidence(button.dataset.inspect));
+const coda=$('.coda');
+let endingVisible=false;
+function syncEnding(){
+ if(!endingVisible)return;
+ const chart=evidenceCharts.get($('#confidenceChart .pie'));
+ if(chart?.started&&!chart.finished&&!reduced.matches)return;
+ coda.classList.add('present');
+}
+const endingObserver=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  // Trigger only once the first sentence is actually entering the viewport.
+  if(e.isIntersecting){
+   endingVisible=true;
+   syncEnding();
+  }else if(e.boundingClientRect.top>=innerHeight*.85){
+   endingVisible=false;
+   coda.classList.remove('present','fast');
+  }else if(e.boundingClientRect.bottom<0){
+   coda.classList.add('present','fast');
+  }
+ }
+},{rootMargin:'0px 0px -8% 0px',threshold:0});
+endingObserver.observe(coda.querySelector('p'));
+reduced.addEventListener('change',()=>{
+ if(reduced.matches)for(const entry of evidenceCharts.values()){
+  if(!entry.finished){entry.started=true;sweep(entry)}
+ }
+});
+
+// The collection conversation is a record of the original reply.
+// Show changes to its two installments without rewriting the email.
+function drawJourney({items,selected:m}){
+ const paid=items.reduce((sum,x)=>sum+(x.status==='paid'?x.amount:0),0);
+ const remaining=invoice.amount-paid;
+ const current=interactive;
+ const tag=current?['Outstanding','Committed','Rescheduled','Partly paid','Paid'][state.mode]:'Outstanding';
+ const projected=money(m.closing);
+ $('#heroBalance').textContent=projected;
+ $('#projectionTitle').textContent=current?'Projected · '+periods[state.month].short:'Projected cash';
+ $('#heroBalanceDue').textContent=money(remaining);
+ $('#heroStatus').textContent=tag;
+ $('.heroArt>svg').setAttribute('aria-label',invoice.id+' · '+tag+' · '+money(remaining)+' outstanding. '+periods[state.month].name+' projected closing cash '+projected);
+ // Keep the opening illustration intact until a scenario is explicitly selected.
+ const axis=all('#projection text[y="531"]');
+ const labels=state.month?[32,37,47,62]:[1,9,16,23];
+ if(!state.month&&state.date===30&&state.mode!==0)labels.splice(1,3,9,23,30);
+ const xs=[512,611,701,775];
+ const ys=current?labels.map(day=>{
+  const soFar=distribution(items,periods[state.month].start,day);
+  return 379-201*(soFar.actual+soFar.scheduled)/invoice.amount;
+ }):[379,306,268,178];
+ const curve=$('#curve');
+ if(!curve.dataset.original)curve.dataset.original=curve.getAttribute('d');
+ let d='M380 415C441 427 457 383 512 379';
+ for(let i=1;i<xs.length;i++){
+  const middle=(xs[i-1]+xs[i])/2;
+  d+='C'+middle+' '+ys[i-1]+' '+middle+' '+ys[i]+' '+xs[i]+' '+ys[i];
+ }
+ if(!current)d=curve.dataset.original;
+ curve.setAttribute('d',d);
+ const paths=all('#projection>path');
+ paths[0].setAttribute('d',d+'V505H369Z');
+ paths[1].setAttribute('d',xs.map((x,i)=>'M'+x+' '+ys[i]+'V505').join(''));
+ all('#projection circle').forEach((dot,i)=>dot.setAttribute('cy',ys[Math.min(i,3)]));
+ axis.forEach((node,i)=>node.textContent=labelDay(labels[i]));
+ const status=['Awaiting confirmation','AI extracted two commitments','Revised schedule','One payment received','Both payments received'][state.mode]+' · '+invoice.id;
+ $('#replySummary').textContent=current?status:'AI extracted two commitments · '+invoice.id;
+ all('.split>div').forEach((chip,i)=>{
+  const x=items[i];
+  const label=x.status==='open'?'Unconfirmed':x.status==='paid'?'Received · '+displayDate(x.day):x.day!==x.base?'Moved to '+displayDate(x.day):new Date(Date.UTC(2026,10,30+x.day)).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+  chip.querySelector('small').textContent=label;
+  chip.querySelector('b').textContent=x.status==='open'?'—':money(x.amount);
+ });
+ $('#ledgerSummary').textContent=current?'Current invoice balance · '+money(remaining):'Overdue and unconfirmed amounts can overlap.';
+}
+
 function plan(){
  return invoice.parts.map((base,i)=>({
   base, day:i?base:state.date, amount:installment,
@@ -887,7 +1269,7 @@ function model(){
   }
   return {...values,opening,out,closing:balance,weeks,label:p.short};
  });
- return {items,months,selected:months[state.month]};
+ return {items,months,selected:months[state.month],evidence:paymentEvidence(items,periods[state.month])};
 }
 function controls(id,labels,callback){
  const root=$(id);
@@ -904,12 +1286,15 @@ function moveTo(day){
  state.date=day;
  state.mode=day===9?1:2;
 }
-controls('#scenarios',modes,i=>{
+function setScenario(i){
  if(i===1)moveTo(9);
  if(i===2)moveTo(state.date===9?16:state.date);
  state.mode=i;
-});
-for(const id of ['#months','#reportMonth']){
+}
+controls('#scenarios',modes,setScenario);
+$('#evidenceMode').innerHTML=modes.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('');
+$('#evidenceMode').onchange=e=>{interactive=true;setScenario(Number(e.target.value));render()};
+for(const id of ['#months','#reportMonth','#evidenceMonths']){
  controls(id,periods.map(p=>p.name),i=>{state.month=i;state.bucket=-1});
 }
 controls('#views',['Weekly','Monthly'],i=>{state.view=i;state.bucket=-1});
@@ -1058,12 +1443,16 @@ function drawIntelligence({items,selected:m}){
 }
 function render(){
  const snapshot=model();
- drawForecast(snapshot);drawPlanner(snapshot);drawIntelligence(snapshot);
+ drawForecast(snapshot);drawPlanner(snapshot);drawIntelligence(snapshot);drawEvidence(snapshot);drawJourney(snapshot);
 }
 render();
 
 // The ledger includes one overdue invoice without a confirmed date.
-const ledger=[[15,50,true,false],[16,30,true,true],[17,20,false,false],[18,50,false,true]];
+const ledger=[[15,invoice.amount,true,false],[16,30,true,true],[17,20,false,false],[18,50,false,true]];
+const sumLedger=filter=>money(ledger.reduce((total,row)=>total+(filter(row)?row[1]:0),0));
+$('.receivables .num').textContent=sumLedger(()=>true);
+$('.totals .red').textContent=sumLedger(r=>r[2]);
+$('.totals .amber').textContent=sumLedger(r=>!r[3]);
 $('#ledger').innerHTML=ledger.map(([id,amount,late,confirmed])=>'<div class="row"><div class="tile">'+icon('doc')+'</div><div><b>INV-2026-0'+id+'</b><small>'+(confirmed?'Date confirmed':'Date unknown')+'</small></div><div class="right"><b>'+money(amount)+'</b><small class="due">Outstanding</small></div></div>').join('');
 const events=[['Nov 27','Pre-due reminder'],['Nov 30','Due date reminder'],['Dec 1','Overdue reminder'],['Dec 3','Intelligent follow-up'],['Dec 4','Customer response'],['Dec 4','Payment commitment']];
 $('#steps').insertAdjacentHTML('beforeend',events.map(([when,name])=>'<div class="step">'+name+'<time>'+when+'</time></div>').join(''));
@@ -1214,7 +1603,13 @@ function scrollScene(){
  }else mobileTimeline(top);
  email(reduced.matches?2:Math.min(2,Math.floor(emailProgress*3.5)));
  if(!interactive&&scrollCommit!==showCommit){
-  scrollCommit=showCommit;state.mode=showCommit?1:0;render();
+  scrollCommit=showCommit;
+  // Animate the transition without changing the shared payment state on scroll.
+  if(showCommit&&!reduced.matches){
+   const cells=all('.value'),m=model().selected;
+   cells[1].amount=0;cells[3].amount=m.opening-m.out;
+   counter(cells[1],m.scheduled);counter(cells[3],m.closing);
+  }
  }
  if(!reduced.matches&&scrollY<h*1.2){
   const t=clamp(scrollY/h);
