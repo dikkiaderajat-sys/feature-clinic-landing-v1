@@ -710,7 +710,7 @@ select:focus-visible{outline:2px solid #91beff}
 <div class="label">Collection Automation &amp; Cashflow Forecast</div>
 <h1>Collect smarter.<br><span class="accent">Forecast better.</span></h1>
 <p>Turn outstanding receivables into actionable cashflow intelligence.</p>
-<div class="actions"><a href="#problem" class="btn primary">Explore the Platform <svg class="ico arr" aria-hidden="true"><use href="#arrow"/></svg></a><button class="btn" data-demo><svg class="ico " aria-hidden="true"><use href="#cal"/></svg> Book a Demo</button></div>
+<div class="actions"><a href="#reliability" class="btn primary">Explore the Platform <svg class="ico arr" aria-hidden="true"><use href="#arrow"/></svg></a><button class="btn" data-demo><svg class="ico " aria-hidden="true"><use href="#cal"/></svg> Book a Demo</button></div>
 </div>
 <div class="heroArt">
 <svg viewBox="0 0 860 650" role="img" aria-label="Illustrative projection. Invoice INV-2026-015 for IDR 50 million flows into projected cash of IDR 190 million.">
@@ -775,12 +775,55 @@ select:focus-visible{outline:2px solid #91beff}
 <g fill="#77abff" opacity=".48"><path d="M179 229h3v26h-3zm6 0h1v26h-1zm3 0h5v26h-5zm8 0h2v26h-2zm5 0h1v26h-1zm4 0h4v26h-4zm7 0h2v26h-2zm5 0h6v26h-6zm9 0h2v26h-2zm5 0h3v26h-3zm6 0h1v26h-1z"/></g>
 </g></g>
 </svg></div>
-<a class="scroll" href="#problem"><span class="mouse"></span>Scroll to explore</a>
+<a class="scroll" href="#reliability"><span class="mouse"></span>Scroll to explore</a>
 </div>
 <div class="journey" aria-label="Invoice journey">
 <a href="#connected"><svg class="ico " aria-hidden="true"><use href="#db"/></svg> ERP Data</a><i></i><a href="#problem"><svg class="ico " aria-hidden="true"><use href="#doc"/></svg> Invoice</a><i></i><a href="#collection"><svg class="ico " aria-hidden="true"><use href="#send"/></svg> Collection</a><i></i><a href="#conversation"><svg class="ico " aria-hidden="true"><use href="#mail"/></svg> Email Reply</a><i></i><a href="#commitments"><svg class="ico " aria-hidden="true"><use href="#check"/></svg> Commitment</a><i></i><a href="#forecast"><svg class="ico " aria-hidden="true"><use href="#chart"/></svg> Cashflow Forecast</a>
 </div>
 </section>
+<div id="evidence">
+<section class="evidenceScene wrap" id="reliability" aria-labelledby="timingHeading">
+ <div class="evidenceIntro">
+  <div class="label">Payment history</div>
+  <h2 id="timingHeading">How often does this customer pay on time?</h2>
+  <p id="historySentence"></p>
+  <div class="receiptTrail" id="receiptTrail"></div>
+ </div>
+ <div class="panel evidencePanel" id="reliabilityPanel">
+  <div class="between"><h3>Payment Reliability</h3><button class="inspect" data-inspect="timing">Details <span aria-hidden="true">›</span></button></div>
+  <small class="evidenceScope" id="timingScope"></small>
+  <div id="timingChart"></div>
+  <small class="method">On time means paid on or before the invoice due date.</small>
+ </div>
+</section>
+<svg class="evidenceFlow" viewBox="0 0 800 130" preserveAspectRatio="none" aria-hidden="true">
+ <path id="flowCurve" d="M650 0 C650 98 150 32 150 130" fill="none" stroke="url(#line)" stroke-width="1.4" pathLength="200"/>
+ <use href="#flowCurve" class="stream" stroke-width="4"/>
+</svg>
+<section class="evidenceScene wrap" id="confidence" aria-labelledby="confidenceHeading">
+ <div class="evidenceIntro">
+  <div class="label">Payment commitments</div>
+  <h2 id="confidenceHeading">How much cash is still expected?</h2>
+  <p id="confidenceSentence"></p>
+  <div id="evidenceMonths" class="switch" role="group" aria-label="Confidence month"></div>
+  <label class="evidenceScenario">Invoice scenario <select id="evidenceMode"></select></label>
+  <div id="dueTrail"></div>
+  <a class="link" href="#reschedule">Change payment date <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+ </div>
+ <div class="panel evidencePanel" id="confidencePanel">
+  <div class="between"><h3>Cash In Confidence</h3><button class="inspect" data-inspect="confidence">Details <span aria-hidden="true">›</span></button></div>
+  <small class="evidenceScope" id="confidenceScope"></small>
+  <div id="confidenceChart" aria-live="polite"></div>
+  <small class="method" id="scoreMeaning"></small>
+ </div>
+</section>
+<div class="coda wrap">
+ <div class="codaBeam" aria-hidden="true"></div>
+ <p>Every invoice has a value.</p>
+ <p>Every payment has a history.</p>
+ <p>Now, every forecast has a <em>confidence</em>.</p>
+</div>
+</div>
 <div class="story">
 <div class="rail" aria-hidden="true"><span id="beacon"><svg class="ico " aria-hidden="true"><use href="#doc"/></svg></span></div>
 <section class="scene" id="problem">
@@ -901,49 +944,6 @@ select:focus-visible{outline:2px solid #91beff}
 </div>
 </div>
 </section>
-<div id="evidence">
-<section class="evidenceScene wrap" id="reliability" aria-labelledby="timingHeading">
- <div class="evidenceIntro">
-  <div class="label">Payment history</div>
-  <h2 id="timingHeading">How often does this customer pay on time?</h2>
-  <p id="historySentence"></p>
-  <div class="receiptTrail" id="receiptTrail"></div>
- </div>
- <div class="panel evidencePanel" id="reliabilityPanel">
-  <div class="between"><h3>Payment Reliability</h3><button class="inspect" data-inspect="timing">Details <span aria-hidden="true">›</span></button></div>
-  <small class="evidenceScope" id="timingScope"></small>
-  <div id="timingChart"></div>
-  <small class="method">On time means paid on or before the invoice due date.</small>
- </div>
-</section>
-<svg class="evidenceFlow" viewBox="0 0 800 130" preserveAspectRatio="none" aria-hidden="true">
- <path id="flowCurve" d="M650 0 C650 98 150 32 150 130" fill="none" stroke="url(#line)" stroke-width="1.4" pathLength="200"/>
- <use href="#flowCurve" class="stream" stroke-width="4"/>
-</svg>
-<section class="evidenceScene wrap" id="confidence" aria-labelledby="confidenceHeading">
- <div class="evidenceIntro">
-  <div class="label">Payment commitments</div>
-  <h2 id="confidenceHeading">How much cash is still expected?</h2>
-  <p id="confidenceSentence"></p>
-  <div id="evidenceMonths" class="switch" role="group" aria-label="Confidence month"></div>
-  <label class="evidenceScenario">Invoice scenario <select id="evidenceMode"></select></label>
-  <div id="dueTrail"></div>
-  <a class="link" href="#reschedule">Change payment date <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
- </div>
- <div class="panel evidencePanel" id="confidencePanel">
-  <div class="between"><h3>Cash In Confidence</h3><button class="inspect" data-inspect="confidence">Details <span aria-hidden="true">›</span></button></div>
-  <small class="evidenceScope" id="confidenceScope"></small>
-  <div id="confidenceChart" aria-live="polite"></div>
-  <small class="method" id="scoreMeaning"></small>
- </div>
-</section>
-<div class="coda wrap">
- <div class="codaBeam" aria-hidden="true"></div>
- <p>Every invoice has a value.</p>
- <p>Every payment has a history.</p>
- <p>Now, every forecast has a <em>confidence</em>.</p>
-</div>
-</div>
 <section id="insight" class="chapter">
 <div class="wrap">
 <div class="center"><div class="label">Financial intelligence</div><h2>See tomorrow’s cash. <span class="accent">Today.</span></h2></div>
