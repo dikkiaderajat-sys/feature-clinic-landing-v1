@@ -57,7 +57,6 @@ h1{font-size:clamp(62px,6.1vw,112px);line-height:1.045;letter-spacing:-.047em;fo
 .actions{gap:16px;margin-top:36px;flex-wrap:wrap}
 .heroArt{position:absolute;width:70%;left:39%;top:50%;transform:translateY(-51%);z-index:-1;pointer-events:none}
 .heroArt>svg{width:100%;height:auto}
-#floatInvoice{animation:drift 6s ease-in-out infinite}
 @keyframes drift{50%{transform:translateY(-7px)}}
 @keyframes breathe{50%{opacity:.35}}
 @keyframes streaming{to{stroke-dashoffset:-200}}
@@ -383,7 +382,6 @@ h1{font-size:clamp(38px,12vw,69px)}
 .actions{justify-content:center;gap:9px}
 .heroText .actions{margin-top:22px}
 .heroArt{position:relative;top:auto;left:auto;transform:translateX(-1.8%);width:min(118%,620px);margin:0 0 -2%}
-.heroArt>svg #projection>g[font-size]{font-size:19px}
 .journey{padding:16px 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 .journey a{font-size:12px;gap:4px;padding:9px 0}
 .journey i{display:none}
@@ -529,11 +527,6 @@ h1{font-size:min(8.8vw,78px)}
 #transfer path{stroke-linecap:round;fill:none}
 #forecast .label{position:relative}
 @media(max-width:760px){
-#projection text[font-size="16"]{font-size:21px}
-#projection text[font-size="28"]{font-size:29px}
-#floatInvoice text[font-size="13"]{font-size:15px}
-#floatInvoice text[font-size="14"]{font-size:17px}
-#floatInvoice text[font-size="13"][y="247"]{font-size:13px}
 }
 
 #inlineMove{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin-left:auto}
@@ -916,6 +909,101 @@ select:focus-visible{outline:2px solid #91beff}
 @media(max-width:359px){
  #dcFan>div{transform:translateX(calc(var(--side)*6.3vw)) rotate(calc(var(--side)*6deg))}
 }
+/* Collection hero only. The invoice story occupies its own space from first paint. */
+#home{
+ min-height:100vh;min-height:100svh;
+ background:radial-gradient(ellipse 43% 57% at 73% 46%,#102d61 0%,#081a3a 44%,transparent 91%),
+ radial-gradient(ellipse at 13% 5%,#0b182c,transparent 57%),#050b16
+}
+#home .heroCore{display:grid;grid-template-columns:54% 46%;width:var(--w);align-items:center}
+#home .heroText{padding:48px 0 76px;z-index:1;min-width:0}
+#home .label{color:#8bbdff;letter-spacing:.132em;font-size:clamp(10px,.78vw,14px);margin-bottom:clamp(17px,1.6vw,30px)}
+#home h1{font-size:clamp(38px,4.08vw,74px);font-weight:680;letter-spacing:-.053em;line-height:1.115}
+#home h1 span{display:block;text-wrap:balance;width:fit-content;padding:.03em .07em .09em 0;margin:-.06em -.07em -.015em 0}
+#home .hWhite{color:#f5f9ff;font-weight:730;text-shadow:0 3px 28px #83aaff22}
+#home .hBlue{color:#55b7ff}
+#home .hMint{color:#4fefd4}
+#home h1 b{font-weight:755}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ #home .hBlue,#home .hMint{background-image:linear-gradient(101deg,#498cff 2%,#50a9ff 48%,#62e8ff 96%);background-clip:text;-webkit-background-clip:text;color:transparent}
+ #home .hMint{background-image:linear-gradient(101deg,#2ad5ce 1%,#53eac2 64%,#a1fdd7)}
+}
+#home .heroText p{font-size:clamp(16px,1.26vw,23px);max-width:31em;line-height:1.59;color:#b7c7df;margin-top:clamp(18px,1.6vw,28px)}
+#home .actions{margin-top:clamp(22px,2vw,38px);gap:clamp(10px,1vw,18px)}
+#home .btn{min-height:clamp(50px,3.85vw,65px);font-size:clamp(14px,1.1vw,19px);padding-inline:clamp(14px,1.55vw,28px)}
+#home .primary{background:linear-gradient(112deg,#1957e2,#287dff);box-shadow:inset 0 1px #ffffff26,0 8px 32px #2272fd38}
+#home .primary:hover{background:#307fff}
+#home .scroll{bottom:4%;left:0}
+#home .heroArt{width:115%;position:relative;inset:auto;transform:none;margin:0 -10% 0 -5%;padding:12px 0 30px;z-index:auto;pointer-events:auto;min-width:0}
+#home .heroArt>svg{pointer-events:none;width:100%;aspect-ratio:660/540;overflow:visible}
+#home .heroArt text{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+#home .heroTransport[hidden]{display:flex;visibility:hidden}
+#home .heroTransport{display:flex;align-items:center;justify-content:center;gap:14px;margin:-2px auto 0;position:relative}
+#home .heroSteps{display:flex}
+#home .heroSteps button:focus-visible i{background:#e2f3ff}
+#home .heroSteps button{display:grid;place-items:center;width:clamp(34px,3.1vw,56px);height:44px;border-radius:9px}
+#home .heroSteps i{width:calc(100% - 7px);border-radius:8px;height:3px;background:#263e61;overflow:hidden}
+#home .heroSteps i:before{content:"";display:block;height:100%;transform:scaleX(var(--done,0));transform-origin:left;background:linear-gradient(90deg,#4b96ff,#61f7e3)}
+#home .heroSteps button:hover i,#home .heroSteps [aria-current=true] i{background:#547fb3}
+#home .heroPlay{width:44px;height:44px;display:grid;place-items:center;color:#c0d9fc;border-radius:50%;position:relative}
+#home .heroPlay:before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid #93bdff52;background:#4286fd12}
+#home .heroPlay:hover:before{border-color:#80bcff}
+#home .heroPlay svg{width:17px;height:17px}
+#home .heroPlay[data-paused=true] path:first-child,#home .heroPlay[data-paused=false] path:last-child{display:none}
+#home .heroCaption{text-align:center;font-weight:580;font-size:clamp(15px,1.16vw,21px);letter-spacing:-.015em;color:#e4efff;line-height:1.6;margin-top:12px;height:1.6em}
+#home .heroCaption span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;vertical-align:.13em;background:var(--signal,#ffc468);box-shadow:0 0 12px var(--signal,#ffc468);margin-right:10px}
+#home[data-stop] :is(.journey i,.mouse):after{animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){
+ #home .heroText>*:not(h1),#home h1 span{animation:heroEnter .6s cubic-bezier(.2,.7,.25,1) both}
+ #home .heroText .label{animation-delay:.14s}
+ #home h1 .hWhite{animation-name:heroFirst;animation-delay:.34s}
+ #home h1 .hBlue{animation-delay:.84s;position:relative}
+ #home h1 .hBlue:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 39%,#dbf8ff 50%,transparent 61%) 110% 0/240% 100% no-repeat;animation:heroSweep .95s 1s both;mask-image:linear-gradient(transparent,#0003 52%,transparent)}
+ #home h1 .hMint{animation:heroEnter .66s 1.3s both,heroLight 1.15s 1.38s both}
+ #home .heroText p{animation-delay:1.68s}
+ #home .heroText .actions{animation-delay:1.8s}
+}
+@keyframes heroEnter{from{opacity:0;transform:translateY(14px)}}
+@keyframes heroFirst{from{opacity:.54;transform:translateY(12px)}}
+@keyframes heroSweep{to{background-position:-10% 0}}
+@keyframes heroLight{42%{text-shadow:0 0 20px #40fadb61}}
+@media(min-width:1001px) and (max-height:800px){
+ #home .heroText{padding:28px 0 60px}
+ #home .heroArt{width:min(111%,80vh);margin-inline:auto;padding:4px 0 10px;justify-self:center}
+ #home .journey{padding-block:16px}
+ #home .scroll{bottom:2.3%}
+}
+@media(min-width:761px) and (max-width:1100px){
+ #home .heroArt{width:106%;margin:0 -4% 0 -2%}
+ #home .heroText .label{font-size:9px;letter-spacing:.09em}
+ #home .heroText p{font-size:15.5px;max-width:95%}
+ #home .heroText .btn{padding-inline:13px;gap:6px;font-size:13px}
+ #home .btn .ico{width:16px}
+ #home .heroText .actions{gap:9px}
+}
+@media(max-width:760px),(min-width:761px) and (max-width:1000px) and (orientation:portrait){
+ #home .heroCore{display:flex;flex-direction:column;justify-content:center;width:min(92%,700px)}
+ #home .heroText{padding:clamp(27px,4svh,48px) 0 0;text-align:center;width:100%}
+ #home .heroText .label{justify-content:center;font-size:clamp(8.8px,2.32vw,12px);letter-spacing:.078em;margin-bottom:16px}
+ #home h1{font-size:clamp(26px,8.1vw,59px);line-height:1.15}
+ #home h1 span{margin-inline:auto}
+ #home .heroText p{margin:17px auto 0;font-size:clamp(15px,3.9vw,18px);line-height:1.5;max-width:min(96%,32em)}
+ #home .heroText .actions{justify-content:center;gap:9px;margin-top:21px}
+ #home .heroText .btn{padding-inline:clamp(10px,3vw,19px);min-height:47px;gap:7px;font-size:clamp(12px,3.32vw,16px)}
+ #home .heroText .ico{width:16px;height:16px}
+ #home .heroArt{width:min(108%,518px);margin:9px 0 0;padding:0 0 14px}
+ #home .heroSteps button{width:38px}
+ #home .heroCaption{margin-top:8px}
+ #home .scroll{display:none}
+ #home .heroArt .hBlur{display:none}
+}
+@media(max-width:370px){
+ #home .heroText .label{font-size:clamp(8.5px,2.57vw,9px);letter-spacing:.04em}
+ #home .heroText .btn{padding-inline:10px;font-size:12px}
+ #home .heroText p{font-size:14px}
+}
+@media(forced-colors:active){#home h1 span{color:CanvasText}}
+
 </style></head><body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="logo" viewBox="215 165 1106 724"><image width="1536" height="1024" href="/assets/titanium.png"/></symbol>
@@ -942,74 +1030,158 @@ select:focus-visible{outline:2px solid #91beff}
 <section class="hero" id="home">
 <div class="heroCore">
 <div class="heroText">
-<div class="label">Collection Automation &amp; Cashflow Forecast</div>
-<h1>Collect smarter.<br><span class="accent">Forecast better.</span></h1>
-<p>Turn outstanding receivables into actionable cashflow intelligence.</p>
-<div class="actions"><a href="#reliability" class="btn primary">Explore the Platform <svg class="ico arr" aria-hidden="true"><use href="#arrow"/></svg></a><button class="btn" data-demo><svg class="ico " aria-hidden="true"><use href="#cal"/></svg> Book a Demo</button></div>
+<div class="label">COLLECTION AUTOMATION &amp; CASHFLOW INTELLIGENCE</div>
+<h1><span class="hWhite">Automate Collections.</span> <span class="hBlue">Forecast with <b>Confidence.</b></span> <span class="hMint">Plan Your Next Move.</span></h1>
+<p>Automatically follow up on outstanding invoices, manage customer replies, and track payment commitments. Understand payment behaviour, anticipate the cost of delays, and plan your cashflow with greater clarity.</p>
+<div class="actions"><a href="#collection" class="btn primary">See Automation in Action <svg class="ico arr" aria-hidden="true"><use href="#arrow"/></svg></a><button class="btn" data-demo><svg class="ico" aria-hidden="true"><use href="#cal"/></svg> Book a Demo</button></div>
 </div>
-<div class="heroArt">
-<svg viewBox="0 0 860 650" role="img" aria-label="Illustrative projection. Invoice INV-2026-015 for IDR 50 million flows into projected cash of IDR 290 million.">
+<div class="heroArt" role="group" aria-label="Illustrative collection and forecast animation">
+<svg viewBox="0 0 660 540" role="img" aria-label="Outstanding invoice INV-2026-015, IDR 50,000,000. Due Nov 30, 2026.">
 <defs>
-<radialGradient id="haze"><stop stop-color="#1d73ff" stop-opacity=".57"/><stop offset="1" stop-color="#005aff" stop-opacity="0"/></radialGradient>
-<radialGradient id="fade"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<mask id="gridmask"><ellipse cx="430" cy="360" rx="490" ry="380" fill="url(#fade)"/></mask>
-<pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="#558fe6" stroke-opacity=".17"/><circle r="1.3" fill="#568ddc" opacity=".44"/></pattern>
-<pattern id="floor" width="90" height="44" patternUnits="userSpaceOnUse"><path d="M0 22 45 0 90 22 45 44Z" fill="none" stroke="#3075f0" stroke-opacity=".32"/></pattern>
-<linearGradient id="glass" x1="0" y1="0" x2=".88" y2=".85"><stop stop-color="#234982"/><stop offset=".42" stop-color="#102957"/><stop offset="1" stop-color="#091932"/></linearGradient>
-<linearGradient id="rim" x2=".9" y2=".5"><stop stop-color="#d4edff"/><stop offset=".26" stop-color="#6bb6ff"/><stop offset=".68" stop-color="#307aff"/><stop offset="1" stop-color="#84c9ff"/></linearGradient>
-<linearGradient id="beam"><stop stop-color="#2563ff" stop-opacity="0"/><stop offset=".53" stop-color="#257aff"/><stop offset="1" stop-color="#90eeff"/></linearGradient>
-<linearGradient id="line"><stop stop-color="#2779ff"/><stop offset=".52" stop-color="#38c3ff"/><stop offset="1" stop-color="#48f4bb"/></linearGradient>
-<linearGradient id="fill" x2="0" y2="1"><stop stop-color="#25efcf" stop-opacity=".28"/><stop offset=".6" stop-color="#008fff" stop-opacity=".13"/><stop offset="1" stop-color="#0d61fa" stop-opacity="0"/></linearGradient>
-<linearGradient id="plate" x2=".2" y2="1"><stop stop-color="#164ba9" stop-opacity=".24"/><stop offset=".65" stop-color="#126dff" stop-opacity=".4"/><stop offset="1" stop-color="#1264ff" stop-opacity=".13"/></linearGradient>
-<filter id="bloom" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
-<filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
-<path id="slab" d="M147 444 330 367Q344 361 359 366L550 438Q569 446 550 455L367 538Q352 545 337 539L147 462Q127 454 147 444Z"/>
-<path id="curve" d="M380 415C441 427 457 383 512 379S566 313 611 306 664 324 701 268 733 206 775 178" pathLength="1"/>
-<g id="sheet"><rect width="266" height="289" rx="19" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.5"/><path d="M25 85h216M25 202h216" stroke="#82baff" opacity=".28"/></g>
+<radialGradient id="hHalo"><stop stop-color="#2380ff" stop-opacity=".75"/><stop offset=".48" stop-color="#1565ff" stop-opacity=".27"/><stop offset="1" stop-color="#005aff" stop-opacity="0"/></radialGradient>
+<radialGradient id="hFeather"><stop offset=".38" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="hGridMask"><ellipse cx="340" cy="277" rx="425" ry="357" fill="url(#hFeather)"/></mask>
+<pattern id="hGrid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#689cff" stroke-opacity=".23"/><circle r="1.5" fill="#7abaff" opacity=".52"/></pattern>
+<pattern id="hFloor" width="104" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 52 0 104 20 52 40Z" fill="none" stroke="#3878f4" stroke-opacity=".36"/></pattern>
+<linearGradient id="hGlass" x2=".92" y2="1"><stop stop-color="#24539a"/><stop offset=".42" stop-color="#112e61"/><stop offset=".75" stop-color="#0b2044"/><stop offset="1" stop-color="#102f60"/></linearGradient>
+<linearGradient id="hRim" x2=".59" y2="1"><stop stop-color="#ecfaff"/><stop offset=".27" stop-color="#82d5ff"/><stop offset=".73" stop-color="#397bff"/><stop offset="1" stop-color="#82caff"/></linearGradient>
+<linearGradient id="hBeam"><stop stop-color="#2363ff" stop-opacity="0"/><stop offset=".62" stop-color="#388aff"/><stop offset="1" stop-color="#a4f6ff"/></linearGradient>
+<linearGradient id="hFlow"><stop stop-color="#2282ff"/><stop offset=".52" stop-color="#3ad5ff"/><stop offset="1" stop-color="#4df8c7"/></linearGradient>
+<linearGradient id="hFill" x2="0" y2="1"><stop stop-color="#28fdd8" stop-opacity=".35"/><stop offset="1" stop-color="#0091ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="hMetal"><stop stop-color="#183b94"/><stop offset=".24" stop-color="#215df0"/><stop offset=".46" stop-color="#123aaa"/><stop offset=".5" stop-color="#87dcff"/><stop offset=".54" stop-color="#1c59e0"/><stop offset=".84" stop-color="#0b387d"/><stop offset="1" stop-color="#2f87ef"/></linearGradient>
+<linearGradient id="hTop" x2="0" y2="1"><stop stop-color="#122a84"/><stop offset=".55" stop-color="#165dcf"/><stop offset="1" stop-color="#081d65"/></linearGradient>
+<linearGradient id="hMail" x2=".28" y2="1"><stop stop-color="#addbff"/><stop offset=".5" stop-color="#4b9bff"/><stop offset="1" stop-color="#1c5de8"/></linearGradient>
+<linearGradient id="hReply" x2=".95" y2=".9"><stop stop-color="#15516c"/><stop offset="1" stop-color="#092442"/></linearGradient>
+<filter id="hGlow" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+<path id="hDisk" d="M111 405 309 336Q330 329 351 336L549 405Q570 413 549 422L351 498Q330 506 309 498L111 422Q90 413 111 405Z"/>
+<path id="hEdge" d="M101 414Q101 419 111 422L309 498Q330 506 351 498L549 422Q559 418 559 414V428Q559 433 549 437L351 513Q330 522 309 513L111 437Q101 433 101 428Z"/>
+<g id="hSlab"><use href="#hEdge" fill="url(#hMetal)"/><use href="#hDisk" fill="url(#hTop)" stroke="url(#hRim)" stroke-width="2"/></g>
+<rect id="hSheet" width="342" height="323" rx="23"/>
+<g id="hCard">
+ <rect width="297" height="137" rx="21" fill="url(#hGlass)" stroke="url(#hRim)" stroke-width="2"/>
+ <use href="#cal" width="32" height="32" x="22" y="22" fill="none" stroke="#aad8ff" stroke-width="1.7"/>
+ <circle cx="257" cy="39" r="17" fill="#2ffff0" opacity=".14"/>
+ <path d="m249 39 6 6 11-13" stroke="#58f8d0" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M22 69H275" stroke="#96c9ff" opacity=".26"/>
+</g>
+<path id="hLane" d="M-164 268C-3 270 79 406 306 414M-86 308C36 308 96 427 306 423M-68 336C42 336 90 449 313 432" fill="none" pathLength="1"/>
+<path id="hTraces" d="M82 336 122 311 162 320 224 242 279 272 371 235 419 258 510 170 552 185 624 96" fill="none" pathLength="1"/>
+<path id="hArcOut" d="M153 343Q318 340 591 104" fill="none" pathLength="1"/>
+<path id="hArcIn" d="M652 105Q556 244 327 250" fill="none" pathLength="1"/>
+<clipPath id="hReveal"><rect id="hChartWindow" x="76" y="188" width="520" height="186"/></clipPath>
 </defs>
-<g mask="url(#gridmask)"><path fill="url(#grid)" d="M0 0H860V580H0Z"/><path fill="url(#floor)" d="M0 370H860V650H0Z"/></g>
-<ellipse cx="352" cy="432" rx="320" ry="180" fill="url(#haze)"/>
-<g id="dust"></g>
-<g id="fibers" fill="none"></g>
-<g fill="url(#plate)" stroke="#2e78ff">
-<use href="#slab" y="47" opacity=".36"/><use href="#slab" y="28" opacity=".73"/>
-<use href="#slab" stroke-width="6" filter="url(#bloom)"/><use href="#slab" stroke="url(#rim)" stroke-width="2"/>
-<use href="#slab" transform="translate(65 85) scale(.814)" stroke="#83ceff" stroke-opacity=".65"/>
+<g mask="url(#hGridMask)">
+ <path fill="url(#hGrid)" d="M-65 -85H740V385H-65Z"/><path fill="url(#hFloor)" d="M-65 370H750V620H-65Z"/>
 </g>
-<ellipse cx="351" cy="448" rx="155" ry="35" fill="#217bff" filter="url(#soft)"/>
-<ellipse cx="351" cy="446" rx="95" ry="12" fill="#59cfff" filter="url(#bloom)"/>
-<g stroke="#73c5ff" opacity=".55" stroke-dasharray="3 7"><path d="M243 350v98m38-40v62m34-70v45m87-42v55m49-118v95m-19-55v90"/></g>
-<g id="projection">
-<path d="M380 415C441 427 457 383 512 379S566 313 611 306 664 324 701 268 733 206 775 178V505H369Z" fill="url(#fill)"/>
-<path d="M512 379V505M611 306V505M701 268V505M775 178V505" fill="none" stroke="#65d7ff" stroke-opacity=".5" stroke-dasharray="4 6"/>
-<g fill="none" stroke="url(#line)"><use href="#curve" stroke-width="11" opacity=".48" filter="url(#bloom)"/><use href="#curve" class="trace" stroke-width="3.6"/></g>
-<g stroke-width="3" fill="#0a1b32"><circle cx="512" cy="379" r="5.5" stroke="#3fbaff"/><circle cx="611" cy="306" r="5.5" stroke="#43d8ed"/><circle cx="701" cy="268" r="5.5" stroke="#44e6cb"/></g>
-<circle cx="775" cy="178" r="24" fill="#35f5bc" opacity=".23" filter="url(#bloom)"/><circle cx="775" cy="178" r="14" class="pulse" fill="none" stroke="#48f4bb"/><circle cx="775" cy="178" r="7" fill="#4ffac7" stroke="#cdfff3" stroke-width="2.5"/>
-<g font-size="13" fill="#90a8ca" text-anchor="middle"><text x="512" y="531">Dec 1</text><text x="611" y="531">Dec 9</text><text x="701" y="531">Dec 16</text><text x="775" y="531">Dec 23</text></g>
-<g transform="translate(555 91)">
-<text fill="#addee2" font-size="16" x="33" y="7" id="projectionTitle">Projected cash</text>
-<path d="m3 6 7-8 5 5 10-11m-8 0h8v8" stroke="#46efbc" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<text fill="#5cf5cb" font-size="28" font-weight="620" letter-spacing="-.8" y="43" id="heroBalance">IDR 290,000,000</text>
+<ellipse cx="330" cy="365" rx="345" ry="212" fill="url(#hHalo)"/>
+<g id="hAmbient">
+ <use href="#hTraces" stroke="url(#hFlow)" stroke-width="9" opacity=".35" filter="url(#hGlow)" class="hBlur"/>
+ <use href="#hTraces" stroke="url(#hFlow)" stroke-width="3.6" stroke-linejoin="round"/>
+ <path d="M510 170V352M552 185V321M624 96V269" stroke="#56edee" opacity=".48" stroke-dasharray="5 7"/>
+ <g fill="#123654" stroke="#42f0d9" stroke-width="3"><circle cx="510" cy="170" r="6"/><circle cx="552" cy="185" r="6"/></g>
+ <circle cx="624" cy="96" r="18" fill="#27ffd7" opacity=".21"/>
+ <circle cx="624" cy="96" r="7" fill="#6bffdf" stroke="#fff" stroke-width="2"/>
 </g>
+<g id="hBase">
+ <use href="#hLane" stroke="url(#hBeam)" stroke-width="1.4" opacity=".45"/>
+ <use id="hSpark" href="#hLane" stroke="url(#hBeam)" stroke-dasharray=".039 .28" stroke-width="3"/>
+ <use href="#hSlab" y="24" opacity=".4"/><use href="#hSlab" y="12" opacity=".73"/>
+ <use href="#hDisk" stroke="#287aff" stroke-width="16" filter="url(#hGlow)" class="hBlur"/>
+ <use href="#hSlab"/>
+ <use href="#hDisk" transform="translate(56 71) scale(.83)" fill="none" stroke="#6abaee" stroke-width="1.5"/>
+ <ellipse cx="330" cy="412" rx="162" ry="39" fill="url(#hHalo)"/>
+ <ellipse cx="330" cy="415" rx="113" ry="13" fill="#68c9ff" opacity=".6" filter="url(#hGlow)"/>
+ <ellipse cx="330" cy="413" rx="82" ry="4" fill="#c3f2ff" opacity=".85"/>
+ <path d="M184 407V310M216 428V294M242 412V345M398 422V329M432 427V291M470 403V315" stroke="#8adfff" stroke-width="1.4" stroke-dasharray="4 8" opacity=".63"/>
 </g>
-<g id="floatInvoice">
-<g transform="translate(210 171) skewY(-9)">
-<use href="#sheet" x="-62" y="-32" opacity=".28"/>
-<use href="#sheet" x="-32" y="-16" opacity=".6"/>
-<rect width="266" height="289" rx="19" stroke="#267dff" stroke-width="7" opacity=".64" filter="url(#bloom)"/>
-<use href="#sheet"/>
-<rect x="24" y="22" width="43" height="43" rx="11" fill="#2879ff" fill-opacity=".28" stroke="#569dff" stroke-opacity=".65"/>
-<use href="#doc" width="26" height="26" x="32.5" y="30.5" stroke="#8ecbff" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-<text fill="#fff" font-weight="620" font-size="19" x="80" y="40">Invoice</text>
-<text fill="#a9c8fb" font-size="13" x="80" y="60" letter-spacing=".6">INV-2026-015</text>
-<text x="25" y="118" font-size="14" fill="#abc6f1">Outstanding amount</text>
-<text x="24" y="151" font-size="27.5" letter-spacing="-.9" font-weight="640" fill="#f4faff" id="heroBalanceDue">IDR 50,000,000</text>
-<text x="25" y="181" font-size="14" fill="#b9cff2">Due Nov 30, 2026</text>
-<rect x="24" y="226" width="119" height="33" fill="#f5b84b" fill-opacity=".12" stroke="#f5b84b" stroke-opacity=".25" rx="16.5"/>
-<circle cx="40" cy="242.5" r="3.5" fill="#ffbe53"/><text font-size="13" font-weight="550" fill="#ffc563" x="51" y="247" id="heroStatus">Outstanding</text>
-<g fill="#77abff" opacity=".48"><path d="M179 229h3v26h-3zm6 0h1v26h-1zm3 0h5v26h-5zm8 0h2v26h-2zm5 0h1v26h-1zm4 0h4v26h-4zm7 0h2v26h-2zm5 0h6v26h-6zm9 0h2v26h-2zm5 0h3v26h-3zm6 0h1v26h-1z"/></g>
+<g id="hBill"><g transform="translate(155 91) skewY(-7)">
+ <use href="#hSheet" x="-58" y="-27" fill="url(#hGlass)" opacity=".5" stroke="#3d7aff" stroke-width="2"/>
+ <use href="#hSheet" x="-31" y="-14" fill="url(#hGlass)" opacity=".91" stroke="#4c96ff" stroke-width="2"/>
+ <use href="#hSheet" fill="url(#hGlass)" stroke="#317dff" stroke-width="8" filter="url(#hGlow)" class="hBlur"/>
+ <use href="#hSheet" fill="url(#hGlass)" stroke="url(#hRim)" stroke-width="2.2"/>
+ <rect x="25" y="23" width="61" height="61" rx="15" fill="#428eff" fill-opacity=".25" stroke="#6eb8ff"/>
+ <use href="#doc" width="37" height="37" x="37" y="35" stroke="#bef0ff" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+ <text fill="#f2f8ff" font-weight="660" font-size="26" x="103" y="45">Invoice</text>
+ <text fill="#c1dcff" font-size="21" x="103" y="75">INV-2026-015</text>
+ <path d="M26 105H316M26 237H316" stroke="#b0d7ff" opacity=".26"/>
+ <text x="26" y="141" font-size="21" fill="#b3d3ff">Example Industries</text>
+ <text x="24" y="185" font-size="37" font-weight="670" fill="#fff">IDR 50,000,000</text>
+ <text x="26" y="218" font-size="21" fill="#c9deff">Due Nov 30, 2026</text>
+ <rect x="25" y="256" width="176" height="45" fill="#ffb550" fill-opacity=".12" stroke="#ffbf62" stroke-opacity=".4" rx="22.5"/>
+ <circle cx="47" cy="279" r="5" fill="#ffc568"/><text font-size="20" font-weight="590" fill="#ffca71" x="61" y="286">Outstanding</text>
+ <path d="M232 261v35m6-35v35m8-35v35m6-35v35m14-35v35m11-35v35m7-35v35m9-35v35m16-35v35" stroke="#94beff" stroke-width="3" opacity=".5"/>
+ <path d="M259 261v35m13-35v35m28-35v35m15-35v35" stroke="#90bbff" stroke-width="5" opacity=".54"/>
 </g></g>
-</svg></div>
+<g opacity="0" id="hOutTrail"><use href="#hArcOut" stroke="#299dff" stroke-width="12" filter="url(#hGlow)" opacity=".55"/><use href="#hArcOut" stroke="#85e2ff" stroke-width="3"/></g>
+<g opacity="0" id="hInTrail"><use href="#hArcIn" stroke="#24edca" stroke-width="12" filter="url(#hGlow)" opacity=".55"/><use href="#hArcIn" stroke="#8affea" stroke-width="3"/></g>
+<g id="hEnvelope" opacity="0">
+ <g transform="translate(169 126) skewY(-6)">
+  <path d="M0 94 150 4Q161-2 172 4L322 94V261H0Z" fill="#144aa9" stroke="url(#hRim)" stroke-width="2"/>
+  <g id="hLetter">
+   <rect x="23" y="20" width="276" height="198" rx="14" fill="#d6ebff" stroke="#fff" stroke-width="2"/>
+   <text x="47" y="64" font-size="26" font-weight="680" fill="#163c7d">Payment reminder</text>
+   <text x="47" y="99" font-size="22" fill="#3868a6">INV-2026-015</text>
+   <path d="M48 123H252M48 143H188" stroke="#8ab3dc" stroke-width="6"/>
+  </g>
+  <path d="M0 94 161 195 322 94V260Q322 277 305 277H17Q0 277 0 260Z" fill="url(#hMail)" stroke="#cfeaff" stroke-width="2"/>
+  <path d="M2 270 140 178Q161 165 182 178L320 270Q318 277 305 277H17Q6 277 2 270" fill="#327df0" stroke="#89caff" stroke-width="2"/>
+  <path id="hFlap" d="M0 94H322L179 200Q161 212 143 200Z" fill="url(#hMail)" stroke="#c8efff" stroke-width="2"/>
+ </g>
+</g>
+<g id="hIncoming" opacity="0">
+ <rect x="191" y="145" width="278" height="185" rx="23" fill="url(#hReply)" stroke="#5bf5cd" stroke-width="3"/>
+ <path d="M197 154 313 240Q330 253 347 240L463 154M197 321 300 231M463 321 360 231" stroke="#5bf5cd" stroke-width="4" fill="none"/>
+</g>
+<g id="hReplyCard" opacity="0"><g transform="translate(92 104) skewY(-2)">
+ <path d="M32 0H444Q476 0 476 32V222Q476 254 444 254H100L43 292V254H32Q0 254 0 222V32Q0 0 32 0Z" fill="url(#hReply)" stroke="#51efda" stroke-width="2"/>
+ <circle cx="60" cy="55" r="31" fill="#2f7b95"/>
+ <g font-size="24" font-weight="620"><text x="60" y="63" text-anchor="middle" fill="#cbfffa">EI</text><text x="109" y="63" fill="#98ffea">Example Industries</text></g>
+ <path d="M30 105H446" stroke="#a5fff8" stroke-opacity=".28"/>
+ <g fill="#fff" font-size="35" font-weight="600"><text x="32" y="159">50% on Dec 9.</text><text x="32" y="211">The balance on Dec 23.</text></g>
+</g></g>
+<g id="hPart0" opacity="0"><g transform="translate(53 72) skewY(-3)">
+ <use href="#hCard"/>
+ <text x="69" y="48" fill="#bce1ff" font-size="27" font-weight="600">Dec 9</text>
+ <text x="22" y="113" fill="#fff" font-size="34" font-weight="660">IDR 25,000,000</text>
+</g></g>
+<g id="hPart1" opacity="0"><g transform="translate(308 235) skewY(-3)">
+ <use href="#hCard"/>
+ <text x="69" y="48" fill="#bce1ff" font-size="27" font-weight="600">Dec 23</text>
+ <text x="22" y="113" fill="#fff" font-size="34" font-weight="660">IDR 25,000,000</text>
+</g></g>
+<g id="hAnalysis" opacity="0">
+ <g transform="translate(34 110) scale(.97)" text-anchor="middle" fill="#0b2446" font-weight="680"><g id="hPie"></g></g>
+ <g transform="translate(362 142)">
+  <text fill="#d6eaff" font-weight="570" font-size="25">Cash In Confidence</text>
+  <text id="hScore" y="72" fill="#66f5d4" font-size="61" font-weight="690"></text>
+  <path d="M0 96H236" stroke="#649ef6" stroke-opacity=".5"/>
+  <text y="135" fill="#c2d6f5" font-size="22">Payment Reliability</text>
+  <text id="hTiming" y="181" fill="#fff" font-size="36" font-weight="610"></text>
+ </g>
+</g>
+<g id="hForecast" opacity="0">
+ <rect x="57" y="46" width="546" height="365" rx="26" fill="url(#hGlass)" stroke="url(#hRim)" stroke-width="2"/>
+ <path d="M87 101 103 85 112 94 132 74M119 74H132V87" stroke="#53f3cf" fill="none" stroke-width="3.5" stroke-linejoin="round"/>
+ <text x="147" y="98" id="hMonth" fill="#bfe1ff" font-size="24" font-weight="530"></text>
+ <text x="86" y="157" id="hProjected" fill="#69ffdc" font-size="49" font-weight="660"></text>
+ <path d="M98 203H562M98 253H562M98 303H562M98 353H562" stroke="#91c6ff" stroke-opacity=".22"/>
+ <g clip-path="url(#hReveal)">
+  <path id="hArea" fill="url(#hFill)"/>
+  <path id="hPlot" stroke="url(#hFlow)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g id="hPoints" stroke="#56f1da" stroke-width="3" fill="#0d244c"></g>
+ </g>
+ <circle id="hEnd" cx="562" cy="203" r="8" fill="#75ffe4" stroke="#eefffe" stroke-width="2"/>
+ <circle id="hRing" cx="562" cy="203" r="10" stroke="#60ffdc" stroke-width="2" fill="none"/>
+ <g text-anchor="middle" id="hDays" fill="#cae0ff" font-size="21"></g>
+</g>
+<g id="hArrivals" fill="#92fff3" stroke="#1ba8db" stroke-width="3"></g>
+</svg>
+<div class="heroCaption"><span>Outstanding Invoice</span></div>
+<div class="heroTransport" hidden>
+ <div class="heroSteps" role="group" aria-label="Select an animation scene"></div>
+ <button type="button" class="heroPlay" aria-label="Pause animation" data-paused="false"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/><path d="M5 2 18 10 5 18Z"/></svg></button>
+</div>
+</div>
 <a class="scroll" href="#reliability"><span class="mouse"></span>Scroll to explore</a>
 </div>
 <div class="journey" aria-label="Invoice journey">
@@ -1301,20 +1473,159 @@ select:focus-visible{outline:2px solid #91beff}
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const icon=name=>'<svg class="ico" aria-hidden="true"><use href="#'+name+'"/></svg>';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-function initArt(){
- let seed=34, rand=()=> (seed=seed*16807%2147483647)/2147483647, dust='', rays='';
- for(let i=0;i<152;i++){
-  let x=rand()*790,y=rand()*535+46;
-  dust+='<circle cx="'+x+'" cy="'+y+'" r="'+(rand()*1.5+.3)+'" opacity="'+(.15+rand()*.65)+'" fill="#589dff" '+(i%5?'':'style="animation:breathe 3s '+(-rand()*3)+'s infinite"')+'/>';
+// Hero playback is local. Nothing here advances the collection simulation.
+const heroStory=(()=>{
+ const root=$('#home'),art=root.querySelector('.heroArt'),svg=art.querySelector('svg');
+ const player=art.querySelector('.heroTransport'),toggle=art.querySelector('.heroPlay');
+ const caption=art.querySelector('.heroCaption'),bar=art.querySelector('.heroSteps');
+ const length=17.6,starts=[0,2.35,4.7,7.25,10,12.9,length];
+ const stops=[1,3.46,6.08,8.6,11.35,15.7];
+ const titles=['Outstanding Invoice','Reminder Sent','Customer Replied','Commitments Captured','Payment Intelligence','Forecast Updated'];
+ const colors=['#ffbf65','#65aeff','#58ebd1','#55f4c4','#7eb8ff','#51e7d2'];
+ const steps=titles.map((name,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.title=name;b.setAttribute('aria-label','Show '+name);
+  b.append(document.createElement('i'));bar.append(b);
+  b.onclick=()=>seek(i);return b;
+ });
+ const supported=typeof svg.animate==='function'&&typeof IntersectionObserver==='function';
+ let waiting=reduced.matches,visible=false,running=false,index=-1,frame=0;
+ const effects=[],landings=[];
+ const ease='cubic-bezier(.35,0,.21,1)';
+ function motion(id,frames,list=effects){
+  if(!supported)return;
+  const el=typeof id==='string'?art.querySelector('#'+id):id;
+  const a=el.animate(frames.map(([t,props,easing=ease])=>({offset:t/length,easing,...props})),
+    {duration:length*1000,iterations:Infinity,fill:'both'});
+  a.pause();a.currentTime=0;list.push(a);
  }
- for(let i=0;i<23;i++){
-  const d='M-130 '+(420+rand()*225)+' C40 '+(420+rand()*235)+' 90 '+(380+rand()*140)+' 338 '+(420+rand()*44);
-  rays+='<path d="'+d+'" stroke="url(#beam)" opacity="'+(.14+rand()*.48)+'" stroke-width="'+(.6+rand()*.9)+'"/>';
-  if(i%3===0)rays+='<path d="'+d+'" pathLength="400" class="stream" stroke="url(#beam)" stroke-width="3" style="animation-delay:-'+rand()*4+'s"/>';
+ function move(id,x,y,frames,list){
+  const node=typeof id==='string'?art.querySelector('#'+id):id;
+  if(!supported)return;
+  node.style.transformOrigin=x+'px '+y+'px';
+  motion(node,frames.map(([t,opacity,dx=0,dy=0,k=1,r=0])=>[t,{opacity,transform:'translate('+dx+'px,'+dy+'px) scale('+k+') rotate('+r+'deg)'}]),list);
  }
- $('#dust').innerHTML=dust;$('#fibers').innerHTML=rays;
-}
-initArt();
+ const fade=(id,frames)=>motion(id,frames.map(([t,opacity])=>[t,{opacity}]));
+ move('hBase',330,415,[[0,1],[5,1,0,1,.97],[11,1,0,0,1.02],[14,1,0,2,.96],[length,1]]);
+ motion('hSpark',[[0,{strokeDashoffset:0},'linear'],[length,{strokeDashoffset:-3.19}]]);
+ move('hAmbient',330,260,[[0,.95],[1.94,.95,0,-4],[2.64,0,15,-10],[16.84,0],[length,.95]]);
+ move('hBill',330,236,[[0,1],[1.6,1,0,-11,1.015],[2.06,1,0,-7],[2.62,0,0,21,.48,7],[16.77,0,0,24,.89],[length,1]]);
+ move('hEnvelope',330,236,[[0,0],[2.1,0,0,22,.54,5],[2.88,1],[3.58,1,0,-7],[4.03,1,16,-6,.96,2],[4.65,0,307,-157,.22,-17],[length,0]]);
+ motion('hLetter',[[0,{transform:'translateY(0)'}],[3.42,{transform:'translateY(0)'}],[3.93,{transform:'translateY(77px)'}]]);
+ $('#hFlap').style.transformOrigin='161px 94px';
+ motion('hFlap',[[0,{opacity:0,transform:'scaleY(0)'}],[3.7,{opacity:0,transform:'scaleY(0)'}],[4.05,{opacity:1,transform:'scaleY(1)'}]]);
+ for(const [id,at] of [['hOutTrail',3.94],['hInTrail',4.57]]){
+  const trail=$('#'+id);trail.style.strokeDasharray='1';
+  motion(trail,[[0,{opacity:0,strokeDashoffset:1}],[at,{opacity:0,strokeDashoffset:1}],
+   [at+.48,{opacity:1,strokeDashoffset:.05}],[at+.9,{opacity:0,strokeDashoffset:-1}]]);
+ }
+ move('hIncoming',330,236,[[0,0],[4.52,0,313,-146,.17,-13],[5.1,1,0,0,.94],[5.51,0,0,-5,1.08],[length,0]]);
+ move('hReplyCard',330,230,[[0,0],[5.07,0,0,4,.61],[5.59,1],[6.91,1,0,-7],[7.5,0,0,0,.78],[length,0]]);
+ for(let i=0;i<2;i++){
+  const sign=i?1:-1;
+  move('hPart'+i,i?456:201,i?299:135,[[0,0],[7.05,0,-118*sign,-73*sign,.48],[7.81+i*.16,1],[9.58,1,0,-6],
+   [10.32,0,-122*sign,-68*sign,.16],[length,0]]);
+ }
+ move('hAnalysis',330,250,[[0,0],[9.94,0,0,18,.74],[10.52,1],[12.53,1,0,-5,1.02],[13.11,0,0,-14,.92],[length,0]]);
+ move('hPie',160,113,[[0,0],[10,0,0,12,.44,-16],[10.91,1],[12.65,1],[13.04,0]]);
+ move('hForecast',330,225,[[0,0],[12.68,0,0,16,.93],[13.24,1],[16.65,1],[17.12,0,0,9,.95],[length,0]]);
+ $('#hChartWindow').style.transformOrigin='76px 188px';
+ motion('hChartWindow',[[0,{transform:'scaleX(0)'}],[13.22,{transform:'scaleX(0)'},'linear'],[15.04,{transform:'scaleX(1)'}]]);
+ fade('hEnd',[[0,0],[14.87,0],[15.02,1]]);
+ fade('hProjected',[[0,0],[14.28,0],[14.93,1]]);
+ move('hRing',562,203,[[0,0],[14.88,0],[15.05,1],[16.52,0,0,0,3.1],[length,0]]);
+ const clock=effects[0],allEffects=()=>effects.concat(landings);
+ const descriptions=['','','','','',''];
+ function paint(){
+  const now=(clock.currentTime/1000)%length;
+  let i=0;while(i<5&&now>=starts[i+1])i++;
+  if(index!==i){
+   index=i;
+   const label=document.createElement('span');label.textContent=titles[i];
+   caption.replaceChildren(label);caption.style.setProperty('--signal',colors[i]);
+   svg.setAttribute('aria-label',descriptions[i]);
+   steps.forEach((b,j)=>{b.setAttribute('aria-current',String(j===i));b.style.setProperty('--done',j<i?1:0)});
+  }
+  const progress=Math.floor(80*(now-starts[i])/(starts[i+1]-starts[i]))/80;
+  const current=steps[i].style;
+  if(current.getPropertyValue('--done')!==String(running?progress:1))current.setProperty('--done',running?progress:1);
+ }
+ function tick(){
+  if(!running)return;
+  paint();frame=requestAnimationFrame(tick);
+ }
+ function sync(){
+  toggle.dataset.paused=String(waiting);
+  toggle.setAttribute('aria-label',waiting?'Play animation':'Pause animation');
+  const play=visible&&!document.hidden&&!waiting;
+  root.toggleAttribute('data-stop',!play);
+  if(play===running)return;
+  running=play;cancelAnimationFrame(frame);
+  for(const effect of allEffects())play?effect.play():effect.pause();
+  if(play)tick();else paint();
+ }
+ function seek(i){
+  waiting=true;sync();
+  for(const effect of allEffects())effect.currentTime=stops[i]*1000;
+  paint();
+ }
+ if(supported){
+  player.hidden=false;
+  toggle.onclick=()=>{waiting=!waiting;sync()};
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(art);
+  document.addEventListener('visibilitychange',sync);
+  reduced.addEventListener('change',()=>{waiting=reduced.matches;sync();if(waiting)seek(0)});
+  sync();
+ }
+ function forecast({items,allItems,selected:m,evidence:e}){
+  if(!supported)return;
+  // Replay the original correspondence. The last two scenes follow the selected period.
+  const p=periods[state.month],total=m.actual+m.scheduled;
+  const parts=items.filter(x=>x.status!=='open'&&x.day>=p.start&&x.day<=p.end);
+  const days=[...new Set([p.start,...parts.map(x=>x.day),p.end])].sort((a,b)=>a-b);
+  const coords=days.map(day=>{
+   const v=distribution(allItems,p.start,day);
+   return {day,x:98+464*(day-p.start)/(p.end-p.start),y:353-150*(v.actual+v.scheduled)/Math.max(1,total)};
+  });
+  const path=coords.reduce((d,b,i)=>{
+   if(!i)return 'M'+b.x+' '+b.y;
+   const a=coords[i-1],mid=(a.x+b.x)/2;
+   return d+' C'+mid+' '+a.y+' '+mid+' '+b.y+' '+b.x+' '+b.y;
+  },'');
+  $('#hPlot').setAttribute('d',path);
+  $('#hArea').setAttribute('d',path+'V354H98Z');
+  $('#hPoints').innerHTML=coords.map(({x,y})=>'<circle cx="'+x+'" cy="'+y+'" r="6"/>').join('');
+  $('#hDays').innerHTML=coords.map(({day,x},i)=>'<text x="'+x+'" y="'+(i&&x-coords[i-1].x<82?403:377)+'">'+labelDay(day)+'</text>').join('');
+  $('#hMonth').textContent='Projected cash · '+p.short;
+  $('#hProjected').textContent=money(m.closing);
+  $('#hScore').textContent=scoreText(e.score);
+  $('#hTiming').textContent=scoreText(e.total?100*e.onTime/e.total:null);
+  $('#hPie').innerHTML=pieShape(e.confidence,1,confidenceBands);
+  const last=coords[coords.length-1];
+  for(const el of [$('#hEnd'),$('#hRing')])el.setAttribute('cy',last.y);
+  for(const a of landings)a.cancel();
+  landings.length=0;
+  const arrivals=$('#hArrivals');arrivals.replaceChildren();
+  for(const [i,item] of parts.entries()){
+   const {x,y}=coords.find(c=>c.day===item.day);
+   const at=13.22+(x-76)*1.82/520,dx=(i?462:198)-x,dy=144-y;
+   const token=document.createElementNS(svg.namespaceURI,'g');
+   token.innerHTML='<rect x="'+(x-94)+'" y="'+(y-37)+'" width="188" height="74" rx="14" fill="#0b3151" stroke="#65ffdf" stroke-width="1.5"/>'+
+    '<text x="'+x+'" y="'+(y-8)+'" font-size="21" text-anchor="middle" fill="#d6eaff" stroke="none">'+labelDay(item.day)+'</text>'+
+    '<text x="'+x+'" y="'+(y+19)+'" font-weight="620" font-size="20" text-anchor="middle" stroke="none">'+money(item.amount)+'</text>';
+   arrivals.append(token);
+   move(token,x,y,[[0,0],[12.79,0,dx,dy,.55],[13.14,1,dx,dy],[Math.max(13.15,at-.54),1,dx,dy],[at,1,0,0,.1],[at+.19,0,0,0,.04],[length,0]],landings);
+  }
+  for(const a of landings){a.currentTime=clock.currentTime;if(running)a.play()}
+  descriptions.splice(0,6,'Original invoice '+invoice.id+', '+money(invoice.amount)+', due Nov 30, 2026.',
+   'An automated reminder is sent to '+invoice.customer+'.','Customer reply. 50% on Dec 9. The balance on Dec 23.',
+   'Original commitments. '+money(installment)+' each on Dec 9 and Dec 23.',
+   p.name+'. Cash In Confidence '+scoreText(e.score)+'. Payment Reliability '+$('#hTiming').textContent+'.',
+   p.name+'. Projected closing cash '+money(m.closing)+'.');
+  index=-1;paint();
+ }
+ return forecast;
+})();
 
 // Amounts in IDR millions. Day 1 is December 1, 2026. January starts on day 32.
 const invoice=Object.freeze({id:'INV-2026-015',customer:'Example Industries',due:'2026-11-30',amount:50,parts:Object.freeze([9,23]),opening:170,outflow:30});
@@ -1522,36 +1833,12 @@ reduced.addEventListener('change',()=>{
 
 // The collection conversation is a record of the original reply.
 // Show changes to its two installments without rewriting the email.
-function drawJourney({items,allItems,selected:m}){
+function drawJourney(snapshot){
+ const {items}=snapshot;
  const paid=items.reduce((sum,x)=>sum+(x.status==='paid'?x.amount:0),0);
  const remaining=invoice.amount-paid;
  const current=interactive;
- const tag=current?['Outstanding','Committed','Rescheduled','Partly paid','Paid'][state.mode]:'Outstanding';
- const projected=money(m.closing);
- $('#heroBalance').textContent=projected;
- $('#projectionTitle').textContent='Projected · '+periods[state.month].short;
- $('#heroBalanceDue').textContent=money(remaining);
- $('#heroStatus').textContent=tag;
- $('.heroArt>svg').setAttribute('aria-label',invoice.id+' · '+tag+' · '+money(remaining)+' outstanding. '+periods[state.month].name+' projected closing cash '+projected);
- const axis=all('#projection text[y="531"]');
- const labels=state.month?[32,37,47,62]:[1,9,16,31];
- const xs=[512,611,701,775];
- const ys=labels.map(day=>{
-  const soFar=distribution(allItems,periods[state.month].start,day);
-  return 379-201*(soFar.actual+soFar.scheduled)/Math.max(1,m.actual+m.scheduled);
- });
- const curve=$('#curve');
- let d='M380 415C441 427 457 383 512 379';
- for(let i=1;i<xs.length;i++){
-  const middle=(xs[i-1]+xs[i])/2;
-  d+='C'+middle+' '+ys[i-1]+' '+middle+' '+ys[i]+' '+xs[i]+' '+ys[i];
- }
- curve.setAttribute('d',d);
- const paths=all('#projection>path');
- paths[0].setAttribute('d',d+'V505H369Z');
- paths[1].setAttribute('d',xs.map((x,i)=>'M'+x+' '+ys[i]+'V505').join(''));
- all('#projection circle').forEach((dot,i)=>dot.setAttribute('cy',ys[Math.min(i,3)]));
- axis.forEach((node,i)=>node.textContent=labelDay(labels[i]));
+ heroStory(snapshot);
  const status=['Awaiting confirmation','AI extracted two commitments','Revised schedule','One payment received','Both payments received'][state.mode]+' · '+invoice.id;
  $('#replySummary').textContent=current?status:'AI extracted two commitments · '+invoice.id;
  all('.split>div').forEach((chip,i)=>{
@@ -2221,11 +2508,7 @@ function scrollScene(){
    counter(cells[1],m.scheduled);counter(cells[3],m.closing);
   }
  }
- if(!reduced.matches&&scrollY<h*1.2){
-  const t=clamp(scrollY/h);
-  $('#floatInvoice').style.opacity=String(1-t*.7);
-  $('.heroArt').style.translate='0 '+t*65+'px';
- }
+
 }
 function schedule(){
  if(!scheduledFrame){scheduledFrame=true;requestAnimationFrame(scrollScene)}
