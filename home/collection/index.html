@@ -1099,6 +1099,7 @@ select:focus-visible{outline:2px solid #91beff}
  <use href="#hSheet" x="-31" y="-14" fill="url(#hGlass)" opacity=".91" stroke="#4c96ff" stroke-width="2"/>
  <use href="#hSheet" fill="url(#hGlass)" stroke="#317dff" stroke-width="8" filter="url(#hGlow)" class="hBlur"/>
  <use href="#hSheet" fill="url(#hGlass)" stroke="url(#hRim)" stroke-width="2.2"/>
+ <g id="hInk">
  <rect x="25" y="23" width="61" height="61" rx="15" fill="#428eff" fill-opacity=".25" stroke="#6eb8ff"/>
  <use href="#doc" width="37" height="37" x="37" y="35" stroke="#bef0ff" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
  <text fill="#f2f8ff" font-weight="660" font-size="26" x="103" y="45">Invoice</text>
@@ -1111,6 +1112,7 @@ select:focus-visible{outline:2px solid #91beff}
  <circle cx="47" cy="279" r="5" fill="#ffc568"/><text font-size="20" font-weight="590" fill="#ffca71" x="61" y="286">Outstanding</text>
  <path d="M232 261v35m6-35v35m8-35v35m6-35v35m14-35v35m11-35v35m7-35v35m9-35v35m16-35v35" stroke="#94beff" stroke-width="3" opacity=".5"/>
  <path d="M259 261v35m13-35v35m28-35v35m15-35v35" stroke="#90bbff" stroke-width="5" opacity=".54"/>
+ </g>
 </g></g>
 <g opacity="0" id="hOutTrail"><use href="#hArcOut" stroke="#299dff" stroke-width="12" filter="url(#hGlow)" opacity=".55"/><use href="#hArcOut" stroke="#85e2ff" stroke-width="3"/></g>
 <g opacity="0" id="hInTrail"><use href="#hArcIn" stroke="#24edca" stroke-width="12" filter="url(#hGlow)" opacity=".55"/><use href="#hArcIn" stroke="#8affea" stroke-width="3"/></g>
@@ -1134,10 +1136,12 @@ select:focus-visible{outline:2px solid #91beff}
 </g>
 <g id="hReplyCard" opacity="0"><g transform="translate(92 104) skewY(-2)">
  <path d="M32 0H444Q476 0 476 32V222Q476 254 444 254H100L43 292V254H32Q0 254 0 222V32Q0 0 32 0Z" fill="url(#hReply)" stroke="#51efda" stroke-width="2"/>
+ <g id="hQuote">
  <circle cx="60" cy="55" r="31" fill="#2f7b95"/>
  <g font-size="24" font-weight="620"><text x="60" y="63" text-anchor="middle" fill="#cbfffa">EI</text><text x="109" y="63" fill="#98ffea">Example Industries</text></g>
  <path d="M30 105H446" stroke="#a5fff8" stroke-opacity=".28"/>
  <g fill="#fff" font-size="35" font-weight="600"><text x="32" y="159">50% on Dec 9.</text><text x="32" y="211">The balance on Dec 23.</text></g>
+ </g>
 </g></g>
 <g id="hPart0" opacity="0"><g transform="translate(53 72) skewY(-3)">
  <use href="#hCard"/>
@@ -1509,9 +1513,12 @@ const heroStory=(()=>{
  move('hBase',330,415,[[0,1],[5,1,0,1,.97],[11,1,0,0,1.02],[14,1,0,2,.96],[length,1]]);
  motion('hSpark',[[0,{strokeDashoffset:0},'linear'],[length,{strokeDashoffset:-3.19}]]);
  move('hAmbient',330,260,[[0,.95],[1.94,.95,0,-4],[2.64,0,15,-10],[16.84,0],[length,.95]]);
- move('hBill',330,236,[[0,1],[1.6,1,0,-11,1.015],[2.06,1,0,-7],[2.62,0,0,21,.48,7],[16.77,0,0,24,.89],[length,1]]);
- move('hEnvelope',330,236,[[0,0],[2.1,0,0,22,.54,5],[2.88,1],[3.58,1,0,-7],[4.03,1,16,-6,.96,2],[4.65,0,307,-157,.22,-17],[length,0]]);
- motion('hLetter',[[0,{transform:'translateY(0)'}],[3.42,{transform:'translateY(0)'}],[3.93,{transform:'translateY(77px)'}]]);
+ move('hBill',330,236,[[0,1],[1.6,1,0,-11,1.015],[2.06,1,0,-7],[2.48,0,0,21,.48,7],[16.99,0,0,24,.89],[length,1]]);
+ // Clear the outgoing text before the next sheet unfolds.
+ fade('hInk',[[0,1],[1.93,1],[2.28,0],[17.02,0],[17.47,1],[length,1]]);
+ fade('hQuote',[[0,0],[5.27,0],[5.64,1],[6.86,1],[7.17,0],[length,0]]);
+ move('hEnvelope',330,236,[[0,0],[2.22,0,0,22,.54,5],[2.88,1],[3.58,1,0,-7],[4.03,1,16,-6,.96,2],[4.65,0,307,-157,.22,-17],[length,0]]);
+ motion('hLetter',[[0,{opacity:0}],[2.31,{opacity:0}],[2.76,{opacity:1,transform:'translateY(0)'}],[3.42,{transform:'translateY(0)'}],[3.93,{transform:'translateY(56px)'}]]);
  $('#hFlap').style.transformOrigin='161px 94px';
  motion('hFlap',[[0,{opacity:0,transform:'scaleY(0)'}],[3.7,{opacity:0,transform:'scaleY(0)'}],[4.05,{opacity:1,transform:'scaleY(1)'}]]);
  for(const [id,at] of [['hOutTrail',3.94],['hInTrail',4.57]]){
@@ -1520,15 +1527,15 @@ const heroStory=(()=>{
    [at+.48,{opacity:1,strokeDashoffset:.05}],[at+.9,{opacity:0,strokeDashoffset:-1}]]);
  }
  move('hIncoming',330,236,[[0,0],[4.52,0,313,-146,.17,-13],[5.1,1,0,0,.94],[5.51,0,0,-5,1.08],[length,0]]);
- move('hReplyCard',330,230,[[0,0],[5.07,0,0,4,.61],[5.59,1],[6.91,1,0,-7],[7.5,0,0,0,.78],[length,0]]);
+ move('hReplyCard',330,230,[[0,0],[5.07,0,0,4,.61],[5.59,1],[6.91,1,0,-7],[7.37,0,0,0,.65],[length,0]]);
  for(let i=0;i<2;i++){
   const sign=i?1:-1;
-  move('hPart'+i,i?456:201,i?299:135,[[0,0],[7.05,0,-118*sign,-73*sign,.48],[7.81+i*.16,1],[9.58,1,0,-6],
-   [10.32,0,-122*sign,-68*sign,.16],[length,0]]);
+  move('hPart'+i,i?456:201,i?299:135,[[0,0],[7.17,0,-85*sign,-34*sign,.48],[7.81+i*.16,1],[9.58,1,0,-6],
+   [10.08,0,-99*sign,-56*sign,.16],[length,0]]);
  }
- move('hAnalysis',330,250,[[0,0],[9.94,0,0,18,.74],[10.52,1],[12.53,1,0,-5,1.02],[13.11,0,0,-14,.92],[length,0]]);
+ move('hAnalysis',330,250,[[0,0],[10.04,0,0,18,.74],[10.52,1],[12.53,1,0,-5,1.02],[12.9,0,0,-14,.92],[length,0]]);
  move('hPie',160,113,[[0,0],[10,0,0,12,.44,-16],[10.91,1],[12.65,1],[13.04,0]]);
- move('hForecast',330,225,[[0,0],[12.68,0,0,16,.93],[13.24,1],[16.65,1],[17.12,0,0,9,.95],[length,0]]);
+ move('hForecast',330,225,[[0,0],[12.84,0,0,16,.93],[13.24,1],[16.63,1],[17.02,0,0,9,.95],[length,0]]);
  $('#hChartWindow').style.transformOrigin='76px 188px';
  motion('hChartWindow',[[0,{transform:'scaleX(0)'}],[13.22,{transform:'scaleX(0)'},'linear'],[15.04,{transform:'scaleX(1)'}]]);
  fade('hEnd',[[0,0],[14.87,0],[15.02,1]]);
@@ -1614,7 +1621,7 @@ const heroStory=(()=>{
     '<text x="'+x+'" y="'+(y-8)+'" font-size="21" text-anchor="middle" fill="#d6eaff" stroke="none">'+labelDay(item.day)+'</text>'+
     '<text x="'+x+'" y="'+(y+19)+'" font-weight="620" font-size="20" text-anchor="middle" stroke="none">'+money(item.amount)+'</text>';
    arrivals.append(token);
-   move(token,x,y,[[0,0],[12.79,0,dx,dy,.55],[13.14,1,dx,dy],[Math.max(13.15,at-.54),1,dx,dy],[at,1,0,0,.1],[at+.19,0,0,0,.04],[length,0]],landings);
+   move(token,x,y,[[0,0],[12.91,0,dx,dy,.55],[13.14,1,dx,dy],[Math.max(13.15,at-.54),1,dx,dy],[at,1,0,0,.1],[at+.19,0,0,0,.04],[length,0]],landings);
   }
   for(const a of landings){a.currentTime=clock.currentTime;if(running)a.play()}
   descriptions.splice(0,6,'Original invoice '+invoice.id+', '+money(invoice.amount)+', due Nov 30, 2026.',
