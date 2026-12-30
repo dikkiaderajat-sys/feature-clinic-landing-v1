@@ -696,39 +696,226 @@ select:focus-visible{outline:2px solid #91beff}
  .scoreline span{font-size:12px}
 }
 
-#delayCost{padding:0 0 7vw;color:#eff6ff;--dc:linear-gradient(90deg,#559dff 0 var(--h),#ff7885 var(--h) var(--a),#ffc360 var(--a))}
-#delayCost h2{text-align:center;font-size:clamp(32px,4vw,72px);letter-spacing:-.045em;line-height:1.14;margin:0}
-#delayCost em{color:#ffc360;font-style:normal}
-#delayCost .dcIntro{font-size:clamp(16px,1.35vw,21px);line-height:1.55;text-align:center;color:#b4c6de;margin:18px auto 38px;max-width:670px;text-wrap:balance}
-.dcPanel{border:1px solid #27435c;border-radius:24px;background:linear-gradient(125deg,#11243b,#0a1627);padding:clamp(16px,2.6vw,42px);box-shadow:0 22px 65px #0002}
-.dcHead,.dcLegend,.dcName{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.dcHead{border-bottom:1px solid #294058;padding-bottom:22px;font-size:15px;color:#c4d4e8}
-.dcHead strong{display:block;color:#ffcb75;font-size:clamp(28px,3vw,46px);letter-spacing:-.04em;font-weight:600;margin-top:5px}
-.dcHead select{cursor:pointer;margin-left:6px;color:#55eed8;font:inherit;border:1px solid #376078;border-radius:9px;background:#102238;padding:8px}
-.dcGrid{display:grid;grid-template-columns:58% 42%;margin:28px 0}
+/* Cost of Payment Delay */
+#delayCost{--gold:#ffc568;--past:#519aff;--now:#ff757e;--future:#ffb748;--rule:#a4cafa26;--mint:#51ebd1;background:radial-gradient(ellipse 50% 18% at 53% 18%,#dd822014,transparent),radial-gradient(ellipse 60% 33% at 70% 55%,#07415747,transparent)}
+#delayCost em{font-style:normal;color:var(--gold);text-shadow:0 0 28px #ff960038}
+.dcOpening,.dcSpread,.dcEnd{text-align:center;text-wrap:balance}
+.dcOpening h2,.dcEnd p{font-size:clamp(27px,3.7vw,66px);letter-spacing:-.043em;line-height:1.19;font-weight:560}
+.dcOpening p{margin:20px auto 0;font-size:clamp(17px,1.54vw,24px);max-width:38em;color:#c4d4eb}
+.dcOpening p+p{color:var(--ink);margin-top:10px}
+.dcOpening small{margin-top:10px}
+.dcWait{display:grid;align-items:center;grid-template-columns:39% 51%;justify-content:space-between;max-width:1090px;margin:clamp(48px,7vw,105px) auto}
+.dcBill,.dcCover,#dcFan>div{border:1px solid #649fe687;background:linear-gradient(130deg,#173866,#0e203c 58%,#0a172d);border-radius:22px;box-shadow:inset 0 1px 1px #c1e2ff26,0 23px 55px #0005,0 0 50px #146dff17}
+.dcBill{padding:clamp(20px,2.5vw,38px);transform:perspective(1100px) rotateY(8deg) rotateZ(-2deg)}
+.dcBill .tile{width:44px;height:44px;background:#2363b959;border:1px solid #82b8ff55}
+.dcPrincipal{margin:22px 0;padding:24px 0;border-block:1px dashed #96c3ff45}
+.dcPrincipal strong,.dcCover strong,#dcEstimate{display:block;font-size:clamp(27px,2.52vw,40px);letter-spacing:-.045em;font-weight:640;line-height:1.22;margin-top:4px}
+.dcBill .between{margin-top:11px;font-size:15px}
+#dcAPR,#dcEstimate{color:var(--gold)}
+.dcClock .label{color:var(--gold)}
+.dcClock .label:before{background:var(--gold);box-shadow:0 0 14px #ffa64061}
+.dcClock h3,.dcSpread h3{font-weight:580;font-size:clamp(23px,2vw,34px);line-height:1.23;letter-spacing:-.036em}
+.dcClock h3{margin-top:18px}
+.dcDialRow{display:flex;align-items:center;gap:7%;margin:26px 0 18px}
+.dcDial{display:grid;place-content:center;text-align:center;position:relative;width:clamp(108px,10vw,137px);aspect-ratio:1;flex:none}
+.dcDial svg{position:absolute;inset:0;width:100%;fill:none;stroke:#635138;stroke-width:3}
+.dcDial circle:first-child{stroke-width:4;stroke:#ce974b}
+#dcArc{stroke:var(--gold);stroke-linecap:round;filter:drop-shadow(0 0 5px #ffab3980)}
+.dcDial b{font-size:32px;line-height:1.15;color:var(--gold);font-variant-numeric:tabular-nums}
+.dcDial small{font-size:11px}
+#dcStops{display:flex;gap:6px;background:#090f1b;border:1px solid var(--rule);padding:4px;border-radius:13px}
+#dcStops button{flex:1;color:#becde0;font-size:14px;min-height:42px;border-radius:9px}
+#dcStops button:is(:hover,[aria-pressed=true]){background:#ffa94021;color:var(--gold);box-shadow:inset 0 0 0 1px #ffc56961}
+.dcSpread{padding-top:35px}
+.dcDeck{position:relative;display:grid;place-items:center;margin:55px auto 0;isolation:isolate}
+#dcFan{position:absolute;inset:0;z-index:-1;display:grid;place-items:center}
+#dcFan>div{grid-area:1/1;text-align:left;padding:16px 11px;font-size:12px;letter-spacing:.02em;color:#afdaff;width:min(240px,44%);height:95%;transform:translateX(calc(var(--side)*min(7.5vw,105px))) rotate(calc(var(--side)*5deg));background:linear-gradient(145deg,#17437c,#0b2141 72%);border-radius:15px}
+#dcFan>div:after{content:'';display:block;height:55%;margin-top:13px;background:repeating-linear-gradient(0deg,#81bcff2b 0 2px,transparent 2px 14px)}
+.dcCover{padding:26px 20px;width:min(355px,68%);background:linear-gradient(125deg,#113d52,#0c1f37 70%);border-color:#43d4caaa}
+.dcCover strong{margin:6px 0;color:var(--mint)}
+.dcThread{width:1px;height:clamp(66px,8vw,122px);background:linear-gradient(var(--mint),#3d9afc00);margin:0 auto 20px;box-shadow:0 0 12px #58ffe94d}
+.dcBoard{max-width:1460px;scroll-margin-top:20px}
+.dcHead{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-bottom:clamp(24px,2vw,40px)}
+.dcHead h2{font-size:clamp(35px,3.5vw,58px)}
+.dcHead p{font-size:clamp(16px,1.18vw,20px);max-width:40em;margin-top:12px;text-wrap:balance}
+.dcControl{flex:none;width:clamp(275px,23vw,350px)}
+.dcControl label,#dcTicks{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+#dcRateValue{color:var(--mint);font-size:21px;line-height:1.1}
+#dcRate{display:block;width:100%;margin:0;background:transparent;appearance:none;cursor:pointer;height:30px;accent-color:var(--mint)}
+#dcRate::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--mint) var(--fill),#273e58 var(--fill))}
+#dcRate::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-6px;background:var(--mint);border:2px solid #c2fff6;box-shadow:0 0 15px #47eedc63}
+#dcRate::-moz-range-track{height:5px;background:#273e58}
+#dcRate::-moz-range-progress{height:5px;background:var(--mint)}
+#dcRate::-moz-range-thumb{background:var(--mint);border:2px solid white}
+#dcTicks{margin:-4px -9px 4px}
+#dcTicks button{color:var(--muted);font-size:13px;width:36px;min-height:26px}
+#dcTicks button:is(:hover,[aria-pressed=true]){color:var(--mint)}
+.dcControl small{font-size:13px}
+.dcPanel{border:1px solid #294760;border-radius:24px;background:linear-gradient(125deg,#112641,#0b192c 55%,#0a1828);padding:clamp(18px,2vw,34px);box-shadow:0 22px 65px #0003,inset 0 1px #e8ffff08}
+.dcSummary{display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.dcSummary button{text-align:left;padding:14px 8%;min-width:0;border-radius:12px;position:relative}
+.dcSummary button:last-child{background:linear-gradient(115deg,#115054cc,#0b3942);box-shadow:inset 0 0 0 1px #39dfc947}
+.dcSummary button:not(:last-child):hover,#dcPlot button:is(:hover,[aria-pressed=true]),#dcRank button:is(:hover,[aria-pressed=true]){background:#679ffd10}
+.dcSummary span,.dcLegend span,#dcTip span{display:flex;align-items:center;gap:7px;font-size:14px;color:#c6d6ec}
+.dcSummary span:before,.dcLegend span:before,#dcTip span:before{content:'';width:9px;height:9px;border-radius:3px;background:var(--tone,var(--past));flex:none}
+.dcLegend span:nth-child(2){--tone:var(--now)}.dcLegend span:last-child{--tone:var(--future)}
+.dcSummary span:after{content:'i';display:inline-grid;place-content:center;color:#a9bcd4;font:11px Georgia;border:1px solid #a9bcd485;width:13px;height:13px;border-radius:50%}
+.dcSummary strong{display:block;font-size:clamp(19px,1.72vw,29px);line-height:1.25;letter-spacing:-.035em;margin-top:9px;font-weight:620;white-space:nowrap}
+.dcSummary button:last-child strong{color:var(--mint)}
+.dcGrid{display:grid;grid-template-columns:59% 41%;margin:26px 0}
 .dcGrid>div{min-width:0;padding-right:6%}
-.dcGrid>div+div{border-left:1px solid #294058;padding:0 0 0 7%}
-#delayCost h3{font-size:21px;margin:0 0 10px}
-.dcLegend{justify-content:start;gap:14px;font-size:14px;color:#c4d4e8}
-.dcLegend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:#559dff;margin-right:5px}
-.dcLegend span:nth-child(2):before{background:#ff7885}.dcLegend span:last-child:before{background:#ffc360}
-#dcPlot{display:flex;align-items:end;height:256px;background:repeating-linear-gradient(to top,#304357 0 1px,transparent 1px 25%);margin:14px 0 35px}
-#delayCost button{display:block;position:relative;border:0;background:none;color:inherit;padding:0;font:inherit;cursor:pointer}
-#delayCost button:is(:focus-visible,:hover,[aria-pressed=true]){color:#51efda}
-#dcPlot button{width:25%;height:100%;font-size:14px;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:12px}
-#dcPlot i{position:relative;width:49%;background:linear-gradient(90deg,#fff2,transparent),var(--dc);transform-origin:bottom}
-#dcPlot i:before,#dcPlot i:after{content:'';position:absolute;display:block}
-#dcPlot i:before{inset:-6px 0 100%;background:var(--cap);transform:skewX(-45deg);transform-origin:bottom;filter:brightness(1.18)}
-#dcPlot i:after{inset:0 -6px 0 100%;background:var(--dc);filter:brightness(.68);transform:skewY(-45deg);transform-origin:left}
-#dcPlot span{position:absolute;top:calc(100% + 10px)}
-#dcRank button{width:100%;margin-top:21px;text-align:left}
-.dcName{font-size:14px;gap:3px}.dcName b{font-weight:550}
-#dcRank i{display:block;margin-top:8px;height:10px;background:#243750;border-radius:7px;overflow:hidden}
-#dcRank i:after{content:'';display:block;height:100%;width:var(--width);background:var(--dc);transform-origin:left}
-#dcRead{padding:16px 0;line-height:1.6;border-top:1px solid #294058;font-size:15px}
-#delayCost small{display:block;color:#a3bad3;font-size:13px;line-height:1.6}
-@media(prefers-reduced-motion:no-preference){#dcPlot i,#dcRank i:after{transition:transform .8s}#delayCost.waiting #dcPlot i{transform:scaleY(0)}#delayCost.waiting #dcRank i:after{transform:scaleX(0)}}
-@media(max-width:850px){.dcGrid{display:block}.dcGrid>div{padding:0}.dcGrid>div+div{border:0;padding:22px 0 0}#dcPlot{height:210px}#dcPlot button,.dcLegend{font-size:12px}.dcLegend{gap:8px}#delayCost{padding-bottom:65px}}
+.dcGrid>div+div{border-left:1px solid var(--rule);padding:0 0 0 8%}
+.dcGrid h3{font-size:clamp(19px,1.54vw,25px)}
+.dcGrid small{margin-top:3px;font-size:13px}
+.dcLegend{display:flex;gap:18px;margin-top:15px}
+#dcPlot{display:flex;position:relative;height:clamp(195px,15vw,245px);margin:34px 0 34px 36px}
+#dcAxis{position:absolute;inset:0;pointer-events:none}
+#dcAxis div{position:absolute;width:100%;border-top:1px dashed #b1ceff29}
+#dcAxis div:first-child{border-top:1px solid #8ebdf75e}
+#dcAxis span{position:absolute;right:calc(100% + 10px);transform:translateY(-52%);font-size:12px;color:#99aecc}
+#dcPlot button{position:relative;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:13px;font-size:14px;border-radius:8px;min-width:0}
+#dcPlot button[aria-pressed=true]{box-shadow:inset 0 -2px var(--mint)}
+#dcPlot button>b{font-weight:620;font-size:clamp(14px,1.1vw,17px);line-height:1}
+#dcPlot button>span{position:absolute;top:calc(100% + 10px);color:#bdcfe4}
+#dcPlot button:is(:hover,[aria-pressed=true])>span{color:var(--mint)}
+.dcColumn{--depth:8px;display:flex;flex-direction:column-reverse;flex:none;width:50%;max-width:88px;position:relative;left:calc(var(--depth) * -.5);filter:drop-shadow(6px 9px 10px #0003)}
+.dcColumn i{display:block;position:relative;width:100%;background:linear-gradient(90deg,#fff2,transparent 20%,#0001 90%,#fff2),linear-gradient(0deg,#0002,transparent),var(--tone);box-shadow:inset 0 1px #ffffff4f}
+.dcColumn i:after,.dcColumn i:before{content:'';position:absolute;display:block;transform-origin:bottom left}
+.dcColumn i:after{inset:0 auto 0 100%;width:var(--depth);background:linear-gradient(90deg,#0003,#0005),var(--tone);transform:skewY(-39deg)}
+.dcColumn i:before{inset:auto 0 100%;height:calc(var(--depth)*.814);background:linear-gradient(100deg,#fff8,#fff3),var(--tone);transform:skewX(-51deg);border-radius:2px 2px 0 0}
+.dcColumn i[hidden]{display:none}
+.dcCustomers .between{gap:5px}
+#dcSort{color:#cde6ff;font-size:13px;background:#122945;border:1px solid #426284;min-height:38px;height:auto;padding:8px}
+#dcRank{margin:10px -8px 0;display:grid;grid-auto-rows:minmax(53px,1fr);min-height:calc(clamp(195px,15vw,245px) + 50px);align-content:start;grid-template-rows:repeat(5,1fr)}
+#dcRank button{width:100%;padding:8px;text-align:left;border-radius:9px}
+#dcRank button:is(:hover,[aria-pressed=true]){box-shadow:0 0 17px #54deff10}
+.dcName{display:flex;justify-content:space-between;align-items:center;font-size:clamp(14px,1.03vw,16px);gap:4px}
+.dcName b{font-weight:600;white-space:nowrap}
+.dcStack{display:flex;margin-top:9px;height:11px;background:#213653;border-radius:5px;overflow:hidden}
+.dcStack i{background:linear-gradient(#fff3,transparent 40%,#0002),var(--tone)}
+.dcFoot{border-top:1px solid var(--rule);padding-top:16px;display:grid;gap:4px}
+.dcFoot small{font-size:13px}
+#dcTip{position:fixed;z-index:105;background:#081629fa;border:1px solid #466586;box-shadow:0 10px 45px #0009;border-radius:13px;padding:15px;color:#dceaff;font-size:14px;max-width:min(290px,calc(100vw - 24px));width:290px;pointer-events:none}
+#dcTip .between{margin-top:7px;font-size:13px}
+#dcTip .between:last-child{border-top:1px solid var(--rule);padding-top:8px;color:var(--mint)}
+#dcTip span{font-size:13px}
+.dcEnd{padding:clamp(78px,10vw,156px) 0}
+.dcEnd p{color:#a7bad5}
+.dcEnd p+p{margin-top:13px;color:var(--ink)}
+.dcEnd p:last-child{margin-top:34px;font-size:clamp(19px,2vw,32px);font-weight:480;letter-spacing:-.025em}
+#delayCost .dcEnd p:last-child em{color:var(--mint);text-shadow:0 0 24px #45efe657}
+@media(prefers-reduced-motion:no-preference){
+ .dcReveal>*{transition:opacity .75s,translate .8s}
+ .dcReveal:not(.entered)>*{opacity:0;translate:0 24px}
+ .dcReveal>:nth-child(2){transition-delay:.18s}
+ .dcReveal>:nth-child(3){transition-delay:.42s}
+ .dcReveal>:nth-child(4){transition-delay:.62s}
+ #dcFan>div{transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .55s;transition-delay:calc(.22s + var(--order)*.09s)}
+ .dcSpread:not(.entered) #dcFan>div{transform:translate(0,-48px) scale(.84);opacity:0}
+ .dcSpread.entered .dcThread{animation:dcFlow 1s .85s both;transform-origin:top}
+ @keyframes dcFlow{from{transform:scaleY(0)}}
+ .dcColumn i,.dcColumn{transition:height .45s cubic-bezier(.24,.75,.3,1)}
+ .dcStack i{transition:width .55s}
+}
+@media(max-width:1150px){
+ .dcBoard{width:92%}
+ .dcGrid>div{padding-right:5%}
+ .dcGrid>div+div{padding-left:6%}
+ .dcSummary button{padding:14px 5%}
+ .dcClock h3{font-size:21px}
+ .dcDialRow{gap:4%}
+}
+@media(max-width:960px){
+ .dcGrid{display:block}
+ .dcGrid>div{padding:0}
+ .dcGrid>div+div{border:0;border-top:1px solid var(--rule);margin:57px 0 0;padding:25px 0 0}
+ .dcGrid{margin-bottom:12px}
+ .dcSummary strong{font-size:clamp(15px,2.19vw,21px)}
+ .dcSummary span{font-size:13px;gap:5px}
+ .dcHead{gap:15px}
+ .dcHead p{font-size:15px}
+ .dcWait{grid-template-columns:42% 54%}
+ .dcPrincipal strong,#dcEstimate{font-size:clamp(21px,3vw,28px)}
+ .dcBill .between{font-size:13px}
+ .dcDial{width:98px}
+ .dcDial small{font-size:10px}
+}
+@media(max-width:730px){
+ .dcWait,.dcHead{display:block}
+ .dcWait{max-width:440px}
+ .dcBill{max-width:355px;transform:none;margin:auto}
+ .dcPrincipal{padding:16px 0;margin:14px 0}
+ .dcPrincipal strong,#dcEstimate{font-size:clamp(21px,6.3vw,28px)}
+ .dcClock{margin-top:35px}
+ .dcClock h3{font-size:clamp(17px,4.95vw,22px);margin:10px 0}
+ .dcDialRow{margin:16px 0;gap:6%}
+ #dcStops button{font-size:13px}
+ .dcSpread{padding-top:20px}
+ .dcCover{width:71%;padding:18px 8px}
+ .dcCover strong{font-size:clamp(21px,6vw,27px)}
+ .dcDeck{margin-top:38px}
+ #dcFan>div{font-size:9px;transform:translateX(calc(var(--side)*7.7vw)) rotate(calc(var(--side)*7deg))}
+ .dcHead h2{font-size:clamp(26px,7.1vw,38px)}
+ .dcControl{width:100%;margin-top:24px}
+ .dcSummary{grid-template-columns:repeat(2,1fr);gap:5px;padding-bottom:15px}
+ .dcSummary button{padding:12px 7px}
+ .dcSummary strong{font-size:clamp(15px,4.15vw,21px)}
+ .dcColumn{--depth:5px;width:56%}
+ .dcLegend{gap:12px}
+ .dcLegend span,.dcSummary span{font-size:12px;gap:4px}
+ .dcGrid{margin-top:18px}
+ .dcPanel{padding:14px;border-radius:18px}
+ #dcPlot{margin-left:26px}
+ #dcPlot button,#dcPlot button>b{font-size:12px}
+ #dcAxis span{font-size:11px;right:calc(100% + 5px)}
+ #dcSort{font-size:12px;min-height:44px}
+ .dcName{font-size:13px}
+ .dcGrid small,.dcFoot small{font-size:12px}
+ .dcEnd p,.dcOpening h2{font-size:clamp(23px,5.8vw,34px)}
+}
+@media(max-width:380px){
+ .dcPanel{padding:11px}
+ .dcSummary span:after{display:none}
+ .dcDial{width:88px}
+ .dcDial small{font-size:9px}
+ .dcDialRow small:not(.dcDial small){font-size:12px}
+ .dcLegend{gap:7px}
+ .dcLegend span{font-size:11px}
+ .dcName{font-size:12px}
+ .dcGrid h3{font-size:17px}
+ #dcSort{padding:5px}
+ .dcSummary strong{font-size:14px}
+}
+
+#dcRank.dcShort{min-height:0;grid-template-rows:none;grid-auto-rows:57px}
+#dcFew[hidden]{display:none}
+#dcFew{padding:16px;border-radius:12px;background:#19344e80;line-height:1.6;margin-top:18px}
+#dcFan>div:nth-child(odd){text-align:right}
+#dcFan .ico{display:inline-block;font-size:18px}
+.dcSummary strong,#dcPlot button>b,.dcName b{font-variant-numeric:tabular-nums}
+#dcPlot button>b{position:relative;z-index:1}
+@media(max-width:730px){
+ #dcFan>div{padding:11px 7px}
+ #dcFan .ico{font-size:12px}
+ #dcPlot button>b{font-size:11px}
+}
+@media(min-width:961px) and (max-height:810px){
+ .dcHead{margin-bottom:18px}
+ .dcPanel{padding:18px 24px}
+ .dcSummary{padding-bottom:16px}
+ .dcSummary button{padding-block:9px}
+ .dcGrid{margin:15px 0}
+ .dcFoot{padding-top:11px}
+ #dcPlot{height:175px}
+ #dcRank{min-height:225px}
+ .dcStack{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #delayCost *{animation:none!important;transition:none!important}
+}
+@media(max-width:359px){
+ #dcFan>div{transform:translateX(calc(var(--side)*6.3vw)) rotate(calc(var(--side)*6deg))}
+}
 </style></head><body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="logo" viewBox="215 165 1106 724"><image width="1536" height="1024" href="/assets/titanium.png"/></symbol>
@@ -872,20 +1059,71 @@ select:focus-visible{outline:2px solid #91beff}
  <p>Now, every forecast has a <em>confidence</em>.</p>
 </div>
 </div>
-<section class="wrap reveal" id="delayCost" aria-labelledby="delayHeadline">
- <h2 id="delayHeadline">And every delay has a <em>cost.</em></h2>
- <p class="dcIntro">Late payments can eat into your profit. See how much you could lose in financing costs, month by month and customer by customer.</p>
- <div class="dcPanel">
-  <div class="dcHead"><div>Projected financing cost<strong id="dcValue"></strong></div>
-   <label>Annual cost of funds <select id="dcRate"><option>6%</option><option>9%</option><option selected>12%</option><option>15%</option><option>18%</option></select></label>
-  </div>
-  <div class="dcGrid">
-   <div><h3>Monthly Delay Cost</h3><div class="dcLegend"><span>Historical</span><span>Accrued</span><span>Projected</span></div><div id="dcPlot"></div></div>
-   <div><h3>Top Customers</h3><small>Ranked by total financing cost</small><div id="dcRank"></div></div>
-  </div>
-  <div id="dcRead" aria-live="polite"></div>
-  <small id="dcMethod"></small>
+<section id="delayCost" aria-labelledby="delayHeadline">
+ <div class="dcOpening wrap dcReveal">
+  <h2 id="delayHeadline">And every delay has a <em>cost.</em></h2>
+  <p>Even when an invoice is eventually paid in full, the delay can still cost you money.</p>
+  <p>See the <em>potential loss</em> from late payments, before it grows.</p>
+  <small>Potential loss is the estimated cost of financing a late payment.</small>
  </div>
+ <div class="dcWait wrap dcReveal">
+  <div class="dcBill">
+   <div class="flex"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#doc"/></svg></span><div><b id="dcID"></b><small id="dcClient"></small></div></div>
+   <div class="dcPrincipal"><small>Outstanding Invoice</small><strong id="dcFace"></strong></div>
+   <div class="between"><small>Due date</small><b id="dcDue"></b></div>
+   <div class="between"><small>Annual Cost of Fund</small><b id="dcAPR"></b></div>
+  </div>
+  <div class="dcClock">
+   <div class="label">The cost of waiting</div>
+   <h3>The invoice amount stays the same.<br>The cost of waiting keeps growing.</h3>
+   <div class="dcDialRow">
+    <div class="dcDial"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54" stroke-dasharray="1 4.655"/><circle cx="56" cy="56" r="46"/><circle id="dcArc" cx="56" cy="56" r="46" pathLength="30" stroke-dasharray="30" transform="rotate(-90 56 56)"/></svg><b id="dcDays"></b><small>Days Overdue</small></div>
+    <div><small>Estimated financing cost</small><strong id="dcEstimate"></strong></div>
+   </div>
+   <div id="dcStops" role="group" aria-label="Illustrative delay in days"></div>
+  </div>
+ </div>
+ <div class="dcSpread wrap dcReveal">
+  <h3>Now imagine the cost across your entire portfolio.</h3>
+  <div class="dcDeck"><div id="dcFan" aria-hidden="true"></div>
+   <div class="dcCover"><small>Outstanding Receivables</small><strong id="dcPortfolio"></strong><small id="dcInvoices"></small></div>
+  </div>
+  <div class="dcThread" aria-hidden="true"></div>
+ </div>
+ <div class="wrap dcBoard" id="delay-dashboard">
+  <div class="dcHead">
+   <div><h2>Cost of Payment Delay</h2><p>Understand the financial impact of late payments, month by month, customer by customer.</p></div>
+   <div class="dcControl">
+    <label for="dcRate">Annual Cost of Fund <output id="dcRateValue" for="dcRate"></output></label>
+    <input type="range" min="6" max="18" step="3" value="12" id="dcRate">
+    <div id="dcTicks" role="group" aria-label="Select annual rate"></div>
+    <small>Adjust the rate to reflect your cost of capital.</small>
+   </div>
+  </div>
+  <div class="dcPanel">
+   <div class="dcSummary" id="dcSummary"></div>
+   <div class="dcGrid">
+    <div class="dcMonthly">
+     <h3>Monthly Delay Cost</h3>
+     <small> IDR millions · Select a month for details</small>
+     <div class="dcLegend"><span>Historical</span><span>Accrued</span><span>Projected</span></div>
+     <div id="dcPlot"><div id="dcAxis" aria-hidden="true"></div></div>
+    </div>
+    <div class="dcCustomers">
+     <div class="between"><h3>Top Customers</h3><select id="dcSort" aria-label="Rank customers by"><option value="3">Total Exposure</option><option value="0">Historical</option><option value="1">Accrued</option><option value="2">Projected</option></select></div>
+     <small id="dcRankNote"></small>
+     <div id="dcRank"></div><small id="dcFew" hidden></small>
+    </div>
+   </div>
+   <div class="dcFoot"><small id="dcMethod"></small><small>Illustrative simulation. Financing costs are estimates based on the selected annual rate and payment timing.</small></div>
+  </div>
+ </div>
+ <div class="dcEnd wrap dcReveal">
+  <p>You may collect every invoice in full.</p>
+  <p>But how much did it <em>cost you to wait?</em></p>
+  <p>Make the hidden cost of late payments <em>visible.</em></p>
+ </div>
+ <div id="dcTip" role="tooltip" hidden></div>
 </section>
 <div class="story">
 <div class="rail" aria-hidden="true"><span id="beacon"><svg class="ico " aria-hidden="true"><use href="#doc"/></svg></span></div>
@@ -1107,15 +1345,15 @@ const priorReceipts=[
 // Other confirmed invoices in the same ledger. History is summarized in
 // IDR millions paid by the promised date vs. late, outside the forecast.
 const accounts=[
- {number:16,customer:'Sample A',overdue:true, kept:55,late:45,dates:[[18,20],[31+18,10]]},
- {number:18,customer:'Sample B',overdue:false,kept:95,late:5, dates:[[4,30],[31+4,20]]},
- {number:19,customer:'Sample C',overdue:false,kept:85,late:15,dates:[[11,25],[31+11,20]]},
- {number:20,customer:'Sample D',overdue:false,kept:70,late:30,dates:[[22,10],[31+22,30]]},
- {number:21,customer:'Sample E',overdue:false,kept:30,late:70,dates:[[29,15],[31+29,20]]}
+ {number:16,due:-7,customer:'Sample A',overdue:true, kept:55,late:45,dates:[[18,20],[31+18,10]]},
+ {number:18,due:4,customer:'Sample B',overdue:false,kept:95,late:5, dates:[[4,30],[31+4,20]]},
+ {number:19,due:9,customer:'Sample C',overdue:false,kept:85,late:15,dates:[[11,25],[31+11,20]]},
+ {number:20,due:15,customer:'Sample D',overdue:false,kept:70,late:30,dates:[[22,10],[31+22,30]]},
+ {number:21,due:21,customer:'Sample E',overdue:false,kept:30,late:70,dates:[[29,15],[31+29,20]]}
 ];
 const amountOf=rows=>rows.reduce((sum,x)=>sum+x.amount,0);
 const otherPayments=accounts.flatMap(a=>a.dates.map(([day,amount])=>({
- id:'INV-2026-0'+a.number,customer:a.customer,base:day,day,amount,status:'scheduled',
+ id:'INV-2026-0'+a.number,customer:a.customer,due:a.due,base:day,day,amount,status:'scheduled',
  kept:a.kept,total:a.kept+a.late
 })));
 function paymentEvidence(items,allItems,period){
@@ -1537,58 +1775,223 @@ function drawIntelligence({items,selected:m}){
  $('#gap').textContent=gap?'Projected cash shortfall · '+money(gap):'No cash shortfall projected at month-end.';
 }
 
-function drawDelayCost({items}){
- const rate=parseFloat($('#dcRate').value)/100, total=v=>v.reduce((a,b)=>a+b,0);
+// Cost of Payment Delay uses calendar days on the same UTC timeline as plan().
+// Day zero is Nov 30. For the five sample accounts, assumed due dates are
+// Nov 23 and Dec 4, 9, 15, 21 respectively. INV-017 has no confirmed date;
+// assume it is due Jan 31 (not overdue at any simulated cutoff).
+const dcLabels=['Historical','Accrued','Projected','Total Exposure'];
+const dcHints=[
+ 'Estimated financing cost of payments received late.',
+ 'Estimated financing cost accumulated on unpaid invoices.',
+ 'Estimated additional financing cost until expected payment.',
+ 'Combined historical, accrued and projected financing costs.'
+];
+const dcMoney=n=>'IDR '+Math.round(n).toLocaleString('en-US');
+const dcCost=(amount,rate,days)=>amount*10000*rate*days/365;
+const dcSum=v=>v.reduce((a,b)=>a+b,0);
+const dcTone=i=>'var(--'+['past','now','future','mint'][i]+')';
+function delayModel({items,allItems},rate){
  const months=['Oct 26','Nov 26','Dec 26','Jan 27'].map(label=>({label,v:[0,0,0]}));
- const customers=new Map();
+ const customers=new Map(),cells=new Map();
+ const asOf=Math.max(4,...items.filter(p=>p.status==='paid').map(p=>p.day));
  function allocate(name,due,end,amount,kind){
   if(end<=due)return;
   if(!customers.has(name))customers.set(name,{label:name,v:[0,0,0]});
   for(let d=due+1;d<=end;d++){
-   const cost=amount*rate/365;
-   months[d<=-30?0:d<=0?1:d<=31?2:3].v[kind]+=cost;
-   customers.get(name).v[kind]+=cost;
+   const month=d<=-30?0:d<=0?1:d<=31?2:3;
+   const row=months[month],key=[name,month,kind].join('/');
+   if(!cells.has(key))cells.set(key,{row,customer:customers.get(name),kind,units:0});
+   cells.get(key).units+=amount;
   }
  }
  for(const r of priorReceipts)allocate(invoice.customer,r.due,r.paid,r.amount,0);
- // Illustrative due dates for accounts whose ledger only supplies schedules.
- const asOf=Math.max(4,...items.filter(p=>p.status==='paid').map(p=>p.day));
- const dueDates=[-7,4,9,15,21];
- for(const p of items.concat(otherPayments)){
-  const due=p.id===invoice.id?dateNumber(invoice.due):dueDates[accounts.findIndex(a=>a.customer===p.customer)];
-  const paid=p.status==='paid'||(p.status==='scheduled'&&p.day<=asOf),cut=paid?p.day:Math.min(asOf,p.day);
-  allocate(p.customer,due,cut,p.amount,paid?0:1);
-  if(p.status==='scheduled')allocate(p.customer,Math.max(asOf,due),p.day,p.amount,2);
+ for(const p of allItems){
+  const due=p.id===invoice.id?dateNumber(invoice.due):p.due;
+  // A past scheduled date is not a receipt. Only a paid portion is historical.
+  if(p.status==='paid')allocate(p.customer,due,p.day,p.amount,0);
+  else{
+   allocate(p.customer,due,asOf,p.amount,1);
+   if(p.status==='scheduled')allocate(p.customer,Math.max(asOf,due),p.day,p.amount,2);
+  }
  }
- const ranked=Array.from(customers.values()).sort((a,b)=>total(b.v)-total(a.v));
- $('#dcValue').textContent=money(total(months.map(m=>m.v[2])));
- $('#dcMethod').textContent='Illustrative estimates in IDR · 365-day basis. Sample A–E use assumed due dates. '+(items.some(p=>p.status==='paid')?'Paid instalments use their simulated receipt dates. ':'')+'Costs through '+displayDate(asOf)+' use the selected scenario. Scheduled dates on or before this cutoff are assumed paid. Projections cover scheduled payments only.';
- function select(r,b){
-  all('#delayCost button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  $('#dcRead').textContent=r.label+'   ·   '+['Historical','Accrued','Projected'].map((l,k)=>l+' '+money(r.v[k])).join('   ·   ');
+ // Apportion fractional rupiah just once, then sum the same cells both ways.
+ const units=[...cells.values()];
+ let residual=Math.round(dcCost(dcSum(units.map(x=>x.units)),rate,1));
+ for(const c of units){
+  const exact=dcCost(c.units,rate,1);
+  c.cost=Math.floor(exact);c.frac=exact-c.cost;residual-=c.cost;
  }
- function bars(node,list,vertical){
-  const max=Math.max(...list.map(r=>total(r.v)));
-  node.replaceChildren();
-  list.forEach(r=>{
-   const b=document.createElement('button'),[h,a,p]=r.v,t=total(r.v),size=100*t/max;
-   b.type='button';
-   const color='linear-gradient('+(vertical?'0':'90')+'deg,#559dff 0 '+100*h/(t||1)+'%,#ff7885 '+100*h/(t||1)+'% '+100*(h+a)/(t||1)+'%,#ffc360 '+100*(h+a)/(t||1)+'%)';
-   b.style.setProperty('--dc',color);
-   b.style.setProperty('--cap',p?'#ffc360':a?'#ff7885':'#559dff');
-   b.style.setProperty('--width',size+'%');
-   b.innerHTML=vertical?'<b>'+Math.round(t*1000)+'k</b><i style="height:'+size*.82+'%"></i><span>'+r.label+'</span>':'<div class="dcName"><span>'+r.label+'</span><b>'+money(t)+'</b></div><i></i>';
-   b.setAttribute('aria-label',r.label+' '+money(t));
-   b.onclick=()=>select(r,b);
-   node.append(b);
-  });
- }
- bars($('#dcPlot'),months,true);
- bars($('#dcRank'),ranked.slice(0,5),false);
- select(months[2],$('#dcPlot').children[2]);
+ units.sort((a,b)=>b.frac-a.frac).forEach((c,i)=>{
+  const value=c.cost+(i<residual?1:0);
+  c.row.v[c.kind]+=value;
+  c.customer.v[c.kind]+=value;
+ });
+ const summary=[0,1,2].map(k=>dcSum(months.map(m=>m.v[k])));
+ for(const row of [...months,...customers.values()])row.v.push(dcSum(row.v));
+ summary.push(dcSum(summary));
+ return {asOf,months,customers:[...customers.values()],summary};
 }
-$('#dcRate').onchange=()=>drawDelayCost(model());
-
+const dcRate=$('#dcRate'),dcTip=$('#dcTip'),dcFrames=new WeakMap();
+let dcPreload=false,dcData,dcPinned=null,dcOwner=null,dcDay=1,dcManual=false,dcReady=false;
+const dcSeen=new Set();
+function dcCount(el,to,format=dcMoney,delay=0){
+ const from=el.dcNow??0;
+ cancelAnimationFrame(dcFrames.get(el));
+ const start=performance.now()+delay;
+ function tick(now){
+  const t=dcPreload||reduced.matches||from===to?1:Math.min(1,Math.max(0,(now-start)/540));
+  el.dcNow=t===1?to:to+(from-to)*(1-t)**3;
+  el.textContent=format(el.dcNow);
+  if(dcPreload)delete el.dcNow;
+  if(t<1&&el.isConnected)dcFrames.set(el,requestAnimationFrame(tick));
+ }
+ tick(performance.now());
+}
+function dcClose(){
+ if(dcPinned)dcPinned.setAttribute('aria-pressed','false');
+ dcTip.hidden=true;dcOwner=dcPinned=null;
+}
+function dcShow(b){
+ dcOwner=b;
+ dcTip.innerHTML=b.dcText;
+ dcTip.hidden=false;
+ const r=b.getBoundingClientRect(),w=dcTip.offsetWidth,h=dcTip.offsetHeight;
+ dcTip.style.left=Math.min(innerWidth-w-12,Math.max(12,r.left+(r.width-w)/2))+'px';
+ dcTip.style.top=Math.max(8,r.top>h+92?r.top-h-9:Math.min(innerHeight-h-8,r.bottom+9))+'px';
+}
+function dcBind(b,content,description){
+ b.dcText=content;
+ b.setAttribute('aria-label',description);
+ b.setAttribute('aria-pressed',String(b===dcPinned));
+ b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!dcPinned)dcShow(b)};
+ b.onpointerleave=()=>{if(!dcPinned&&dcOwner===b)dcClose()};
+ b.onfocus=()=>{if(b.matches(':focus-visible')&&!dcPinned)dcShow(b)};
+ b.onblur=()=>{if(dcOwner===b)dcClose()};
+ b.onclick=()=>{
+  const hide=dcPinned===b;dcClose();
+  if(!hide){dcPinned=b;b.setAttribute('aria-pressed','true');dcShow(b)}
+ };
+}
+function dcDetail(b,r){
+ const label=r.label.replace(/ (26|27)$/,' 20$1');
+ dcBind(b,'<b>'+label+'</b>'+dcLabels.map((name,i)=>'<div class="between"><span style="--tone:'+dcTone(i)+'">'+name+'</span><b>'+dcMoney(r.v[i])+'</b></div>').join(''),
+  label+'. '+dcLabels.map((name,i)=>name+' '+dcMoney(r.v[i])).join(', '));
+}
+document.addEventListener('pointerdown',e=>{if(!dcOwner?.contains(e.target))dcClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dcClose()});
+addEventListener('resize',dcClose);
+addEventListener('scroll',()=>{if(dcOwner)dcClose()},{passive:true});
+function dcStats(first){
+ all('#dcSummary button').forEach((b,i)=>{
+  dcCount(b.querySelector('strong'),dcData.summary[i],dcMoney,first?90*i:0);
+  dcBind(b,'<b>'+dcLabels[i]+'</b><div>'+dcHints[i]+'</div>',dcLabels[i]+' '+dcMoney(dcData.summary[i])+'. '+dcHints[i]);
+ });
+}
+function dcPlot(first){
+ const list=dcData.months;
+ const max=Math.max(...list.map(m=>m.v[3]));
+ // Scale to the 18% case so changing the rate visibly changes heights.
+ const step=Math.ceil(max*18/Number(dcRate.value)/400000)*100000;
+ const axis=$('#dcAxis');
+ if(first&&!reduced.matches)axis.animate([{opacity:0},{opacity:1}],{duration:520});
+ axis.innerHTML=Array.from({length:5},(_,i)=>'<div style="bottom:'+i*25+'%"><span>'+Number((i*step/1e6).toFixed(1))+'</span></div>').join('');
+ all('#dcPlot button').forEach((b,i)=>{
+  const r=list[i],total=r.v[3],column=b.querySelector('.dcColumn');
+  dcDetail(b,r);
+  b.querySelector('span').textContent=r.label.replace(' '," ’");
+  dcCount(b.querySelector('b'),total,v=>(v/1e6).toFixed(3),first?820+45*i:0);
+  if(!first||reduced.matches){
+   column.style.removeProperty('transition');
+   column.style.height=100*total/(4*step)+'%';
+   Array.from(column.children).forEach((seg,k)=>{
+    seg.style.removeProperty('transition');seg.hidden=!r.v[k];seg.style.height=100*r.v[k]/(total||1)+'%';
+   });
+   return;
+  }
+  // Grow the stack in order, keeping the top label above the moving cap.
+  const start=performance.now()+155+i*50;
+  function grow(now){
+   if(dcData.months!==list||reduced.matches)return;
+   const heights=r.v.slice(0,3).map((v,k)=>v*(1-(1-Math.max(0,Math.min(1,(now-start-k*270)/440)))**3));
+   const h=dcSum(heights);
+   column.style.transition='none';column.style.height=100*h/(4*step)+'%';
+   Array.from(column.children).forEach((seg,k)=>{
+    seg.style.transition='none';seg.hidden=!heights[k];seg.style.height=100*heights[k]/(h||1)+'%';
+   });
+   if(now-start<1000)requestAnimationFrame(grow);
+   else [column,...column.children].forEach(n=>n.style.removeProperty('transition'));
+  }
+  grow(start);
+ });
+}
+function dcRanking(first){
+ const k=Number($('#dcSort').value),rank=$('#dcRank');
+ const list=dcData.customers.filter(r=>r.v[k]>0).sort((a,b)=>b.v[k]-a.v[k]||b.v[3]-a.v[3]).slice(0,5);
+ const max=Math.max(1,...list.map(r=>r.v[3]))*18/Number(dcRate.value);
+ $('#dcRankNote').textContent='Top '+list.length+' by '+dcLabels[k].toLowerCase()+' · Bars show full exposure';
+ const old=new Map([...rank.querySelectorAll('button')].map(b=>[b.dataset.name,{b,y:b.getBoundingClientRect().top}]));
+ const moves=[];
+ list.forEach((r,i)=>{
+  const prior=old.get(r.label),b=prior?.b||document.createElement('button');
+  if(!prior){
+   b.type='button';b.dataset.name=r.label;
+   b.innerHTML='<div class="dcName"><span>'+r.label+'</span><b></b></div><div class="dcStack">'+dcSegments+'</div>';
+  }
+  dcDetail(b,r);
+  rank.append(b);old.delete(r.label);
+  dcCount(b.querySelector('b'),r.v[k],dcMoney,first?i*100:0);
+  Array.from(b.querySelectorAll('i')).forEach((seg,j)=>{
+   seg.style.width=100*r.v[j]/max+'%';
+   seg.style.opacity=k===3||j===k?1:.4;
+  });
+  if(!reduced.matches&&!dcPreload){
+   b.getAnimations().forEach(a=>a.cancel());
+   if(prior&&!first)moves.push(prior);
+   else{
+    const delay=first?i*105:0;
+    b.animate([{opacity:0,transform:'translateX(-9px)'},{opacity:1,transform:'none'}],{duration:420,delay,fill:'backwards'});
+    b.querySelector('.dcStack').animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:700,delay,easing:'ease-out',fill:'backwards'});
+   }
+  }
+ });
+ old.forEach(({b})=>b.remove());
+ for(const {b,y} of moves){
+  const dy=y-b.getBoundingClientRect().top;
+  if(dy)b.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:430,easing:'ease-out'});
+ }
+ rank.classList.toggle('dcShort',list.length<4);
+ const note=$('#dcFew');
+ note.hidden=list.length>=4;
+ note.textContent=list.length<4?dcHints[k]+' Customers with zero '+dcLabels[k].toLowerCase()+' cost are excluded.':'';
+}
+const dcSegments=[0,1,2].map(i=>'<i style="--tone:'+dcTone(i)+'"></i>').join('');
+const dcParts={'#dcSummary':dcStats,'#dcPlot':dcPlot,'#dcRank':dcRanking};
+function dcExample(day,animate){
+ dcDay=day;
+ $('#dcArc').style.strokeDashoffset=30-day;
+ $('#dcDays').textContent=day;
+ const cost=dcCost(invoice.amount,Number(dcRate.value),day),el=$('#dcEstimate');
+ if(animate)dcCount(el,cost);
+ else{cancelAnimationFrame(dcFrames.get(el));el.dcNow=cost;el.textContent=dcMoney(cost)}
+ all('#dcStops button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.value)===day)));
+}
+function drawDelayCost(snapshot){
+ if(!dcReady)return;
+ dcClose();
+ const rate=Number(dcRate.value);
+ dcData=delayModel(snapshot,rate);
+ dcRate.style.setProperty('--fill',(rate-6)/12*100+'%');
+ dcRate.setAttribute('aria-valuetext',rate+' percent per year');
+ $('#dcRateValue').textContent=$('#dcAPR').textContent=rate+'%';
+ all('#dcTicks button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.value)===rate)));
+ dcExample(dcDay,true);
+ $('#dcMethod').textContent='As of '+displayDate(dcData.asOf)+(dcData.asOf>31?', 2027':', 2026')+' · 365-day year · Projections include confirmed dates only.';
+ for(const id in dcParts){
+  dcPreload=!dcSeen.has(id)&&!reduced.matches;
+  dcParts[id](false);
+ }
+ dcPreload=false;
+}
 function render(){
  const snapshot=model();
  drawForecast(snapshot);drawPlanner(snapshot);drawIntelligence(snapshot);drawEvidence(snapshot);drawJourney(snapshot);drawDelayCost(snapshot);
@@ -1605,6 +2008,61 @@ $('.receivables .num').textContent=sumLedger(()=>true);
 $('.totals .red').textContent=sumLedger(r=>r[2]);
 $('.totals .amber').textContent=sumLedger(r=>!r[3]);
 $('#ledger').innerHTML=ledger.map(([id,amount,late,confirmed])=>'<div class="row"><div class="tile">'+icon('doc')+'</div><div><b>INV-2026-0'+id+'</b><small>'+(confirmed?'Date confirmed':'Date unknown')+'</small></div><div class="right"><b>'+money(amount)+'</b><small class="due">Outstanding</small></div></div>').join('');
+// Initialize only after the existing receivables ledger has been assembled.
+$('#dcID').textContent=invoice.id;
+$('#dcClient').textContent=invoice.customer;
+$('#dcFace').textContent=money(invoice.amount);
+$('#dcDue').textContent=displayDate(dateNumber(invoice.due))+', 2026';
+$('#dcInvoices').textContent=ledger.length+' invoices · Before collection';
+$('#dcPortfolio').textContent=sumLedger(()=>true);
+$('#dcFan').innerHTML=ledger.slice(1).map(([n],i)=>'<div style="--side:'+(i%2?-1:1)*(1+Math.floor(i/2))+';--order:'+i+'">'+icon('doc')+'</div>').reverse().join('');
+$('#dcSummary').innerHTML=dcLabels.map((l,i)=>'<button type="button" style="--tone:'+dcTone(i)+'"><span>'+l+'</span><strong> </strong></button>').join('');
+$('#dcStops').innerHTML=[1,7,14,30].map(d=>'<button type="button" value="'+d+'">'+d+(d===1?' day':' days')+'</button>').join('');
+all('#dcStops button').forEach(b=>b.onclick=()=>{dcManual=true;dcExample(+b.value,true)});
+$('#dcTicks').innerHTML=[6,9,12,15,18].map(n=>'<button type="button" value="'+n+'">'+n+'%</button>').join('');
+all('#dcTicks button').forEach(b=>b.onclick=()=>{dcRate.value=b.value;drawDelayCost(model())});
+dcRate.oninput=()=>drawDelayCost(model());
+$('#dcSort').onchange=()=>{dcClose();dcRanking(false)};
+$('#dcPlot').insertAdjacentHTML('beforeend',Array.from({length:4},()=>'<button type="button"><b></b><div class="dcColumn">'+dcSegments+'</div><span></span></button>').join(''));
+dcReady=true;
+drawDelayCost(model());
+all('.reset,#again').forEach(b=>b.addEventListener('click',()=>{
+ dcManual=false;dcRate.value='12';$('#dcSort').value='3';
+ dcExample(reduced.matches?30:1,false);dcScroll();
+},true));
+const dcObserver=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){
+  const id='#'+e.target.id;
+  dcObserver.unobserve(e.target);
+  if(dcParts[id]){
+   dcSeen.add(id);dcParts[id](true);
+  }else e.target.classList.add('entered');
+ }
+},{threshold:0,rootMargin:'0px 0px -4% 0px'});
+function dcMotion(){
+ for(const id in dcParts){
+  if(reduced.matches){dcSeen.add(id);dcObserver.unobserve($(id));dcParts[id](false)}
+  else if(!dcSeen.has(id))dcObserver.observe($(id));
+ }
+ all('.dcReveal').forEach(n=>reduced.matches?n.classList.add('entered'):dcObserver.observe(n));
+ if(reduced.matches&&!dcManual)dcExample(30,false);
+}
+dcMotion();reduced.addEventListener('change',dcMotion);
+let dcFrame=0,dcProgress=1;
+function dcScroll(){
+ if(reduced.matches||dcManual||dcFrame)return;
+ const box=$('.dcDialRow').getBoundingClientRect();
+ const target=1+29*Math.max(0,Math.min(1,(innerHeight*.88-box.top)/(innerHeight*.57)));
+ function advance(){
+  dcFrame=0;
+  if(dcManual||reduced.matches)return;
+  dcProgress+=.15*(target-dcProgress);
+  if(Math.abs(dcProgress-target)<.05)dcProgress=target;
+  if(Math.round(dcProgress)!==dcDay)dcExample(Math.round(dcProgress),false);
+  if(dcProgress!==target)dcFrame=requestAnimationFrame(()=>{dcFrame=0;dcScroll()});
+ }
+ advance();
+}
 const events=[['Nov 27','Pre-due reminder'],['Nov 30','Due date reminder'],['Dec 1','Overdue reminder'],['Dec 3','Intelligent follow-up'],['Dec 4','Customer response'],['Dec 4','Payment commitment']];
 $('#steps').insertAdjacentHTML('beforeend',events.map(([when,name])=>'<div class="step">'+name+'<time>'+when+'</time></div>').join(''));
 function connect(){
@@ -1713,6 +2171,7 @@ function email(index){
 }
 const desktop=matchMedia('(min-width:1001px)');
 function scrollScene(){
+ dcScroll();
  scheduledFrame=false;
  const h=innerHeight,top=$('header').offsetHeight;
  const boxes=['#problem','#connected','#collection','#conversation','#forecast'].map(id=>$(id).getBoundingClientRect());
